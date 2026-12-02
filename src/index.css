@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #080b16;
+    --bg-secondary: #101629;
+    --bg-elevated: #141c33;
+    --accent-indigo: #695cff;
+    --accent-cyan: #42d9ff;
+    --accent-lavender: #b9a9ff;
+    --text-primary: #f4f3ff;
+    --text-muted: #8e9bb8;
+    --border-hairline: rgba(185, 169, 255, 0.12);
+  }
+
+  html {
+    background-color: #080b16;
+    color: #f4f3ff;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #080b16;
+    color: #f4f3ff;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  }
+
+  .font-mono-tech {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+/* Precision architectural grid in deep navy */
+.bg-midnight-grid {
+  background-image:
+    linear-gradient(to right, rgba(105, 92, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(66, 217, 255, 0.04) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Subtle film grain */
+.bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+/* Editorial outline text treatment */
+.text-stroke-lavender {
+  -webkit-text-stroke: 1px rgba(185, 169, 255, 0.45);
+  color: transparent;
+}
+
+/* Gradient text helpers */
+.text-gradient-indigo-cyan {
+  background: linear-gradient(125deg, #f4f3ff 0%, #b9a9ff 42%, #42d9ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080b16;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1c2542;
+  border-radius: 9999px;
+  border: 2px solid #080b16;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #695cff;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
