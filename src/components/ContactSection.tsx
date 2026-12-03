@@ -112,7 +112,7 @@ export function ContactSection() {
                 <p className="mt-4 text-sm leading-relaxed text-[#A7B3CE] sm:text-base">
                   I&apos;m always interested in exploring software engineering opportunities, collaborating on meaningful projects, and learning something new.
                 </p>
-                <div className="mt-4 inline-flex items-center gap-2 border border-[#42D9FF]/30 bg-[#080B16]/80 px-3 py-1.5 font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#42D9FF]">
+                <div className="mt-4 inline-flex items-center gap-2 border border-[#42D9FF]/30 bg-[#080B16]/80 px-3 py-1.5 font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#42D9FF]">
                   <span className="h-1.5 w-1.5 bg-[#42D9FF]" />
                   Open to SWE Internships &amp; 2027 New-Grad Roles
                 </div>
@@ -134,7 +134,7 @@ export function ContactSection() {
                     type="button"
                     onClick={handleCopyEmail}
                     aria-label="Copy email address"
-                    className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 border border-[#B9A9FF]/20 bg-[#101629] px-3 py-2 font-mono-tech text-[10px] text-[#E5E3FA] transition-colors hover:border-[#42D9FF] hover:text-[#42D9FF]"
+                    className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 border border-[#B9A9FF]/20 bg-[#101629] px-3 py-2 font-mono-tech text-[11px] text-[#E5E3FA] transition-colors hover:border-[#42D9FF] hover:text-[#42D9FF]"
                   >
                     {copiedEmail ? (
                       <>
@@ -191,7 +191,7 @@ export function ContactSection() {
                 <h3 className="font-display text-lg font-bold text-[#F4F3FF]">
                   Compose a Message
                 </h3>
-                <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#42D9FF]">
+                <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#42D9FF]">
                   Opens Email Client
                 </span>
               </div>

@@ -163,7 +163,7 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     phase: '04',
     period: 'June – July 2026',
     title: 'Techno Versatile Internship',
-    subtitle: 'Web Development Intern · Remote',
+    subtitle: 'Web Development Intern · Chennai, Tamil Nadu',
     description:
       'Redesigned the Nearvo Admin Portal using React, TypeScript, and Tailwind CSS breakpoints, built Framer Motion UI animations and Recharts visualizations, and shipped production features.',
     tags: ['Nearvo Admin', 'React', 'TypeScript', 'Framer Motion'],
@@ -494,9 +494,9 @@ export const PROJECTS: ProjectItem[] = [
     whatIBuilt:
       'A research-based cloud storage redundancy elimination system implementing FastCDC chunking, a Transformer encoder trained with contrastive learning, and BallTree similarity retrieval behind FastAPI and React/TypeScript interfaces.',
     architectureSummary:
-      'FastCDC content-defined chunking -> PyTorch contrastive Transformer encoder -> BallTree nearest-neighbor lookup -> delta encoding & FastAPI/React-TS restoration pipeline.',
+      'FastCDC content-defined chunking -> PyTorch contrastive Transformer encoder -> Stream Locality & BallTree lookup -> delta encoding & FastAPI/React-TS restoration pipeline.',
     outcomeSummary:
-      'Achieved up to 87.8% storage savings (8.19x compression) vs 84.5% exact deduplication in reported experiments, with 100% bit-exact restoration verified by 269 pytest tests.',
+      'Benchmarked on 464 held-out chunks (3.56 MB): achieved 87.79% savings (8.19x) with DCLC-SR Stream Locality and 87.10% (7.75x) with BallTree vs 84.45% exact SHA-256 dedup, with 100% bit-exact restoration across 269 pytest tests.',
     stack: [
       'Python',
       'PyTorch',
@@ -511,21 +511,21 @@ export const PROJECTS: ProjectItem[] = [
     features: [
       'Content-defined chunking powered by FastCDC',
       'Transformer encoder trained with contrastive learning for delta candidate matching',
-      'Fast nearest-neighbor chunk lookup via BallTree retrieval',
+      'Stream Locality (W=32) & BallTree retrieval indexing',
       'FastAPI inference/storage service with React and TypeScript interface',
-      '87.8% storage savings (8.19x compression) vs 84.5% exact deduplication in reported experiments',
-      '100% bit-exact file restoration verified by a 269-test pytest suite',
+      '87.79% savings (8.19x, Stream Locality), 87.68% (8.12x, MRD) & 87.10% (7.75x, BallTree) vs 84.45% exact SHA-256 dedup',
+      '100% bit-exact file restoration verified by 269 automated pytest tests (0 failures)',
     ],
     metrics: [
-      { label: 'Storage Savings', value: '87.8%' },
+      { label: 'Peak Savings (3A)', value: '87.79% (8.19x)' },
       { label: 'Restoration', value: '100% Bit-Exact' },
       { label: 'Verification', value: '269 Pytests' },
     ],
     githubUrl: 'https://github.com/jasinthashankar/DCLC',
     architectureHighlights: [
-      'Implemented the research pipeline end-to-end: FastCDC boundary slicing -> contrastive Transformer embeddings -> BallTree candidate search -> delta encoding.',
-      'Benchmark runs achieved 8.19x compression (87.8% savings) over 84.5% baseline exact deduplication while guaranteeing lossless bit-exact reconstruction.',
-      'Validated every pipeline stage—chunking, embedding lookup, delta reconstruction, and API contracts—with 269 automated pytest tests.',
+      'Implemented the research pipeline end-to-end: FastCDC boundary slicing -> contrastive Transformer embeddings -> Stream Locality / BallTree candidate search -> delta encoding.',
+      'On 464 held-out chunks (3.56 MB logical), benchmark runs reached 87.79% savings (8.19x, Stream Locality W=32), 87.68% (8.12x, MRD W=3), and 87.10% (7.75x, BallTree) vs 84.45% (6.43x) exact SHA-256 dedup.',
+      'Validated every pipeline stage—chunking, embedding lookup, delta reconstruction, and API contracts—with 269 automated pytest tests (0 failures).',
     ],
   },
   {
@@ -643,7 +643,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     company: 'TECHNO VERSATILE',
     role: 'Web Development Intern',
     period: 'June 2026 – July 2026',
-    location: 'Remote',
+    location: 'Chennai, Tamil Nadu',
     summary:
       'Led responsive UI modernization and interactive data visualizations for the Nearvo local business discovery platform.',
     highlights: [
@@ -659,10 +659,11 @@ export const EXPERIENCES: ExperienceItem[] = [
 export const CERTIFICATIONS: CertificationItem[] = [
   {
     id: 'mongodb',
-    title: 'MongoDB Certified Developer Associate (C100DEV)',
+    title: 'MongoDB University — Developer & AI Skill Credentials',
     issuer: 'MongoDB',
-    detail: 'Validated schema modeling, aggregation pipelines, indexing, and CRUD operations.',
-    badge: 'C100DEV',
+    detail:
+      '19 verified Credly skill badges spanning data modeling, aggregation, indexing, CRUD, Vector Search, and AI agents (C100DEV track listed on resume).',
+    badge: '19 Credly Badges',
     category: 'Certification',
   },
   {

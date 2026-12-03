@@ -84,7 +84,7 @@ export function SkillsSection() {
               <span className="relative z-10 font-display text-sm font-semibold">
                 All ({totalSkills})
               </span>
-              <span className="relative z-10 hidden font-mono-tech text-[10px] text-[#42D9FF] sm:inline">
+              <span className="relative z-10 hidden font-mono-tech text-[11px] text-[#42D9FF] sm:inline">
                 FULL STACK
               </span>
             </button>
@@ -118,7 +118,7 @@ export function SkillsSection() {
                       {cat.title}
                     </span>
                   </span>
-                  <span className="relative z-10 font-mono-tech text-[10px] text-[#A7B3CE]">
+                  <span className="relative z-10 font-mono-tech text-[11px] text-[#A7B3CE]">
                     {cat.items.length}
                   </span>
                 </button>
@@ -146,7 +146,7 @@ export function SkillsSection() {
                         {category.title}
                       </h3>
                     </div>
-                    <span className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#8E9BB8]">
+                    <span className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#A7B3CE]">
                       {category.subtitle}
                     </span>
                   </div>
@@ -160,7 +160,7 @@ export function SkillsSection() {
                         <span className="h-1.5 w-1.5 bg-[#695CFF] transition-colors group-hover/chip:bg-[#42D9FF]" />
                         <span>{item.name}</span>
                         {item.tag && (
-                          <span className="hidden font-mono-tech text-[9px] text-[#8E9BB8] group-hover/chip:text-[#B9A9FF] sm:inline">
+                          <span className="hidden font-mono-tech text-[11px] text-[#A7B3CE] group-hover/chip:text-[#B9A9FF] sm:inline">
                             / {item.tag}
                           </span>
                         )}

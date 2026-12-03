@@ -111,7 +111,7 @@ export function ExperienceSection() {
           className="mt-10 flex flex-col justify-between gap-4 border border-[#695CFF]/30 bg-gradient-to-r from-[#101629] to-[#0B1020] p-5 sm:flex-row sm:items-center sm:p-6"
         >
           <div>
-            <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#42D9FF]">
+            <p className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#42D9FF]">
               For Hiring Teams &amp; Recruiters
             </p>
             <p className="mt-1 font-display text-base font-semibold text-[#F4F3FF] sm:text-lg">

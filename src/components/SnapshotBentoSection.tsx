@@ -63,7 +63,7 @@ export function SnapshotBentoSection() {
                 />
 
                 <div className="relative flex items-start justify-between gap-3">
-                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#8E9BB8]">
+                  <span className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#A7B3CE]">
                     {item.label}
                   </span>
                   <span

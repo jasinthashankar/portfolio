@@ -54,7 +54,7 @@ export function HeroSection() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#42D9FF] opacity-80" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-[#42D9FF]" />
                 </span>
-                <span className="font-mono-tech text-[10px] font-medium tracking-[0.16em] text-[#B9A9FF] sm:text-[11px]">
+                <span className="font-mono-tech text-[11px] font-medium tracking-[0.14em] text-[#B9A9FF]">
                   {PROFILE.availability}
                 </span>
                 <ChevronDown
@@ -73,18 +73,18 @@ export function HeroSection() {
                     transition={{ duration: 0.22 }}
                     className="overflow-hidden border-x border-b border-[#695CFF]/25 bg-[#0D1222]/95"
                   >
-                    <div className="grid grid-cols-3 gap-2 px-3.5 py-2.5 font-mono-tech text-[10px]">
+                    <div className="grid grid-cols-3 gap-2 px-3.5 py-2.5 font-mono-tech text-[11px]">
                       <div>
-                        <span className="block text-[#8E9BB8]">COHORT</span>
+                        <span className="block text-[#A7B3CE]">COHORT</span>
                         <span className="text-[#F4F3FF]">B.E. CSE &apos;27</span>
                       </div>
                       <div>
-                        <span className="block text-[#8E9BB8]">FOCUS</span>
+                        <span className="block text-[#A7B3CE]">FOCUS</span>
                         <span className="text-[#42D9FF]">Full-Stack + AI</span>
                       </div>
                       <div>
-                        <span className="block text-[#8E9BB8]">MODE</span>
-                        <span className="text-[#B9A9FF]">Remote / Hybrid</span>
+                        <span className="block text-[#A7B3CE]">MODE</span>
+                        <span className="text-[#B9A9FF]">Chennai / Remote</span>
                       </div>
                     </div>
                   </motion.div>
@@ -202,7 +202,7 @@ export function HeroSection() {
               transition={{ duration: 0.5, delay: 0.92 }}
               className="mt-10 flex flex-wrap items-center gap-2.5 border-t border-[#B9A9FF]/12 pt-6"
             >
-              <span className="mr-1 font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#A7B3CE]">
+              <span className="mr-1 font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#A7B3CE]">
                 Profiles
               </span>
               <a
@@ -326,10 +326,10 @@ export function HeroSection() {
               >
                 {/* Top Editorial Telemetry Row */}
                 <div className="mb-2.5 flex items-center justify-between px-1">
-                  <span className="font-mono-tech text-[10px] tracking-[0.18em] text-[#8E9BB8]">
+                  <span className="font-mono-tech text-[11px] tracking-[0.16em] text-[#A7B3CE]">
                     00 // ENGINEER
                   </span>
-                  <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] text-[#42D9FF]">
+                  <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-[#42D9FF]">
                     <span className="h-1.5 w-1.5 bg-[#42D9FF]" />
                     B.E. CSE &apos;27
                   </span>
@@ -365,11 +365,11 @@ export function HeroSection() {
                       <p className="font-display text-xs font-bold tracking-wide text-[#F4F3FF]">
                         JASINTHA S.
                       </p>
-                      <p className="font-mono-tech text-[10px] text-[#A7B3CE]">
+                      <p className="font-mono-tech text-[11px] text-[#A7B3CE]">
                         Full-Stack &amp; AI Enthusiast
                       </p>
                     </div>
-                    <span className="border border-[#695CFF]/40 bg-[#695CFF]/20 px-2 py-0.5 font-mono-tech text-[10px] font-semibold text-[#B9A9FF]">
+                    <span className="border border-[#695CFF]/40 bg-[#695CFF]/20 px-2 py-0.5 font-mono-tech text-[11px] font-semibold text-[#B9A9FF]">
                       8.14 CGPA
                     </span>
                   </div>
@@ -391,7 +391,7 @@ export function HeroSection() {
             className="group inline-flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-2 px-3 py-1 text-xs text-[#A7B3CE] transition-colors hover:text-[#42D9FF]"
             aria-label="Scroll to About section"
           >
-            <span className="font-mono-tech text-[10px] uppercase tracking-[0.26em]">
+            <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em]">
               Scroll to explore
             </span>
             <span className="flex h-8 w-5 items-start justify-center border border-[#B9A9FF]/25 p-1 transition-colors group-hover:border-[#42D9FF]">

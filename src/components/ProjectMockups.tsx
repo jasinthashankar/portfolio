@@ -199,12 +199,12 @@ export function DclcMockup() {
   return (
     <div className="relative overflow-hidden border border-[#B9A9FF]/30 bg-[#080B16] p-4 shadow-2xl">
       <div className="mb-3.5 flex items-center justify-between border-b border-[#B9A9FF]/15 pb-2.5">
-        <span className="font-mono-tech text-[10px] text-[#B9A9FF]">
+        <span className="font-mono-tech text-[11px] text-[#B9A9FF]">
           dclc.pipeline // neural delta deduplication
         </span>
-        <span className="inline-flex items-center gap-1 border border-[#42D9FF]/35 bg-[#42D9FF]/12 px-2 py-0.5 font-mono-tech text-[9px] font-semibold text-[#42D9FF]">
-          <CheckCircle2 className="h-2.5 w-2.5" />
-          269/269 Pytests
+        <span className="inline-flex items-center gap-1 border border-[#42D9FF]/35 bg-[#42D9FF]/12 px-2 py-0.5 font-mono-tech text-[11px] font-semibold text-[#42D9FF]">
+          <CheckCircle2 className="h-3 w-3" />
+          269 Pytests
         </span>
       </div>
 
@@ -212,19 +212,19 @@ export function DclcMockup() {
         {[
           { step: '01', name: 'FastCDC', desc: 'Chunking' },
           { step: '02', name: 'Transformer', desc: 'Contrastive' },
-          { step: '03', name: 'BallTree', desc: 'Retrieval' },
+          { step: '03', name: 'S-Locality', desc: '& BallTree' },
         ].map((stage) => (
           <div
             key={stage.step}
             className="border border-[#B9A9FF]/15 bg-[#101629] p-2.5"
           >
-            <span className="font-mono-tech text-[9px] text-[#42D9FF]">
+            <span className="font-mono-tech text-[11px] text-[#42D9FF]">
               {stage.step}
             </span>
             <p className="mt-0.5 font-display text-xs font-bold text-[#F4F3FF]">
               {stage.name}
             </p>
-            <p className="font-mono-tech text-[9px] text-[#8E9BB8]">
+            <p className="font-mono-tech text-[11px] text-[#A7B3CE]">
               {stage.desc}
             </p>
           </div>
@@ -233,21 +233,21 @@ export function DclcMockup() {
 
       <div className="mt-3 border border-[#B9A9FF]/15 bg-[#101629] p-3.5">
         <div className="mb-2.5 flex items-center justify-between">
-          <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] uppercase tracking-wider text-[#B9A9FF]">
+          <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] uppercase tracking-wider text-[#B9A9FF]">
             <Cpu className="h-3 w-3 text-[#695CFF]" />
-            Reported Storage Savings
+            Benchmark Savings
           </span>
-          <span className="font-mono-tech text-[10px] font-semibold text-[#42D9FF]">
-            8.19x Compression
+          <span className="font-mono-tech text-[11px] font-semibold text-[#42D9FF]">
+            8.19x Peak (3A)
           </span>
         </div>
 
         <div className="space-y-2.5">
           <div>
-            <div className="mb-1 flex justify-between text-[11px]">
-              <span className="font-medium text-[#F4F3FF]">DCLC (Neural Delta)</span>
+            <div className="mb-1 flex justify-between text-xs">
+              <span className="font-medium text-[#F4F3FF]">DCLC-SR (Stream Locality)</span>
               <span className="font-mono-tech font-semibold text-[#42D9FF]">
-                87.8%
+                87.79%
               </span>
             </div>
             <div className="h-2 w-full bg-[#080B16]">
@@ -256,18 +256,18 @@ export function DclcMockup() {
           </div>
 
           <div>
-            <div className="mb-1 flex justify-between text-[11px]">
-              <span className="text-[#8E9BB8]">Exact Deduplication</span>
-              <span className="font-mono-tech text-[#A7B3CE]">84.5%</span>
+            <div className="mb-1 flex justify-between text-xs">
+              <span className="text-[#A7B3CE]">Exact SHA-256 Dedup</span>
+              <span className="font-mono-tech text-[#A7B3CE]">84.45%</span>
             </div>
             <div className="h-2 w-full bg-[#080B16]">
-              <div className="h-full w-[84.5%] bg-[#8E9BB8]/40" />
+              <div className="h-full w-[84.5%] bg-[#8E9BB8]/45" />
             </div>
           </div>
         </div>
 
-        <div className="mt-3 flex items-center justify-between border-t border-[#B9A9FF]/10 pt-2 font-mono-tech text-[10px] text-[#8E9BB8]">
-          <span>Restoration Integrity</span>
+        <div className="mt-3 flex items-center justify-between border-t border-[#B9A9FF]/10 pt-2 font-mono-tech text-[11px] text-[#A7B3CE]">
+          <span>BallTree: 87.10% · MRD: 87.68%</span>
           <span className="text-[#42D9FF]">100% Bit-Exact</span>
         </div>
       </div>

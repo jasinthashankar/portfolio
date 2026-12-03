@@ -78,12 +78,12 @@ export function CertificationsSection() {
                       <span className="flex h-10 w-10 items-center justify-center border border-[#42D9FF]/35 bg-[#080B16] text-[#42D9FF]">
                         <Icon className="h-5 w-5" />
                       </span>
-                      <span className="border border-[#695CFF]/45 bg-[#695CFF]/20 px-2.5 py-1 font-mono-tech text-[10px] font-semibold text-[#F4F3FF]">
+                      <span className="border border-[#695CFF]/45 bg-[#695CFF]/20 px-2.5 py-1 font-mono-tech text-[11px] font-semibold text-[#F4F3FF]">
                         {cert.badge}
                       </span>
                     </div>
 
-                    <p className="mt-5 font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#B9A9FF]">
+                    <p className="mt-5 font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#B9A9FF]">
                       {cert.issuer} · {cert.category}
                     </p>
                     <h3 className="mt-1.5 font-display text-xl font-bold leading-snug text-[#F4F3FF]">
@@ -122,7 +122,7 @@ export function CertificationsSection() {
                         <Icon className="h-4 w-4" />
                       </span>
                       <div>
-                        <p className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#A7B3CE]">
+                        <p className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#A7B3CE]">
                           {cert.issuer} · {cert.category}
                         </p>
                         <h3 className="mt-1 font-display text-base font-bold text-[#F4F3FF] sm:text-lg">
@@ -134,7 +134,7 @@ export function CertificationsSection() {
                       </div>
                     </div>
 
-                    <span className="shrink-0 self-start border border-[#42D9FF]/30 bg-[#42D9FF]/10 px-2.5 py-1 font-mono-tech text-[10px] font-medium text-[#42D9FF] sm:self-center">
+                    <span className="shrink-0 self-start border border-[#42D9FF]/30 bg-[#42D9FF]/10 px-2.5 py-1 font-mono-tech text-[11px] font-medium text-[#42D9FF] sm:self-center">
                       {cert.badge}
                     </span>
                   </motion.div>
@@ -217,7 +217,7 @@ export function CertificationsSection() {
 
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-2">
-                    <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#B9A9FF]">
+                    <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#B9A9FF]">
                       {badge.issuer}
                     </span>
                     <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#42D9FF] opacity-75 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
@@ -225,7 +225,7 @@ export function CertificationsSection() {
                   <h4 className="mt-1 font-display text-sm font-bold leading-snug text-[#F4F3FF] group-hover:text-[#42D9FF]">
                     {badge.name}
                   </h4>
-                  <p className="mt-1.5 font-mono-tech text-[10px] text-[#A7B3CE]">
+                  <p className="mt-1.5 font-mono-tech text-[11px] text-[#A7B3CE]">
                     Issued {badge.issuedAt} · Verify on Credly
                   </p>
                 </div>

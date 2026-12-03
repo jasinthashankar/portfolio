@@ -177,7 +177,7 @@ export function ProjectsSection() {
                     >
                       <div className="flex flex-wrap items-center gap-2.5">
                         <span
-                          className="inline-flex items-center gap-1.5 border px-2.5 py-1 font-mono-tech text-[10px] font-semibold uppercase tracking-[0.16em]"
+                          className="inline-flex items-center gap-1.5 border px-2.5 py-1 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.14em]"
                           style={{
                             borderColor: `${project.theme.primary}66`,
                             backgroundColor: `${project.theme.primary}20`,
@@ -187,7 +187,7 @@ export function ProjectsSection() {
                           <Sparkles className="h-3 w-3" />
                           FLAGSHIP {project.number} // {project.theme.aesthetic}
                         </span>
-                        <span className="font-mono-tech text-[11px] text-[#8E9BB8]">
+                        <span className="font-mono-tech text-[11px] text-[#A7B3CE]">
                           {project.category} · {project.timeframe}
                         </span>
                       </div>
@@ -206,19 +206,19 @@ export function ProjectsSection() {
                       {/* Structured Case Study Blocks: Problem -> Contribution -> Architecture -> Outcome */}
                       <div className="mt-4 space-y-2.5 text-xs leading-relaxed sm:text-[13px]">
                         <p className="text-[#A7B3CE]">
-                          <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#B9A9FF]">
+                          <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#B9A9FF]">
                             Problem:{' '}
                           </span>
                           {project.problemStatement}
                         </p>
                         <p className="text-[#F4F3FF]">
-                          <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#42D9FF]">
+                          <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#42D9FF]">
                             My Contribution:{' '}
                           </span>
                           {project.whatIBuilt}
                         </p>
                         <p className="text-[#A7B3CE]">
-                          <span className="inline-flex items-center gap-1 font-mono-tech text-[10px] uppercase tracking-wider text-[#B9A9FF]">
+                          <span className="inline-flex items-center gap-1 font-mono-tech text-[11px] uppercase tracking-wider text-[#B9A9FF]">
                             <Cpu className="h-3 w-3 text-[#695CFF]" />
                             Architecture:{' '}
                           </span>
@@ -228,7 +228,7 @@ export function ProjectsSection() {
                           className="border-l-2 pl-3 text-[#E7E5FF]"
                           style={{ borderColor: project.theme.primary }}
                         >
-                          <span className="inline-flex items-center gap-1 font-mono-tech text-[10px] uppercase tracking-wider text-[#42D9FF]">
+                          <span className="inline-flex items-center gap-1 font-mono-tech text-[11px] uppercase tracking-wider text-[#42D9FF]">
                             <TrendingUp className="h-3 w-3" />
                             Outcome:{' '}
                           </span>
@@ -244,7 +244,7 @@ export function ProjectsSection() {
                               key={m.label}
                               className="border border-[#B9A9FF]/15 bg-[#080B16]/85 px-2.5 py-2"
                             >
-                              <span className="block font-mono-tech text-[9px] uppercase tracking-wider text-[#8E9BB8]">
+                              <span className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#A7B3CE]">
                                 {m.label}
                               </span>
                               <span
@@ -263,7 +263,7 @@ export function ProjectsSection() {
                         {project.stack.map((tech) => (
                           <span
                             key={tech}
-                            className="border border-[#B9A9FF]/16 bg-[#080B16]/90 px-2.5 py-1 font-mono-tech text-[10px] text-[#D7D5F0]"
+                            className="border border-[#B9A9FF]/16 bg-[#080B16]/90 px-2.5 py-1 font-mono-tech text-[11px] text-[#D7D5F0]"
                           >
                             {tech}
                           </span>
@@ -303,7 +303,7 @@ export function ProjectsSection() {
 
                         <div className="pointer-events-none absolute inset-0 flex items-end justify-end bg-gradient-to-t from-[#080B16]/75 via-transparent to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                           <span
-                            className="inline-flex items-center gap-1.5 border bg-[#080B16]/90 px-3 py-1 font-mono-tech text-[10px] uppercase tracking-[0.16em] backdrop-blur-md"
+                            className="inline-flex items-center gap-1.5 border bg-[#080B16]/90 px-3 py-1 font-mono-tech text-[11px] uppercase tracking-[0.14em] backdrop-blur-md"
                             style={{
                               borderColor: `${project.theme.secondary}66`,
                               color: project.theme.secondary,
@@ -328,7 +328,7 @@ export function ProjectsSection() {
             <span className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#B9A9FF]">
               Additional Full-Stack Builds
             </span>
-            <span className="font-mono-tech text-[10px] text-[#8E9BB8]">
+            <span className="font-mono-tech text-[11px] text-[#A7B3CE]">
               Security &amp; Operations Systems
             </span>
           </div>
@@ -359,7 +359,7 @@ export function ProjectsSection() {
                     <div>
                       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                         <span
-                          className="border px-2.5 py-1 font-mono-tech text-[10px] font-semibold uppercase tracking-[0.14em]"
+                          className="border px-2.5 py-1 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.12em]"
                           style={{
                             borderColor: `${project.theme.primary}55`,
                             backgroundColor: `${project.theme.primary}18`,
@@ -368,7 +368,7 @@ export function ProjectsSection() {
                         >
                           {project.number} // {project.theme.aesthetic}
                         </span>
-                        <span className="font-mono-tech text-[10px] text-[#8E9BB8]">
+                        <span className="font-mono-tech text-[11px] text-[#A7B3CE]">
                           {project.category} · {project.timeframe}
                         </span>
                       </div>
@@ -396,19 +396,19 @@ export function ProjectsSection() {
 
                       <div className="mt-3 space-y-2 text-xs leading-relaxed">
                         <p className="text-[#A7B3CE]">
-                          <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#B9A9FF]">
+                          <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#B9A9FF]">
                             Problem:{' '}
                           </span>
                           {project.problemStatement}
                         </p>
                         <p className="text-[#F4F3FF]">
-                          <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#42D9FF]">
+                          <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#42D9FF]">
                             Contribution:{' '}
                           </span>
                           {project.whatIBuilt}
                         </p>
                         <p className="text-[#A7B3CE]">
-                          <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#B9A9FF]">
+                          <span className="font-mono-tech text-[11px] uppercase tracking-wider text-[#B9A9FF]">
                             Outcome:{' '}
                           </span>
                           {project.outcomeSummary}
@@ -421,7 +421,7 @@ export function ProjectsSection() {
                         {project.stack.map((tech) => (
                           <span
                             key={tech}
-                            className="border border-[#B9A9FF]/15 bg-[#080B16]/90 px-2 py-1 font-mono-tech text-[10px] text-[#D7D5F0]"
+                            className="border border-[#B9A9FF]/15 bg-[#080B16]/90 px-2 py-1 font-mono-tech text-[11px] text-[#D7D5F0]"
                           >
                             {tech}
                           </span>

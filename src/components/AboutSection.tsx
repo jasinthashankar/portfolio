@@ -48,14 +48,14 @@ export function AboutSection() {
                 </div>
 
                 <div className="col-span-7 border-l border-[#695CFF]/45 pl-4">
-                  <span className="inline-flex items-center gap-1.5 font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#B9A9FF]">
+                  <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#B9A9FF]">
                     <Sparkles className="h-3 w-3 text-[#42D9FF]" />
                     Philosophy
                   </span>
                   <p className="mt-2 font-display text-base font-semibold leading-snug text-[#F4F3FF]">
                     &ldquo;Development is not just writing code—it&apos;s turning curiosity into experiences people actually use.&rdquo;
                   </p>
-                  <p className="mt-2 flex items-center gap-1.5 font-mono-tech text-[10px] text-[#8E9BB8]">
+                  <p className="mt-2 flex items-center gap-1.5 font-mono-tech text-[11px] text-[#A7B3CE]">
                     <MapPin className="h-3 w-3 text-[#42D9FF]" />
                     Chennai, India
                   </p>
@@ -70,7 +70,7 @@ export function AboutSection() {
                   key={detail.label}
                   className="flex items-baseline justify-between gap-4 border-b border-[#B9A9FF]/12 py-3"
                 >
-                  <span className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#8E9BB8]">
+                  <span className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#A7B3CE]">
                     {detail.label}
                   </span>
                   <span className="text-right text-xs font-medium text-[#F4F3FF] sm:text-sm">
@@ -139,7 +139,7 @@ export function AboutSection() {
                         : 'border-[#B9A9FF]/20 bg-[#101629]/80 text-[#A7B3CE]'
                     }`}
                   >
-                    <span className="font-mono-tech text-[10px] font-semibold text-[#42D9FF]">
+                    <span className="font-mono-tech text-[11px] font-semibold text-[#42D9FF]">
                       {step.phase}
                     </span>
                     <span className="font-display text-xs font-semibold">
@@ -188,7 +188,7 @@ export function AboutSection() {
                         {step.title}
                       </span>
                     </div>
-                    <span className="relative z-10 hidden font-mono-tech text-[10px] text-[#8E9BB8] sm:inline">
+                    <span className="relative z-10 hidden font-mono-tech text-[11px] text-[#A7B3CE] sm:inline">
                       {step.period}
                     </span>
                   </button>
@@ -207,7 +207,7 @@ export function AboutSection() {
                   transition={{ duration: 0.25 }}
                 >
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="border border-[#695CFF]/45 bg-[#695CFF]/20 px-2.5 py-1 font-mono-tech text-[10px] font-semibold uppercase tracking-[0.18em] text-[#B9A9FF]">
+                    <span className="border border-[#695CFF]/45 bg-[#695CFF]/20 px-2.5 py-1 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B9A9FF]">
                       Chapter {activeMilestone.phase}
                     </span>
                     <span className="font-mono-tech text-xs text-[#42D9FF]">
@@ -218,7 +218,7 @@ export function AboutSection() {
                   <h4 className="mt-4 font-display text-2xl font-bold text-[#F4F3FF] sm:text-3xl">
                     {activeMilestone.title}
                   </h4>
-                  <p className="mt-1 font-mono-tech text-xs text-[#8E9BB8]">
+                  <p className="mt-1 font-mono-tech text-xs text-[#A7B3CE]">
                     {activeMilestone.subtitle}
                   </p>
 
@@ -230,7 +230,7 @@ export function AboutSection() {
                     {activeMilestone.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="border border-[#B9A9FF]/18 bg-[#101629] px-2.5 py-1 font-mono-tech text-[10px] text-[#B9A9FF]"
+                        className="border border-[#B9A9FF]/18 bg-[#101629] px-2.5 py-1 font-mono-tech text-[11px] text-[#B9A9FF]"
                       >
                         {tag}
                       </span>

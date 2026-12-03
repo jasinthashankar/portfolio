@@ -164,7 +164,7 @@ export function CreativeSideSection() {
                 <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-start">
                   <div className="flex-1">
                     <span
-                      className="inline-block border px-2.5 py-1 font-mono-tech text-[10px] font-semibold uppercase tracking-[0.2em]"
+                      className="inline-block border px-2.5 py-1 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.18em]"
                       style={{
                         borderColor: `${item.accent}55`,
                         backgroundColor: `${item.accent}1A`,
