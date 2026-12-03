@@ -1,6 +1,21 @@
+import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Award, Cloud, Code2, Database, GitPullRequest, Layers } from 'lucide-react';
-import { CERTIFICATIONS } from '../data/portfolio';
+import {
+  ArrowUpRight,
+  Award,
+  ChevronDown,
+  Cloud,
+  Code2,
+  Database,
+  GitPullRequest,
+  Layers,
+  ShieldCheck,
+} from 'lucide-react';
+import {
+  CERTIFICATIONS,
+  CREDLY_BADGES,
+  CREDLY_PROFILE_URL,
+} from '../data/portfolio';
 import { SectionDivider } from './MotionPrimitives';
 
 const CERT_ICONS: Record<string, typeof Award> = {
@@ -14,13 +29,18 @@ const CERT_ICONS: Record<string, typeof Award> = {
 
 export function CertificationsSection() {
   const prefersReduced = useReducedMotion();
+  const [showAllBadges, setShowAllBadges] = useState(false);
 
   const spotlightIds = new Set(['mongodb', 'ssoc']);
   const spotlights = CERTIFICATIONS.filter((c) => spotlightIds.has(c.id));
   const ledgerItems = CERTIFICATIONS.filter((c) => !spotlightIds.has(c.id));
 
+  const visibleCredlyBadges = showAllBadges
+    ? CREDLY_BADGES
+    : CREDLY_BADGES.filter((b) => b.featured);
+
   return (
-    <section id="certifications" className="relative py-20 sm:py-28">
+    <section id="certifications" className="relative py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionDivider index="07" label="CREDENTIALS & MILESTONES" />
 
@@ -102,7 +122,7 @@ export function CertificationsSection() {
                         <Icon className="h-4 w-4" />
                       </span>
                       <div>
-                        <p className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#8E9BB8]">
+                        <p className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#A7B3CE]">
                           {cert.issuer} · {cert.category}
                         </p>
                         <h3 className="mt-1 font-display text-base font-bold text-[#F4F3FF] sm:text-lg">
@@ -121,6 +141,96 @@ export function CertificationsSection() {
                 );
               })}
             </div>
+          </div>
+        </div>
+
+        {/* Credly Certifications Subsection */}
+        <div id="credly-certifications" className="mt-14 border-t border-[#B9A9FF]/15 pt-12">
+          <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <span className="inline-flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#42D9FF]">
+                <ShieldCheck className="h-3.5 w-3.5 text-[#B9A9FF]" />
+                VERIFIED DIGITAL BADGES
+              </span>
+              <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#F4F3FF] sm:text-3xl">
+                Credly Certifications
+              </h3>
+              <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-[#A7B3CE] sm:text-sm">
+                {CREDLY_BADGES.length} verified badges issued by MongoDB and Amazon Web Services Training and Certification on my public Credly profile.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setShowAllBadges((prev) => !prev)}
+                aria-expanded={showAllBadges}
+                className="inline-flex min-h-[44px] items-center gap-2 border border-[#B9A9FF]/25 bg-[#101629] px-4 py-2.5 text-xs font-semibold text-[#F4F3FF] transition-colors hover:border-[#42D9FF] hover:text-[#42D9FF]"
+              >
+                <span>
+                  {showAllBadges
+                    ? 'Show Featured Badges'
+                    : `Show All ${CREDLY_BADGES.length} Badges`}
+                </span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                    showAllBadges ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              <a
+                href={CREDLY_PROFILE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-2 bg-[#5245E5] px-4 py-2.5 text-xs font-semibold text-[#F4F3FF] transition-colors hover:bg-[#42D9FF] hover:text-[#080B16]"
+              >
+                <span>View All Verified Badges</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {visibleCredlyBadges.map((badge, idx) => (
+              <motion.a
+                key={badge.id}
+                href={badge.verifyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: prefersReduced ? 0 : 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.05 }}
+                transition={{ duration: 0.35, delay: Math.min(idx, 5) * 0.04 }}
+                className="group flex min-h-[88px] items-start gap-3.5 border border-[#B9A9FF]/16 bg-[#0B1020]/90 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#42D9FF]/60 hover:bg-[#101629]"
+              >
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-[#B9A9FF]/20 bg-[#080B16] p-1">
+                  <img
+                    src={badge.imageUrl}
+                    alt={`${badge.name} badge`}
+                    width={40}
+                    height={40}
+                    loading="lazy"
+                    className="h-10 w-10 object-contain"
+                  />
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#B9A9FF]">
+                      {badge.issuer}
+                    </span>
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#42D9FF] opacity-75 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
+                  </div>
+                  <h4 className="mt-1 font-display text-sm font-bold leading-snug text-[#F4F3FF] group-hover:text-[#42D9FF]">
+                    {badge.name}
+                  </h4>
+                  <p className="mt-1.5 font-mono-tech text-[10px] text-[#A7B3CE]">
+                    Issued {badge.issuedAt} · Verify on Credly
+                  </p>
+                </div>
+              </motion.a>
+            ))}
           </div>
         </div>
       </div>

@@ -10,7 +10,7 @@ export function PageLoader() {
       setVisible(false);
       return;
     }
-    const timer = window.setTimeout(() => setVisible(false), 1050);
+    const timer = window.setTimeout(() => setVisible(false), 650);
     return () => window.clearTimeout(timer);
   }, [prefersReduced]);
 

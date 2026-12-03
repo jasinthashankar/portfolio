@@ -23,7 +23,7 @@ export function SnapshotBentoSection() {
   const prefersReduced = useReducedMotion();
 
   return (
-    <section id="snapshot" className="relative py-20 sm:py-24">
+    <section id="snapshot" className="relative py-16 sm:py-22">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionDivider index="03" label="PERSONAL DEVELOPER SNAPSHOT" />
 

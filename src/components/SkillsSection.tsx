@@ -37,7 +37,7 @@ export function SkillsSection() {
       : SKILL_CATEGORIES.filter((cat) => cat.id === selectedCategory);
 
   return (
-    <section id="skills" className="relative py-20 sm:py-28">
+    <section id="skills" className="relative py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionDivider index="04" label="MY TECHNICAL WORLD" />
 
@@ -68,17 +68,17 @@ export function SkillsSection() {
               role="tab"
               aria-selected={selectedCategory === 'all'}
               onClick={() => setSelectedCategory('all')}
-              className={`relative flex items-center justify-between px-4 py-3.5 text-left text-xs font-medium transition-colors sm:px-5 lg:py-4 ${
+              className={`relative flex min-h-[44px] items-center justify-between px-4 py-3 text-left text-xs font-medium transition-colors sm:px-5 lg:py-4 ${
                 selectedCategory === 'all'
                   ? 'text-[#F4F3FF]'
-                  : 'text-[#8E9BB8] hover:text-[#F4F3FF]'
+                  : 'text-[#A7B3CE] hover:text-[#F4F3FF]'
               }`}
             >
               {selectedCategory === 'all' && (
                 <motion.span
                   layoutId="skill-rail-active"
                   transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                  className="absolute inset-0 -z-0 border-l-2 border-[#42D9FF] bg-gradient-to-r from-[#695CFF]/22 to-transparent"
+                  className="absolute inset-0 -z-0 border-l-2 border-[#42D9FF] bg-gradient-to-r from-[#5245E5]/28 to-transparent"
                 />
               )}
               <span className="relative z-10 font-display text-sm font-semibold">
@@ -99,26 +99,26 @@ export function SkillsSection() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`relative flex items-center justify-between gap-2 border-t border-[#B9A9FF]/10 px-4 py-3.5 text-left text-xs font-medium transition-colors sm:px-5 lg:py-4 ${
+                  className={`relative flex min-h-[44px] items-center justify-between gap-2 border-t border-[#B9A9FF]/10 px-4 py-3 text-left text-xs font-medium transition-colors sm:px-5 lg:py-4 ${
                     isSelected
                       ? 'text-[#F4F3FF]'
-                      : 'text-[#8E9BB8] hover:text-[#F4F3FF]'
+                      : 'text-[#A7B3CE] hover:text-[#F4F3FF]'
                   }`}
                 >
                   {isSelected && (
                     <motion.span
                       layoutId="skill-rail-active"
                       transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                      className="absolute inset-0 -z-0 border-l-2 border-[#42D9FF] bg-gradient-to-r from-[#695CFF]/22 to-transparent"
+                      className="absolute inset-0 -z-0 border-l-2 border-[#42D9FF] bg-gradient-to-r from-[#5245E5]/28 to-transparent"
                     />
                   )}
                   <span className="relative z-10 flex items-center gap-2.5">
-                    <Icon className="h-3.5 w-3.5 text-[#695CFF]" />
+                    <Icon className="h-3.5 w-3.5 text-[#B9A9FF]" />
                     <span className="font-display text-xs font-semibold sm:text-sm">
                       {cat.title}
                     </span>
                   </span>
-                  <span className="relative z-10 font-mono-tech text-[10px] text-[#8E9BB8]">
+                  <span className="relative z-10 font-mono-tech text-[10px] text-[#A7B3CE]">
                     {cat.items.length}
                   </span>
                 </button>
@@ -133,10 +133,9 @@ export function SkillsSection() {
               return (
                 <motion.div
                   key={category.id}
-                  layout
-                  initial={prefersReduced ? undefined : { opacity: 0, y: 12 }}
+                  initial={prefersReduced ? undefined : { opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
+                  viewport={{ once: true, amount: 0.08 }}
                   transition={{ duration: 0.35, delay: idx * 0.04 }}
                   className="p-6 transition-colors hover:bg-[#101629]/45 sm:p-7"
                 >

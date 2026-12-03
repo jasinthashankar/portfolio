@@ -82,7 +82,7 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="relative py-20 sm:py-28">
+    <section id="contact" className="relative py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionDivider index="08" label="GET IN TOUCH" />
 
@@ -110,16 +110,20 @@ export function ContactSection() {
                   </span>
                 </h2>
                 <p className="mt-4 text-sm leading-relaxed text-[#A7B3CE] sm:text-base">
-                  I&apos;m always interested in exploring opportunities, collaborating on meaningful projects, and learning something new.
+                  I&apos;m always interested in exploring software engineering opportunities, collaborating on meaningful projects, and learning something new.
                 </p>
+                <div className="mt-4 inline-flex items-center gap-2 border border-[#42D9FF]/30 bg-[#080B16]/80 px-3 py-1.5 font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#42D9FF]">
+                  <span className="h-1.5 w-1.5 bg-[#42D9FF]" />
+                  Open to SWE Internships &amp; 2027 New-Grad Roles
+                </div>
               </div>
 
               <div className="mt-8 space-y-3">
-                {/* Email Card with Copy */}
-                <div className="flex items-center justify-between gap-3 border border-[#B9A9FF]/18 bg-[#080B16]/90 px-4 py-3.5">
+                {/* Email Card with Copy (44px min tap targets) */}
+                <div className="flex items-center justify-between gap-2 border border-[#B9A9FF]/20 bg-[#080B16]/90 px-3 py-2">
                   <a
                     href={`mailto:${PROFILE.socials.email}`}
-                    className="flex min-w-0 items-center gap-3 text-sm font-medium text-[#F4F3FF] transition-colors hover:text-[#42D9FF]"
+                    className="flex min-h-[44px] min-w-0 flex-1 items-center gap-3 text-sm font-medium text-[#F4F3FF] transition-colors hover:text-[#42D9FF]"
                   >
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-[#695CFF]/40 bg-[#695CFF]/15 text-[#B9A9FF]">
                       <Mail className="h-4 w-4" />
@@ -130,16 +134,16 @@ export function ContactSection() {
                     type="button"
                     onClick={handleCopyEmail}
                     aria-label="Copy email address"
-                    className="inline-flex shrink-0 items-center gap-1 border border-[#B9A9FF]/18 bg-[#101629] px-2.5 py-1.5 font-mono-tech text-[10px] text-[#D7D5F0] transition-colors hover:border-[#42D9FF] hover:text-[#42D9FF]"
+                    className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 border border-[#B9A9FF]/20 bg-[#101629] px-3 py-2 font-mono-tech text-[10px] text-[#E5E3FA] transition-colors hover:border-[#42D9FF] hover:text-[#42D9FF]"
                   >
                     {copiedEmail ? (
                       <>
-                        <Check className="h-3 w-3 text-[#42D9FF]" />
+                        <Check className="h-3.5 w-3.5 text-[#42D9FF]" />
                         <span>Copied</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="h-3 w-3" />
+                        <Copy className="h-3.5 w-3.5" />
                         <span>Copy</span>
                       </>
                     )}
@@ -152,26 +156,26 @@ export function ContactSection() {
                     href={PROFILE.socials.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between border border-[#B9A9FF]/18 bg-[#080B16]/90 px-4 py-3.5 text-sm font-medium text-[#F4F3FF] transition-colors hover:border-[#42D9FF] hover:text-[#42D9FF]"
+                    className="group flex min-h-[44px] items-center justify-between border border-[#B9A9FF]/20 bg-[#080B16]/90 px-4 py-3 text-sm font-medium text-[#F4F3FF] transition-colors hover:border-[#42D9FF] hover:text-[#42D9FF]"
                   >
                     <span className="flex items-center gap-2.5">
                       <Linkedin className="h-4 w-4 text-[#42D9FF]" />
                       <span>LinkedIn</span>
                     </span>
-                    <ArrowUpRight className="h-4 w-4 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight className="h-4 w-4 opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
 
                   <a
                     href={PROFILE.socials.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between border border-[#B9A9FF]/18 bg-[#080B16]/90 px-4 py-3.5 text-sm font-medium text-[#F4F3FF] transition-colors hover:border-[#42D9FF] hover:text-[#42D9FF]"
+                    className="group flex min-h-[44px] items-center justify-between border border-[#B9A9FF]/20 bg-[#080B16]/90 px-4 py-3 text-sm font-medium text-[#F4F3FF] transition-colors hover:border-[#42D9FF] hover:text-[#42D9FF]"
                   >
                     <span className="flex items-center gap-2.5">
-                      <Github className="h-4 w-4 text-[#695CFF]" />
+                      <Github className="h-4 w-4 text-[#B9A9FF]" />
                       <span>GitHub</span>
                     </span>
-                    <ArrowUpRight className="h-4 w-4 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight className="h-4 w-4 opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
                 </div>
               </div>
@@ -208,14 +212,14 @@ export function ContactSection() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your name"
-                    className="w-full border border-[#B9A9FF]/18 bg-[#101629] px-4 py-3 text-sm text-[#F4F3FF] placeholder-[#6B7794] transition-colors focus:border-[#42D9FF] focus:outline-none"
+                    className="w-full border border-[#B9A9FF]/22 bg-[#101629] px-4 py-3 text-sm text-[#F4F3FF] placeholder-[#8E9BB8] transition-colors focus:border-[#42D9FF] focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="mb-1.5 block font-mono-tech text-[11px] uppercase tracking-wider text-[#8E9BB8]"
+                    className="mb-1.5 block font-mono-tech text-[11px] uppercase tracking-wider text-[#A7B3CE]"
                   >
                     Email
                   </label>
@@ -227,7 +231,7 @@ export function ContactSection() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
-                    className="w-full border border-[#B9A9FF]/18 bg-[#101629] px-4 py-3 text-sm text-[#F4F3FF] placeholder-[#6B7794] transition-colors focus:border-[#42D9FF] focus:outline-none"
+                    className="w-full border border-[#B9A9FF]/22 bg-[#101629] px-4 py-3 text-sm text-[#F4F3FF] placeholder-[#8E9BB8] transition-colors focus:border-[#42D9FF] focus:outline-none"
                   />
                 </div>
               </div>
@@ -235,7 +239,7 @@ export function ContactSection() {
               <div className="mt-4">
                 <label
                   htmlFor="contact-message"
-                  className="mb-1.5 block font-mono-tech text-[11px] uppercase tracking-wider text-[#8E9BB8]"
+                  className="mb-1.5 block font-mono-tech text-[11px] uppercase tracking-wider text-[#A7B3CE]"
                 >
                   Message
                 </label>
@@ -247,7 +251,7 @@ export function ContactSection() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell me about the role, project, or collaboration idea..."
-                  className="w-full resize-none border border-[#B9A9FF]/18 bg-[#101629] px-4 py-3 text-sm text-[#F4F3FF] placeholder-[#6B7794] transition-colors focus:border-[#42D9FF] focus:outline-none"
+                  className="w-full resize-none border border-[#B9A9FF]/22 bg-[#101629] px-4 py-3 text-sm text-[#F4F3FF] placeholder-[#8E9BB8] transition-colors focus:border-[#42D9FF] focus:outline-none"
                 />
               </div>
 
@@ -273,7 +277,7 @@ export function ContactSection() {
                 <MagneticWrap strength={0.2}>
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 bg-[#695CFF] px-5 py-3 text-xs font-semibold text-[#F4F3FF] shadow-[0_10px_28px_rgba(105,92,255,0.35)] transition-colors hover:bg-[#42D9FF] hover:text-[#080B16]"
+                    className="inline-flex min-h-[44px] items-center gap-2 bg-[#5245E5] px-5 py-3 text-xs font-semibold text-[#F4F3FF] shadow-[0_10px_28px_rgba(82,69,229,0.4)] transition-colors hover:bg-[#42D9FF] hover:text-[#080B16]"
                   >
                     <Send className="h-3.5 w-3.5" />
                     <span>Send via Email App</span>
@@ -283,7 +287,7 @@ export function ContactSection() {
                 <button
                   type="button"
                   onClick={handleCopyDraft}
-                  className="inline-flex items-center gap-2 border border-[#B9A9FF]/20 bg-[#101629] px-4 py-3 text-xs font-medium text-[#D7D5F0] transition-colors hover:border-[#42D9FF] hover:text-[#42D9FF]"
+                  className="inline-flex min-h-[44px] items-center gap-2 border border-[#B9A9FF]/25 bg-[#101629] px-4 py-3 text-xs font-medium text-[#F4F3FF] transition-colors hover:border-[#42D9FF] hover:text-[#42D9FF]"
                 >
                   {copiedDraft ? (
                     <>

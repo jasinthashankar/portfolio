@@ -11,7 +11,7 @@ export function AboutSection() {
   const activeMilestone = JOURNEY_MILESTONES[activeIndex];
 
   return (
-    <section id="about" className="relative py-20 sm:py-28">
+    <section id="about" className="relative py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionDivider index="01" label="MORE THAN JUST CODE" />
 
@@ -124,9 +124,35 @@ export function AboutSection() {
           </div>
 
           <div className="grid grid-cols-1 border border-[#B9A9FF]/16 bg-[#0B1020]/85 lg:grid-cols-12">
-            {/* Stepper Selector */}
+            {/* Mobile Compact Horizontal Chapter Pill Bar (44px+ hit targets) */}
+            <div className="flex gap-2 overflow-x-auto border-b border-[#B9A9FF]/15 bg-[#090D1A] p-3 lg:hidden">
+              {JOURNEY_MILESTONES.map((step, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <button
+                    key={step.id}
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    className={`inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center gap-1.5 border px-3 py-2 text-left transition-colors ${
+                      isActive
+                        ? 'border-[#42D9FF] bg-[#5245E5]/35 text-[#F4F3FF]'
+                        : 'border-[#B9A9FF]/20 bg-[#101629]/80 text-[#A7B3CE]'
+                    }`}
+                  >
+                    <span className="font-mono-tech text-[10px] font-semibold text-[#42D9FF]">
+                      {step.phase}
+                    </span>
+                    <span className="font-display text-xs font-semibold">
+                      {step.title.split(' ')[0]}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Desktop Vertical Stepper Selector */}
             <div
-              className="divide-y divide-[#B9A9FF]/10 border-b border-[#B9A9FF]/15 bg-[#090D1A] lg:col-span-5 lg:border-b-0 lg:border-r"
+              className="hidden divide-y divide-[#B9A9FF]/10 border-b border-[#B9A9FF]/15 bg-[#090D1A] lg:col-span-5 lg:block lg:border-b-0 lg:border-r"
               role="tablist"
               aria-label="Developer journey milestones"
             >
@@ -139,21 +165,21 @@ export function AboutSection() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveIndex(idx)}
-                    className={`relative flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors sm:px-5 ${
-                      isActive ? 'text-[#F4F3FF]' : 'text-[#8E9BB8] hover:text-[#F4F3FF]'
+                    className={`relative flex min-h-[48px] w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors sm:px-5 ${
+                      isActive ? 'text-[#F4F3FF]' : 'text-[#A7B3CE] hover:text-[#F4F3FF]'
                     }`}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="journey-active-rail"
                         transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                        className="absolute inset-0 -z-0 border-l-2 border-[#42D9FF] bg-gradient-to-r from-[#695CFF]/22 to-transparent"
+                        className="absolute inset-0 -z-0 border-l-2 border-[#42D9FF] bg-gradient-to-r from-[#5245E5]/28 to-transparent"
                       />
                     )}
                     <div className="relative z-10 flex items-center gap-3">
                       <span
                         className={`font-mono-tech text-[11px] font-semibold ${
-                          isActive ? 'text-[#42D9FF]' : 'text-[#695CFF]'
+                          isActive ? 'text-[#42D9FF]' : 'text-[#B9A9FF]'
                         }`}
                       >
                         {step.phase}
@@ -213,21 +239,26 @@ export function AboutSection() {
                 </motion.div>
               </AnimatePresence>
 
-              {/* Next Chapter Control + Progress Strip */}
-              <div className="mt-8 flex items-center justify-between border-t border-[#B9A9FF]/12 pt-5">
-                <div className="flex items-center gap-1.5">
+              {/* Next Chapter Control + Progress Dots (44x44px accessible hit areas) */}
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-[#B9A9FF]/12 pt-4">
+                <div className="flex flex-wrap items-center">
                   {JOURNEY_MILESTONES.map((step, idx) => (
                     <button
                       key={step.id}
                       type="button"
                       aria-label={`Jump to chapter ${step.phase}`}
+                      aria-current={idx === activeIndex ? 'step' : undefined}
                       onClick={() => setActiveIndex(idx)}
-                      className={`h-1.5 transition-all duration-300 ${
-                        idx === activeIndex
-                          ? 'w-7 bg-[#42D9FF]'
-                          : 'w-2.5 bg-[#B9A9FF]/20 hover:bg-[#695CFF]'
-                      }`}
-                    />
+                      className="group/dot inline-flex h-11 min-w-[44px] items-center justify-center focus:outline-none focus-visible:ring-1 focus-visible:ring-[#42D9FF]"
+                    >
+                      <span
+                        className={`block h-1.5 transition-all duration-300 ${
+                          idx === activeIndex
+                            ? 'w-7 bg-[#42D9FF]'
+                            : 'w-2.5 bg-[#B9A9FF]/30 group-hover/dot:bg-[#B9A9FF]'
+                        }`}
+                      />
+                    </button>
                   ))}
                 </div>
 
@@ -236,7 +267,7 @@ export function AboutSection() {
                   onClick={() =>
                     setActiveIndex((prev) => (prev + 1) % JOURNEY_MILESTONES.length)
                   }
-                  className="inline-flex items-center gap-1.5 font-mono-tech text-xs text-[#42D9FF] transition-colors hover:text-[#F4F3FF]"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 px-3 font-mono-tech text-xs text-[#42D9FF] transition-colors hover:text-[#F4F3FF]"
                 >
                   <span>Next Chapter</span>
                   <ArrowRight className="h-3.5 w-3.5" />

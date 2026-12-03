@@ -14,8 +14,8 @@ export function Footer() {
               {PROFILE.name}
             </span>
           </div>
-          <p className="mt-2 font-mono-tech text-xs text-[#8E9BB8]">
-            Full-Stack Software Developer &amp; AI Engineer · {PROFILE.location}
+          <p className="mt-2 font-mono-tech text-xs text-[#A7B3CE]">
+            {PROFILE.professionalTitle} · {PROFILE.location}
           </p>
         </div>
 
@@ -23,7 +23,7 @@ export function Footer() {
           <a
             href={PROFILE.resumePath}
             download={PROFILE.resumeFilename}
-            className="inline-flex items-center gap-1.5 border border-[#B9A9FF]/18 bg-[#101629] px-3 py-1.5 text-xs text-[#D7D5F0] transition-colors hover:border-[#42D9FF] hover:text-[#42D9FF]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 border border-[#B9A9FF]/22 bg-[#101629] px-3.5 py-2 text-xs text-[#F4F3FF] transition-colors hover:border-[#42D9FF] hover:text-[#42D9FF]"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Resume PDF</span>
@@ -33,7 +33,7 @@ export function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub profile"
-            className="flex h-8 w-8 items-center justify-center border border-[#B9A9FF]/18 bg-[#101629] text-[#D7D5F0] transition-colors hover:border-[#42D9FF] hover:text-[#42D9FF]"
+            className="flex h-11 w-11 items-center justify-center border border-[#B9A9FF]/22 bg-[#101629] text-[#F4F3FF] transition-colors hover:border-[#42D9FF] hover:text-[#42D9FF]"
           >
             <Github className="h-4 w-4" />
           </a>
@@ -42,14 +42,14 @@ export function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn profile"
-            className="flex h-8 w-8 items-center justify-center border border-[#B9A9FF]/18 bg-[#101629] text-[#D7D5F0] transition-colors hover:border-[#42D9FF] hover:text-[#42D9FF]"
+            className="flex h-11 w-11 items-center justify-center border border-[#B9A9FF]/22 bg-[#101629] text-[#F4F3FF] transition-colors hover:border-[#42D9FF] hover:text-[#42D9FF]"
           >
             <Linkedin className="h-4 w-4" />
           </a>
           <a
             href={`mailto:${PROFILE.socials.email}`}
             aria-label="Send email"
-            className="flex h-8 w-8 items-center justify-center border border-[#B9A9FF]/18 bg-[#101629] text-[#D7D5F0] transition-colors hover:border-[#42D9FF] hover:text-[#42D9FF]"
+            className="flex h-11 w-11 items-center justify-center border border-[#B9A9FF]/22 bg-[#101629] text-[#F4F3FF] transition-colors hover:border-[#42D9FF] hover:text-[#42D9FF]"
           >
             <Mail className="h-4 w-4" />
           </a>

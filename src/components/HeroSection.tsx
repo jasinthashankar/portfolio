@@ -48,7 +48,7 @@ export function HeroSection() {
                 type="button"
                 onClick={() => setStatusExpanded((prev) => !prev)}
                 aria-expanded={statusExpanded}
-                className="group inline-flex items-center gap-2.5 border border-[#695CFF]/40 bg-[#101629]/90 px-3.5 py-2 text-left transition-colors hover:border-[#42D9FF]"
+                className="group inline-flex min-h-[44px] items-center gap-2.5 border border-[#695CFF]/40 bg-[#101629]/90 px-3.5 py-2 text-left transition-colors hover:border-[#42D9FF]"
               >
                 <span className="relative flex h-2 w-2 shrink-0">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#42D9FF] opacity-80" />
@@ -92,30 +92,40 @@ export function HeroSection() {
               </AnimatePresence>
             </motion.div>
 
-            {/* Creative Name Treatment with Staggered Letter Reveal */}
-            <div className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <div className="flex items-baseline gap-2">
-                <RevealLetters
-                  text={PROFILE.firstName}
-                  delayOffset={0.14}
-                  className="font-display text-2xl font-bold tracking-[0.18em] text-[#F4F3FF] sm:text-3xl"
-                />
-                <RevealLetters
-                  text={PROFILE.lastInitial}
-                  delayOffset={0.38}
-                  className="font-display text-2xl font-bold tracking-[0.12em] text-stroke-lavender sm:text-3xl"
-                />
+            {/* Creative Name Treatment + Professional Title */}
+            <div className="mb-4 space-y-2">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <div className="flex items-baseline gap-2">
+                  <RevealLetters
+                    text={PROFILE.firstName}
+                    delayOffset={0.14}
+                    className="font-display text-2xl font-bold tracking-[0.18em] text-[#F4F3FF] sm:text-3xl"
+                  />
+                  <RevealLetters
+                    text={PROFILE.lastInitial}
+                    delayOffset={0.38}
+                    className="font-display text-2xl font-bold tracking-[0.12em] text-stroke-lavender sm:text-3xl"
+                  />
+                </div>
+                <span className="hidden h-4 w-px bg-[#B9A9FF]/25 sm:inline-block" aria-hidden="true" />
+                <motion.span
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.5, delay: 0.48 }}
+                  className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#A7B3CE]"
+                >
+                  <MapPin className="h-3.5 w-3.5 text-[#42D9FF]" />
+                  {PROFILE.location}
+                </motion.span>
               </div>
-              <span className="hidden h-4 w-px bg-[#B9A9FF]/25 sm:inline-block" aria-hidden="true" />
-              <motion.span
+              <motion.p
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.48 }}
-                className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#8E9BB8]"
+                transition={{ duration: 0.5, delay: 0.42 }}
+                className="font-mono-tech text-xs font-medium tracking-[0.12em] text-[#B9A9FF] sm:text-sm"
               >
-                <MapPin className="h-3.5 w-3.5 text-[#42D9FF]" />
-                {PROFILE.location}
-              </motion.span>
+                {PROFILE.professionalTitle}
+              </motion.p>
             </div>
 
             {/* Oversized Cinematic Tagline & Supporting Headline */}
@@ -154,7 +164,7 @@ export function HeroSection() {
               <MagneticWrap strength={0.26}>
                 <a
                   href="#about"
-                  className="group relative inline-flex items-center gap-2.5 overflow-hidden border border-[#42D9FF]/50 bg-[#695CFF] px-6 py-3.5 text-sm font-semibold text-[#F4F3FF] shadow-[0_14px_40px_rgba(105,92,255,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_50px_rgba(66,217,255,0.3)]"
+                  className="group relative inline-flex min-h-[44px] items-center gap-2.5 overflow-hidden border border-[#42D9FF]/50 bg-[#5245E5] px-6 py-3 text-sm font-semibold text-[#F4F3FF] shadow-[0_14px_40px_rgba(82,69,229,0.4)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_50px_rgba(66,217,255,0.3)]"
                 >
                   <span
                     className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full"
@@ -169,29 +179,37 @@ export function HeroSection() {
                 <a
                   href={PROFILE.resumePath}
                   download={PROFILE.resumeFilename}
-                  className="group inline-flex items-center gap-2 border border-[#B9A9FF]/25 bg-[#101629]/90 px-6 py-3.5 text-sm font-semibold text-[#F4F3FF] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#42D9FF] hover:text-[#42D9FF]"
+                  className="group inline-flex min-h-[44px] items-center gap-2 border border-[#B9A9FF]/25 bg-[#101629]/90 px-6 py-3 text-sm font-semibold text-[#F4F3FF] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#42D9FF] hover:text-[#42D9FF]"
                 >
                   <Download className="h-4 w-4 text-[#B9A9FF] transition-transform duration-200 group-hover:translate-y-0.5 group-hover:text-[#42D9FF]" />
                   <span>Download Resume</span>
                 </a>
               </MagneticWrap>
+
+              <a
+                href="#projects"
+                className="inline-flex min-h-[44px] items-center gap-1.5 border-b border-[#42D9FF]/40 px-1 py-2 font-mono-tech text-xs uppercase tracking-[0.14em] text-[#42D9FF] transition-colors hover:border-[#F4F3FF] hover:text-[#F4F3FF]"
+              >
+                <span>View Flagship Projects</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
             </motion.div>
 
-            {/* Editorial Social Bar */}
+            {/* Editorial Social Bar (44px min tap height) */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.92 }}
-              className="mt-10 flex flex-wrap items-center gap-3 border-t border-[#B9A9FF]/12 pt-6"
+              className="mt-10 flex flex-wrap items-center gap-2.5 border-t border-[#B9A9FF]/12 pt-6"
             >
-              <span className="mr-1 font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#8E9BB8]">
+              <span className="mr-1 font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[#A7B3CE]">
                 Profiles
               </span>
               <a
                 href={PROFILE.socials.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-[#B9A9FF]/15 bg-[#101629]/70 px-3 py-1.5 text-xs font-medium text-[#D7D5F0] transition-colors hover:border-[#42D9FF]/60 hover:text-[#42D9FF]"
+                className="inline-flex min-h-[44px] items-center gap-2 border border-[#B9A9FF]/20 bg-[#101629]/75 px-3.5 py-2 text-xs font-medium text-[#E5E3FA] transition-colors hover:border-[#42D9FF]/60 hover:text-[#42D9FF]"
               >
                 <Github className="h-3.5 w-3.5" />
                 <span>GitHub</span>
@@ -200,14 +218,14 @@ export function HeroSection() {
                 href={PROFILE.socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-[#B9A9FF]/15 bg-[#101629]/70 px-3 py-1.5 text-xs font-medium text-[#D7D5F0] transition-colors hover:border-[#42D9FF]/60 hover:text-[#42D9FF]"
+                className="inline-flex min-h-[44px] items-center gap-2 border border-[#B9A9FF]/20 bg-[#101629]/75 px-3.5 py-2 text-xs font-medium text-[#E5E3FA] transition-colors hover:border-[#42D9FF]/60 hover:text-[#42D9FF]"
               >
                 <Linkedin className="h-3.5 w-3.5" />
                 <span>LinkedIn</span>
               </a>
               <a
                 href={`mailto:${PROFILE.socials.email}`}
-                className="inline-flex items-center gap-2 border border-[#B9A9FF]/15 bg-[#101629]/70 px-3 py-1.5 text-xs font-medium text-[#D7D5F0] transition-colors hover:border-[#42D9FF]/60 hover:text-[#42D9FF]"
+                className="inline-flex min-h-[44px] items-center gap-2 border border-[#B9A9FF]/20 bg-[#101629]/75 px-3.5 py-2 text-xs font-medium text-[#E5E3FA] transition-colors hover:border-[#42D9FF]/60 hover:text-[#42D9FF]"
               >
                 <Mail className="h-3.5 w-3.5" />
                 <span>{PROFILE.socials.email}</span>
@@ -345,10 +363,10 @@ export function HeroSection() {
                   <div className="absolute inset-x-3 bottom-3 flex items-center justify-between border border-[#B9A9FF]/20 bg-[#080B16]/82 px-3 py-2 backdrop-blur-md">
                     <div>
                       <p className="font-display text-xs font-bold tracking-wide text-[#F4F3FF]">
-                        JASINTHA S
+                        JASINTHA S.
                       </p>
-                      <p className="font-mono-tech text-[10px] text-[#8E9BB8]">
-                        Full-Stack &amp; AI Systems
+                      <p className="font-mono-tech text-[10px] text-[#A7B3CE]">
+                        Full-Stack &amp; AI Enthusiast
                       </p>
                     </div>
                     <span className="border border-[#695CFF]/40 bg-[#695CFF]/20 px-2 py-0.5 font-mono-tech text-[10px] font-semibold text-[#B9A9FF]">
@@ -370,7 +388,7 @@ export function HeroSection() {
         >
           <a
             href="#about"
-            className="group inline-flex flex-col items-center gap-2 text-xs text-[#8E9BB8] transition-colors hover:text-[#42D9FF]"
+            className="group inline-flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-2 px-3 py-1 text-xs text-[#A7B3CE] transition-colors hover:text-[#42D9FF]"
             aria-label="Scroll to About section"
           >
             <span className="font-mono-tech text-[10px] uppercase tracking-[0.26em]">

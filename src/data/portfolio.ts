@@ -15,6 +15,8 @@ export interface ProjectItem {
   theme: ProjectTheme;
   problemStatement: string;
   whatIBuilt: string;
+  architectureSummary: string;
+  outcomeSummary: string;
   stack: string[];
   features: string[];
   metrics?: { label: string; value: string }[];
@@ -50,6 +52,16 @@ export interface CertificationItem {
   category: 'Certification' | 'Academic' | 'Open Source' | 'Engineering';
 }
 
+export interface CredlyBadgeItem {
+  id: string;
+  name: string;
+  issuer: string;
+  issuedAt: string;
+  verifyUrl: string;
+  imageUrl: string;
+  featured?: boolean;
+}
+
 export interface JourneyMilestone {
   id: string;
   phase: string;
@@ -82,7 +94,8 @@ export const PROFILE = {
   firstName: 'JASINTHA',
   lastInitial: 'S.',
   shortName: 'Jasintha S',
-  projectTitle: 'JASINTHA S. — A Developer with a Creative Mind.',
+  professionalTitle: 'Software Developer | Full-Stack & AI Enthusiast',
+  projectTitle: 'JASINTHA S. — Software Developer | Full-Stack & AI Enthusiast',
   location: 'Chennai, India',
   availability: 'OPEN TO SOFTWARE DEVELOPMENT OPPORTUNITIES',
   tagline: 'I imagine. I experiment. I build.',
@@ -366,7 +379,7 @@ export const PROJECTS: ProjectItem[] = [
     timeframe: 'Aug 2026 – Oct 2026',
     featured: true,
     theme: {
-      primary: '#695CFF',
+      primary: '#5245E5',
       secondary: '#B9A9FF',
       glow: 'rgba(105, 92, 255, 0.22)',
       aesthetic: 'AI Analytics Intelligence',
@@ -375,6 +388,10 @@ export const PROJECTS: ProjectItem[] = [
       'Product teams drown in scattered CSV exports and raw customer feedback without tenant isolation, grounded Q&A, or reliable LLM fallbacks.',
     whatIBuilt:
       'An AI-powered customer-feedback intelligence platform engineered with multi-tenant MERN architecture, hybrid RAG Q&A, automated sentiment & theme classification, and Recharts analytics.',
+    architectureSummary:
+      'Multi-tenant MERN backend with workspace-scoped JWT RBAC (Admin/Analyst/Viewer), 384-d local embeddings + TF-IDF hybrid retrieval, refusal guardrails, and Claude/Gemini/local LLM fallback chain.',
+    outcomeSummary:
+      'Delivered as core intern build at Zidio Development with CSV ingestion, automated theme/sentiment classification, and Recharts analytics.',
     stack: [
       'MongoDB',
       'Express',
@@ -398,6 +415,8 @@ export const PROJECTS: ProjectItem[] = [
       { label: 'Access Tiers', value: '3 Roles' },
       { label: 'LLM Routing', value: '3 Fallbacks' },
     ],
+    liveUrl: 'https://loop-project-zidio.vercel.app',
+    githubUrl: 'https://github.com/jasinthashankar/Loop-project-Zidio',
     architectureHighlights: [
       'Combined dense 384-dimension local embeddings with sparse TF-IDF scoring and a refusal guardrail to minimize hallucinations on out-of-context queries.',
       'Enforced workspace-scoped JWT authorization middleware separating Admin, Analyst, and Viewer permissions across API endpoints.',
@@ -421,6 +440,10 @@ export const PROJECTS: ProjectItem[] = [
       'Developers waste time checking disconnected feeds for trending open-source repositories, remote roles, and relevant internships.',
     whatIBuilt:
       'An AI-powered developer opportunity discovery platform aggregating GitHub trending repositories, remote jobs, and internships with personalized Groq API recommendations and automated email alerts.',
+    architectureSummary:
+      'React frontend paired with FastAPI backend, APScheduler ingestion, SlowAPI rate limiting, GitHub OAuth + JWT auth, Supabase PostgreSQL with RLS, Groq recommendations, and Resend alerts.',
+    outcomeSummary:
+      'Deployed live on Vercel with automated scheduled syncing, personalized AI matching, and email digest delivery.',
     stack: [
       'React',
       'FastAPI',
@@ -470,6 +493,10 @@ export const PROJECTS: ProjectItem[] = [
       'Exact chunk deduplication misses near-identical byte sequences across cloud backups, leaving significant storage savings unrealized.',
     whatIBuilt:
       'A research-based cloud storage redundancy elimination system implementing FastCDC chunking, a Transformer encoder trained with contrastive learning, and BallTree similarity retrieval behind FastAPI and React/TypeScript interfaces.',
+    architectureSummary:
+      'FastCDC content-defined chunking -> PyTorch contrastive Transformer encoder -> BallTree nearest-neighbor lookup -> delta encoding & FastAPI/React-TS restoration pipeline.',
+    outcomeSummary:
+      'Achieved up to 87.8% storage savings (8.19x compression) vs 84.5% exact deduplication in reported experiments, with 100% bit-exact restoration verified by 269 pytest tests.',
     stack: [
       'Python',
       'PyTorch',
@@ -494,6 +521,7 @@ export const PROJECTS: ProjectItem[] = [
       { label: 'Restoration', value: '100% Bit-Exact' },
       { label: 'Verification', value: '269 Pytests' },
     ],
+    githubUrl: 'https://github.com/jasinthashankar/DCLC',
     architectureHighlights: [
       'Implemented the research pipeline end-to-end: FastCDC boundary slicing -> contrastive Transformer embeddings -> BallTree candidate search -> delta encoding.',
       'Benchmark runs achieved 8.19x compression (87.8% savings) over 84.5% baseline exact deduplication while guaranteeing lossless bit-exact reconstruction.',
@@ -504,19 +532,23 @@ export const PROJECTS: ProjectItem[] = [
     id: 'vaultshare',
     number: '04',
     title: 'VaultShare',
-    category: 'Full-Stack / Security',
+    category: 'Secure Digital File Sharing',
     timeframe: 'May 2026',
-    featured: true,
+    featured: false,
     theme: {
       primary: '#2EE6C5',
-      secondary: '#695CFF',
+      secondary: '#B9A9FF',
       glow: 'rgba(46, 230, 197, 0.18)',
-      aesthetic: 'Encrypted Digital Storage',
+      aesthetic: 'Controlled File Sharing',
     },
     problemStatement:
       'Ad-hoc file sharing links lack access accountability, secure credential hygiene, and usage visibility.',
     whatIBuilt:
       'A controlled file-sharing platform featuring JWT auth, bcrypt password hashing, hardened file uploads, Supabase PostgreSQL + Storage migration, audit logging, and a Chart.js analytics dashboard deployed on Render.',
+    architectureSummary:
+      'Node.js & Express API with Multer/Helmet upload hardening, bcrypt hashing, JWT auth, Supabase PostgreSQL + Storage persistence, and Chart.js audit telemetry.',
+    outcomeSummary:
+      'Migrated from local SQLite to Supabase cloud persistence with full access audit logging and deployed live on Render.',
     stack: [
       'Node.js',
       'Express',
@@ -540,6 +572,8 @@ export const PROJECTS: ProjectItem[] = [
       { label: 'Hardening', value: 'Helmet + bcrypt' },
       { label: 'Deploy', value: 'Render' },
     ],
+    liveUrl: 'https://vaultshare-1.onrender.com/',
+    githubUrl: 'https://github.com/jasinthashankar/vaultshare',
     architectureHighlights: [
       'Refactored local SQLite + disk storage into cloud-native Supabase PostgreSQL and Object Storage for production deployment on Render.',
       'Added granular audit trails and visual access analytics via Chart.js.',
@@ -551,7 +585,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'TableFlow',
     category: 'MERN Stack',
     timeframe: 'July 2026',
-    featured: true,
+    featured: false,
     theme: {
       primary: '#8B7EFF',
       secondary: '#42D9FF',
@@ -562,6 +596,10 @@ export const PROJECTS: ProjectItem[] = [
       'Hospitality operations require real-time coordination between floor tables, guest waitlists, and kitchen/service tickets with strict role separation.',
     whatIBuilt:
       'A full-stack MERN reservation and operations management platform with role-based dashboards, table CRUD, waitlist tracking, service tickets, HTTP-only cookie JWT auth, and Zod schema validation.',
+    architectureSummary:
+      'MERN full-stack app enforcing HTTP-only cookie JWT sessions, server-side role guards, and Zod input validation across table, waitlist, and ticket mutations.',
+    outcomeSummary:
+      'Delivered role-separated hospitality operations covering table CRUD, guest waitlist queues, and service ticketing.',
     stack: ['MongoDB', 'Express', 'React', 'Node.js', 'JWT Cookies', 'Zod'],
     features: [
       'Role-based operational dashboards with server-side role checks',
@@ -575,6 +613,7 @@ export const PROJECTS: ProjectItem[] = [
       { label: 'Validation', value: 'Zod Schemas' },
       { label: 'Stack', value: 'MERN' },
     ],
+    githubUrl: 'https://github.com/jasinthashankar/Table-flow',
     architectureHighlights: [
       'Replaced vulnerable localStorage tokens with HTTP-only cookie JWT sessions and strict server-side RBAC guards.',
       'Standardized API payload validation using Zod schemas across reservation, waitlist, and ticketing mutations.',
@@ -665,5 +704,184 @@ export const CERTIFICATIONS: CertificationItem[] = [
     detail: 'End-to-end delivery spanning MERN, FastAPI, Supabase PostgreSQL, and AI pipelines.',
     badge: '3+ Live Apps',
     category: 'Engineering',
+  },
+];
+
+export const CREDLY_PROFILE_URL = 'https://www.credly.com/users/jasintha-shankar';
+
+export const CREDLY_BADGES: CredlyBadgeItem[] = [
+  {
+    id: '509f33f8-da74-4918-ac00-56a2336ec88c',
+    name: 'Memory for AI Applications with MongoDB',
+    issuer: 'MongoDB',
+    issuedAt: '2026-07-25',
+    verifyUrl: 'https://www.credly.com/badges/509f33f8-da74-4918-ac00-56a2336ec88c',
+    imageUrl: 'https://images.credly.com/images/205bd33f-a6e5-4f00-8d1d-9c981b68e241/blob',
+    featured: true,
+  },
+  {
+    id: 'c9d51059-0b7a-44b3-8439-283afbec848d',
+    name: 'Using Voyage Models with MongoDB',
+    issuer: 'MongoDB',
+    issuedAt: '2026-07-25',
+    verifyUrl: 'https://www.credly.com/badges/c9d51059-0b7a-44b3-8439-283afbec848d',
+    imageUrl: 'https://images.credly.com/images/71458173-b969-4924-9d0e-84ae1afe5561/blob',
+    featured: true,
+  },
+  {
+    id: '142f0169-e159-4eae-8bb4-81679058aa8d',
+    name: 'AWS Educate Machine Learning Foundations - Training Badge',
+    issuer: 'Amazon Web Services Training and Certification',
+    issuedAt: '2026-07-24',
+    verifyUrl: 'https://www.credly.com/badges/142f0169-e159-4eae-8bb4-81679058aa8d',
+    imageUrl: 'https://images.credly.com/images/247efe36-9fa6-4209-ad56-0fd522283872/blob',
+    featured: true,
+  },
+  {
+    id: 'df3fbafb-e722-49fe-b3d4-624ce7570daf',
+    name: 'AI and Innovation: How MongoDB Enables a Resilient AI Strategy',
+    issuer: 'MongoDB',
+    issuedAt: '2026-07-21',
+    verifyUrl: 'https://www.credly.com/badges/df3fbafb-e722-49fe-b3d4-624ce7570daf',
+    imageUrl: 'https://images.credly.com/images/c8a24500-d484-4e48-825a-de40b4c5c948/blob',
+    featured: true,
+  },
+  {
+    id: 'fec84c9a-abd7-432b-8b14-acb39b95fe13',
+    name: 'AWS Educate Introduction to Generative AI - Training Badge',
+    issuer: 'Amazon Web Services Training and Certification',
+    issuedAt: '2026-07-12',
+    verifyUrl: 'https://www.credly.com/badges/fec84c9a-abd7-432b-8b14-acb39b95fe13',
+    imageUrl: 'https://images.credly.com/images/e50c657a-edd9-4c93-b1cf-2b6634b54abf/blob',
+    featured: true,
+  },
+  {
+    id: '8cf571d3-dc66-4951-9d0b-5c01e1a3ac24',
+    name: 'Building RAG Apps Using MongoDB',
+    issuer: 'MongoDB',
+    issuedAt: '2025-06-20',
+    verifyUrl: 'https://www.credly.com/badges/8cf571d3-dc66-4951-9d0b-5c01e1a3ac24',
+    imageUrl: 'https://images.credly.com/images/2aff887d-ee1e-479f-b26f-dcb20d647bd6/blob',
+    featured: true,
+  },
+  {
+    id: '03ae07b0-919a-4b3f-a26b-5575605b210a',
+    name: 'Building AI Apps with MongoDB on AWS',
+    issuer: 'MongoDB',
+    issuedAt: '2025-06-22',
+    verifyUrl: 'https://www.credly.com/badges/03ae07b0-919a-4b3f-a26b-5575605b210a',
+    imageUrl: 'https://images.credly.com/images/f741f439-557b-4a5a-a48b-4be7fa67fe2d/blob',
+  },
+  {
+    id: '96b597b0-1458-4cc0-bdf3-4babe0558059',
+    name: 'Building AI Agents with MongoDB',
+    issuer: 'MongoDB',
+    issuedAt: '2025-06-20',
+    verifyUrl: 'https://www.credly.com/badges/96b597b0-1458-4cc0-bdf3-4babe0558059',
+    imageUrl: 'https://images.credly.com/images/252ed95c-8043-44f5-ae1f-6f5a6cf313c4/blob',
+  },
+  {
+    id: '7613e370-9963-4273-bb0b-1064a879247e',
+    name: 'Building GenAI Applications with MongoDB',
+    issuer: 'MongoDB',
+    issuedAt: '2025-06-20',
+    verifyUrl: 'https://www.credly.com/badges/7613e370-9963-4273-bb0b-1064a879247e',
+    imageUrl: 'https://images.credly.com/images/5bca6dc6-1e23-4f72-9368-dbc0cbf8b5cc/blob',
+  },
+  {
+    id: '96e365b5-59d0-4708-bac3-b090ec050d97',
+    name: 'CRUD Operations in MongoDB',
+    issuer: 'MongoDB',
+    issuedAt: '2025-06-20',
+    verifyUrl: 'https://www.credly.com/badges/96e365b5-59d0-4708-bac3-b090ec050d97',
+    imageUrl: 'https://images.credly.com/images/d8f7a9d6-dad9-40cc-b389-a343d2d72a9e/blob',
+  },
+  {
+    id: '627067a4-3a56-403c-a4df-962fa853773b',
+    name: 'Deploying and Evaluating GenAI Apps with MongoDB',
+    issuer: 'MongoDB',
+    issuedAt: '2025-06-20',
+    verifyUrl: 'https://www.credly.com/badges/627067a4-3a56-403c-a4df-962fa853773b',
+    imageUrl: 'https://images.credly.com/images/30544d11-edec-4ea2-849c-7bf742e101ef/blob',
+  },
+  {
+    id: 'a6b376f7-e9b6-49f3-bf67-a16e5875742f',
+    name: 'MongoDB Aggregation Fundamentals',
+    issuer: 'MongoDB',
+    issuedAt: '2025-06-20',
+    verifyUrl: 'https://www.credly.com/badges/a6b376f7-e9b6-49f3-bf67-a16e5875742f',
+    imageUrl: 'https://images.credly.com/images/ca2735bc-3fbb-4536-839d-90d6047585d3/blob',
+  },
+  {
+    id: 'c4f6d272-1662-4a14-be6a-b36778271cd7',
+    name: 'MongoDB Query Optimization Techniques',
+    issuer: 'MongoDB',
+    issuedAt: '2025-06-20',
+    verifyUrl: 'https://www.credly.com/badges/c4f6d272-1662-4a14-be6a-b36778271cd7',
+    imageUrl: 'https://images.credly.com/images/e3d619cf-ce1f-4b75-ad4f-78c68cbbae51/blob',
+  },
+  {
+    id: '89fa1b23-470b-4ccd-8e1e-c584f2b5a712',
+    name: 'Securing MongoDB Atlas: Authentication & Authorization',
+    issuer: 'MongoDB',
+    issuedAt: '2025-06-20',
+    verifyUrl: 'https://www.credly.com/badges/89fa1b23-470b-4ccd-8e1e-c584f2b5a712',
+    imageUrl: 'https://images.credly.com/images/464ed8fc-5af5-48d5-8cfa-33b91f0c714d/blob',
+  },
+  {
+    id: '2cf53b9d-f266-4434-bc52-d841c11cdbb4',
+    name: 'Securing MongoDB Self-Managed: Authentication & Authorization',
+    issuer: 'MongoDB',
+    issuedAt: '2025-06-20',
+    verifyUrl: 'https://www.credly.com/badges/2cf53b9d-f266-4434-bc52-d841c11cdbb4',
+    imageUrl: 'https://images.credly.com/images/0a588ba1-5414-46f4-8fb6-7f646fe363e8/blob',
+  },
+  {
+    id: 'a8cdb268-4f8d-4091-b6ea-47848eed4940',
+    name: 'Building AI-Powered Search with MongoDB Vector Search',
+    issuer: 'MongoDB',
+    issuedAt: '2025-06-19',
+    verifyUrl: 'https://www.credly.com/badges/a8cdb268-4f8d-4091-b6ea-47848eed4940',
+    imageUrl: 'https://images.credly.com/images/730e9c82-7869-4288-b580-9f8500a94465/blob',
+  },
+  {
+    id: '64b71088-a19d-4fb9-9e15-1e1872a88a22',
+    name: 'From Relational Model (SQL) to MongoDBs Document Model',
+    issuer: 'MongoDB',
+    issuedAt: '2025-06-18',
+    verifyUrl: 'https://www.credly.com/badges/64b71088-a19d-4fb9-9e15-1e1872a88a22',
+    imageUrl: 'https://images.credly.com/images/234edfc5-0177-46e7-a61a-071f060af2f6/blob',
+  },
+  {
+    id: '3ca46f34-a5fc-40dc-a5b6-42652057aa0a',
+    name: 'MongoDB Advanced Schema Design Patterns and Anti-patterns Skill Badge',
+    issuer: 'MongoDB',
+    issuedAt: '2025-06-18',
+    verifyUrl: 'https://www.credly.com/badges/3ca46f34-a5fc-40dc-a5b6-42652057aa0a',
+    imageUrl: 'https://images.credly.com/images/592afcf7-1323-4dc4-af0d-0c3cad726e95/blob',
+  },
+  {
+    id: '47a47c14-b376-43c7-ad75-e2fdcbd329cd',
+    name: 'MongoDB Basics for Students',
+    issuer: 'MongoDB',
+    issuedAt: '2025-06-18',
+    verifyUrl: 'https://www.credly.com/badges/47a47c14-b376-43c7-ad75-e2fdcbd329cd',
+    imageUrl: 'https://images.credly.com/images/08974f21-b24f-4a0e-be9d-4ae904907259/blob',
+  },
+  {
+    id: '368a87a8-8de5-4560-b51d-77fc1e492c89',
+    name: 'MongoDB Schema Design Optimization Skill Badge',
+    issuer: 'MongoDB',
+    issuedAt: '2025-06-18',
+    verifyUrl: 'https://www.credly.com/badges/368a87a8-8de5-4560-b51d-77fc1e492c89',
+    imageUrl: 'https://images.credly.com/images/9aa3a2f5-20ad-4ba3-b7ac-dbc13f4db5db/blob',
+  },
+  {
+    id: 'b59bb51f-a812-4892-8a84-490bbb85507b',
+    name: 'MongoDB Schema Design Patterns and Anti-patterns Skill Badge',
+    issuer: 'MongoDB',
+    issuedAt: '2025-06-18',
+    verifyUrl: 'https://www.credly.com/badges/b59bb51f-a812-4892-8a84-490bbb85507b',
+    imageUrl: 'https://images.credly.com/images/71a08fbf-178b-4342-9b17-a5239942846c/blob',
   },
 ];

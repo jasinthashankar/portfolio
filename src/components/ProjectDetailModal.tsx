@@ -2,20 +2,27 @@ import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  ArrowLeft,
+  ArrowRight,
   CheckCircle2,
   ExternalLink,
   Github,
   Layers,
   X,
 } from 'lucide-react';
-import type { ProjectItem } from '../data/portfolio';
+import { PROJECTS, type ProjectItem } from '../data/portfolio';
 
 interface ProjectDetailModalProps {
   project: ProjectItem | null;
   onClose: () => void;
+  onSelectProject: (project: ProjectItem) => void;
 }
 
-export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps) {
+export function ProjectDetailModal({
+  project,
+  onClose,
+  onSelectProject,
+}: ProjectDetailModalProps) {
   useEffect(() => {
     if (!project) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -64,20 +71,20 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
               aria-hidden="true"
             />
 
-            {/* Close Button */}
+            {/* Close Button (44x44 min touch target) */}
             <button
               type="button"
               onClick={onClose}
               aria-label="Close project details"
-              className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center border border-[#B9A9FF]/20 bg-[#101629] text-[#A7B3CE] transition-colors hover:border-[#42D9FF] hover:text-[#42D9FF]"
+              className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center border border-[#B9A9FF]/25 bg-[#101629] text-[#F4F3FF] transition-colors hover:border-[#42D9FF] hover:text-[#42D9FF]"
             >
-              <X className="h-4 w-4" />
+              <X className="h-5 w-5" />
             </button>
 
             {/* Header */}
-            <div className="pr-12">
+            <div className="pr-14">
               <div className="flex flex-wrap items-center gap-2.5 font-mono-tech text-[11px] uppercase tracking-[0.18em]">
-                <span style={{ color: project.theme.primary }}>
+                <span style={{ color: project.theme.secondary }}>
                   CASE STUDY {project.number}
                 </span>
                 <span className="text-[#B9A9FF]/30">•</span>
@@ -129,7 +136,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                     </p>
                     <p
                       className="mt-0.5 font-display text-base font-bold"
-                      style={{ color: project.theme.primary }}
+                      style={{ color: project.theme.secondary }}
                     >
                       {metric.value}
                     </p>
@@ -198,33 +205,68 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
               </div>
             </div>
 
-            {/* Valid Links Only */}
-            {(project.liveUrl || project.githubUrl) && (
-              <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-[#B9A9FF]/15 pt-5">
-                {project.liveUrl && (
+            {/* Links & Case-Study Navigation */}
+            <div className="mt-7 flex flex-col gap-4 border-t border-[#B9A9FF]/15 pt-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-wrap items-center gap-3">
+                {project.liveUrl ? (
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-[#695CFF] px-4 py-2.5 text-xs font-semibold text-[#F4F3FF] transition-colors hover:bg-[#42D9FF] hover:text-[#080B16]"
+                    className="inline-flex min-h-[44px] items-center gap-2 bg-[#5245E5] px-4 py-2.5 text-xs font-semibold text-[#F4F3FF] transition-colors hover:bg-[#42D9FF] hover:text-[#080B16]"
                   >
-                    <span>View Project</span>
+                    <span>Live Demo</span>
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
+                ) : (
+                  <span
+                    aria-disabled="true"
+                    title="No deployed web demo — source code available on GitHub"
+                    className="inline-flex min-h-[44px] cursor-not-allowed items-center gap-2 border border-[#B9A9FF]/18 bg-[#080B16] px-4 py-2.5 font-mono-tech text-[11px] text-[#8E9BB8]"
+                  >
+                    <span>Live Demo Unavailable</span>
+                  </span>
                 )}
                 {project.githubUrl && (
                   <a
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 border border-[#B9A9FF]/25 bg-[#101629] px-4 py-2.5 text-xs font-semibold text-[#F4F3FF] transition-colors hover:border-[#42D9FF] hover:text-[#42D9FF]"
+                    className="inline-flex min-h-[44px] items-center gap-2 border border-[#B9A9FF]/25 bg-[#101629] px-4 py-2.5 text-xs font-semibold text-[#F4F3FF] transition-colors hover:border-[#42D9FF] hover:text-[#42D9FF]"
                   >
                     <Github className="h-3.5 w-3.5" />
                     <span>GitHub Repository</span>
                   </a>
                 )}
               </div>
-            )}
+
+              {/* Prev / Next Case Study Switcher */}
+              {(() => {
+                const idx = PROJECTS.findIndex((p) => p.id === project.id);
+                const prevProj = PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length];
+                const nextProj = PROJECTS[(idx + 1) % PROJECTS.length];
+                return (
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => onSelectProject(prevProj)}
+                      className="inline-flex min-h-[44px] items-center gap-1.5 border border-[#B9A9FF]/20 bg-[#101629] px-3 py-2 font-mono-tech text-[11px] text-[#E5E3FA] transition-colors hover:border-[#42D9FF] hover:text-[#42D9FF]"
+                    >
+                      <ArrowLeft className="h-3.5 w-3.5" />
+                      <span>{prevProj.number}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onSelectProject(nextProj)}
+                      className="inline-flex min-h-[44px] items-center gap-1.5 border border-[#B9A9FF]/20 bg-[#101629] px-3 py-2 font-mono-tech text-[11px] text-[#E5E3FA] transition-colors hover:border-[#42D9FF] hover:text-[#42D9FF]"
+                    >
+                      <span>{nextProj.number}</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                );
+              })()}
+            </div>
           </motion.div>
         </motion.div>
       )}

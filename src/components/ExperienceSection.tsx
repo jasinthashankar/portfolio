@@ -1,13 +1,13 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { Briefcase, Calendar, Globe } from 'lucide-react';
-import { EXPERIENCES } from '../data/portfolio';
+import { ArrowUpRight, Briefcase, Calendar, Download, Globe } from 'lucide-react';
+import { EXPERIENCES, PROFILE } from '../data/portfolio';
 import { SectionDivider } from './MotionPrimitives';
 
 export function ExperienceSection() {
   const prefersReduced = useReducedMotion();
 
   return (
-    <section id="experience" className="relative py-20 sm:py-28">
+    <section id="experience" className="relative py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionDivider index="06" label="PROFESSIONAL EXPERIENCE" />
 
@@ -101,6 +101,41 @@ export function ExperienceSection() {
             ))}
           </div>
         </div>
+
+        {/* Recruiter Action Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: prefersReduced ? 0 : 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.45 }}
+          className="mt-10 flex flex-col justify-between gap-4 border border-[#695CFF]/30 bg-gradient-to-r from-[#101629] to-[#0B1020] p-5 sm:flex-row sm:items-center sm:p-6"
+        >
+          <div>
+            <p className="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-[#42D9FF]">
+              For Hiring Teams &amp; Recruiters
+            </p>
+            <p className="mt-1 font-display text-base font-semibold text-[#F4F3FF] sm:text-lg">
+              Ready to contribute to full-stack engineering and AI product teams.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={PROFILE.resumePath}
+              download={PROFILE.resumeFilename}
+              className="inline-flex min-h-[44px] items-center gap-2 border border-[#B9A9FF]/25 bg-[#080B16] px-4 py-2.5 text-xs font-semibold text-[#F4F3FF] transition-colors hover:border-[#42D9FF] hover:text-[#42D9FF]"
+            >
+              <Download className="h-3.5 w-3.5 text-[#42D9FF]" />
+              <span>Download Resume</span>
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex min-h-[44px] items-center gap-1.5 bg-[#5245E5] px-4 py-2.5 text-xs font-semibold text-[#F4F3FF] transition-colors hover:bg-[#42D9FF] hover:text-[#080B16]"
+            >
+              <span>Schedule a Conversation</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -4,7 +4,6 @@ import {
   useMotionTemplate,
   useMotionValue,
   useReducedMotion,
-  useScroll,
   useSpring,
   useTransform,
 } from 'framer-motion';
@@ -246,86 +245,52 @@ const CONSTELLATION_NODES = [
 ];
 
 /**
- * Animated ambient midnight navy background with subtle parallax lighting & floating geometric grid nodes.
+ * Lightweight ambient midnight navy background using GPU-friendly CSS radial gradients
+ * and subtle stationary architectural grid (smooth mobile scrolling, zero heavy blur repaints).
  */
 export function AmbientBackdrop() {
   const prefersReduced = useReducedMotion();
-  const { scrollYProgress } = useScroll();
-  const orbY1 = useTransform(scrollYProgress, [0, 1], [0, -180]);
-  const orbY2 = useTransform(scrollYProgress, [0, 1], [0, 220]);
-  const gridY = useTransform(scrollYProgress, [0, 1], [0, -60]);
 
   return (
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-      {/* Precision architectural grid with subtle scroll parallax */}
-      <motion.div
-        style={prefersReduced ? undefined : { y: gridY }}
-        className="bg-midnight-grid absolute -inset-y-24 inset-x-0 opacity-75"
-      />
+      {/* Precision architectural grid */}
+      <div className="bg-midnight-grid absolute inset-0 opacity-75" />
       <div className="bg-grain absolute inset-0" />
 
-      {/* Subtle floating luminous particles */}
-      {CONSTELLATION_NODES.map((node, i) => (
-        <motion.span
-          key={i}
-          style={{
-            left: node.left,
-            top: node.top,
-            width: node.size,
-            height: node.size,
-            backgroundColor: node.color,
-            boxShadow: `0 0 12px ${node.color}`,
-          }}
-          animate={
-            prefersReduced
-              ? undefined
-              : {
-                  y: [0, -14, 0],
-                  opacity: [0.25, 0.75, 0.25],
-                }
-          }
-          transition={{
-            duration: 7 + (i % 3) * 2,
-            delay: node.delay,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-          className="absolute rounded-full"
-        />
-      ))}
-
-      {/* Top-left electric indigo atmospheric bloom */}
-      <motion.div
-        style={prefersReduced ? undefined : { y: orbY1 }}
-        animate={
-          prefersReduced
-            ? undefined
-            : {
-                scale: [1, 1.08, 1],
-                opacity: [0.16, 0.23, 0.16],
-              }
-        }
-        transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -left-40 -top-40 h-[560px] w-[560px] rounded-full bg-[#695CFF] blur-[160px]"
+      {/* Top-left electric indigo radial light (CSS radial-gradient, zero blur repaint cost) */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(640px circle at 12% 10%, rgba(105, 92, 255, 0.16), transparent 65%), radial-gradient(560px circle at 88% 36%, rgba(66, 217, 255, 0.10), transparent 65%), radial-gradient(600px circle at 40% 92%, rgba(185, 169, 255, 0.09), transparent 65%)',
+        }}
       />
 
-      {/* Mid-right vivid cyan atmospheric bloom */}
-      <motion.div
-        style={prefersReduced ? undefined : { y: orbY2 }}
-        animate={
-          prefersReduced
-            ? undefined
-            : {
-                scale: [1.05, 0.96, 1.05],
-                opacity: [0.1, 0.16, 0.1],
-              }
-        }
-        transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -right-48 top-[32%] h-[520px] w-[520px] rounded-full bg-[#42D9FF] blur-[170px]"
-      />
-
-      {/* Bottom soft lavender glow */}
-      <div className="absolute -bottom-48 left-1/3 h-[420px] w-[620px] rounded-full bg-[#695CFF]/15 blur-[160px]" />
+      {/* Minimalist subtle floating particles (transform/opacity only, disabled under reduced motion) */}
+      {!prefersReduced &&
+        CONSTELLATION_NODES.slice(0, 5).map((node, i) => (
+          <motion.span
+            key={i}
+            style={{
+              left: node.left,
+              top: node.top,
+              width: node.size,
+              height: node.size,
+              backgroundColor: node.color,
+            }}
+            animate={{
+              y: [0, -10, 0],
+              opacity: [0.25, 0.6, 0.25],
+            }}
+            transition={{
+              duration: 8 + i * 1.5,
+              delay: node.delay,
+              repeat: Infinity,
+              ease: 'easeInOut',
+            }}
+            className="hidden rounded-full sm:absolute sm:block"
+          />
+        ))}
     </div>
   );
 }

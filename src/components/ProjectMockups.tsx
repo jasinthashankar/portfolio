@@ -282,7 +282,7 @@ export function VaultShareMockup() {
         <div className="flex items-center gap-2">
           <FileLock2 className="h-3.5 w-3.5 text-[#2EE6C5]" />
           <span className="font-mono-tech text-[10px] text-[#F4F3FF]">
-            vaultshare // encrypted storage
+            vaultshare // controlled file sharing
           </span>
         </div>
         <span className="border border-[#2EE6C5]/35 bg-[#2EE6C5]/12 px-2 py-0.5 font-mono-tech text-[9px] text-[#2EE6C5]">
