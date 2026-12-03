@@ -64,7 +64,7 @@ function ProjectActionButtons({
         <span>View Details</span>
       </button>
 
-      {project.liveUrl ? (
+      {project.liveUrl && (
         <a
           href={project.liveUrl}
           target="_blank"
@@ -74,14 +74,6 @@ function ProjectActionButtons({
           <span>Live Demo</span>
           <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
         </a>
-      ) : (
-        <span
-          aria-disabled="true"
-          title="No deployed web demo — source code available on GitHub"
-          className="inline-flex min-h-[44px] cursor-not-allowed items-center gap-1.5 border border-[#B9A9FF]/15 bg-[#080B16]/70 px-3.5 py-2.5 font-mono-tech text-[11px] text-[#8E9BB8]"
-        >
-          <span>Live Demo Unavailable</span>
-        </span>
       )}
 
       {project.githubUrl && (

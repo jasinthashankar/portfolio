@@ -208,7 +208,7 @@ export function ProjectDetailModal({
             {/* Links & Case-Study Navigation */}
             <div className="mt-7 flex flex-col gap-4 border-t border-[#B9A9FF]/15 pt-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-wrap items-center gap-3">
-                {project.liveUrl ? (
+                {project.liveUrl && (
                   <a
                     href={project.liveUrl}
                     target="_blank"
@@ -218,14 +218,6 @@ export function ProjectDetailModal({
                     <span>Live Demo</span>
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
-                ) : (
-                  <span
-                    aria-disabled="true"
-                    title="No deployed web demo — source code available on GitHub"
-                    className="inline-flex min-h-[44px] cursor-not-allowed items-center gap-2 border border-[#B9A9FF]/18 bg-[#080B16] px-4 py-2.5 font-mono-tech text-[11px] text-[#8E9BB8]"
-                  >
-                    <span>Live Demo Unavailable</span>
-                  </span>
                 )}
                 {project.githubUrl && (
                   <a
