@@ -1,3 +1,12 @@
+import loopLiveImg from '../assets/projects/loop-live.png';
+import devfinderHomeImg from '../assets/projects/devfinder-home.png';
+import devfinderReposImg from '../assets/projects/devfinder-repos.png';
+import devfinderRecsImg from '../assets/projects/devfinder-recs.png';
+import devfinderJobsImg from '../assets/projects/devfinder-jobs.png';
+import dclcEvaluationImg from '../assets/projects/dclc-evaluation.png';
+import dclcTradeoffImg from '../assets/projects/dclc-tradeoff.png';
+import vaultshareLiveImg from '../assets/projects/vaultshare-live.png';
+
 export interface ProjectTheme {
   primary: string;
   secondary: string;
@@ -5,18 +14,28 @@ export interface ProjectTheme {
   aesthetic: string;
 }
 
+export interface ProjectScreenshot {
+  src: string;
+  label: string;
+  caption: string;
+}
+
 export interface ProjectItem {
   id: string;
   number: string;
   title: string;
   category: string;
+  track: 'ai-research' | 'full-stack';
   timeframe: string;
   featured: boolean;
   theme: ProjectTheme;
+  visualMode: 'screenshot' | 'gallery' | 'schematic';
+  screenshots?: ProjectScreenshot[];
   problemStatement: string;
   whatIBuilt: string;
   architectureSummary: string;
   outcomeSummary: string;
+  engineeringDecisions: string[];
   stack: string[];
   features: string[];
   metrics?: { label: string; value: string }[];
@@ -43,6 +62,14 @@ export interface SkillCategory {
   items: { name: string; tag?: string }[];
 }
 
+export interface ToolkitNode {
+  id: string;
+  name: string;
+  layer: 'Languages' | 'Frameworks' | 'Data & Storage' | 'AI / ML' | 'Platforms & Auth';
+  role: string;
+  projects: string[];
+}
+
 export interface CertificationItem {
   id: string;
   title: string;
@@ -50,6 +77,7 @@ export interface CertificationItem {
   detail: string;
   badge: string;
   category: 'Certification' | 'Academic' | 'Open Source' | 'Engineering';
+  verificationNote?: string;
 }
 
 export interface CredlyBadgeItem {
@@ -74,9 +102,12 @@ export interface JourneyMilestone {
 
 export interface CreativeInterest {
   id: string;
+  issueNo: string;
   category: string;
   title: string;
+  subtitle: string;
   description: string;
+  studioNote: string;
   accent: string;
 }
 
@@ -93,15 +124,16 @@ export const PROFILE = {
   name: 'JASINTHA S.',
   firstName: 'JASINTHA',
   lastInitial: 'S.',
-  shortName: 'Jasintha S',
+  shortName: 'Jasintha S.',
   professionalTitle: 'Software Developer | Full-Stack & AI Enthusiast',
-  projectTitle: 'JASINTHA S. — Software Developer | Full-Stack & AI Enthusiast',
+  projectTitle: 'JASINTHA S. — Creative Developer Lab | Software Developer',
   location: 'Chennai, India',
-  availability: 'OPEN TO SOFTWARE DEVELOPMENT OPPORTUNITIES',
-  tagline: 'I imagine. I experiment. I build.',
-  supportingHeadline: 'Turning creative ideas into intelligent digital experiences.',
+  availability: 'CREATIVE DEVELOPER LAB · OPEN TO ROLES',
+  tagline: 'Curiosity is my creative engine.',
+  supportingHeadline:
+    'I turn ideas into software, experiments into products, and problems into possibilities.',
   description:
-    'Software developer exploring the intersection of full-stack engineering, artificial intelligence and creative problem-solving.',
+    'Computer Science & Engineering student (B.E. ’27, 8.14 CGPA) building production-grade full-stack applications, hybrid RAG systems, and neural storage pipelines.',
   resumePath: '/Jasintha_S_Resume.pdf',
   resumeFilename: 'Jasintha_S_Resume.pdf',
   socials: {
@@ -112,16 +144,17 @@ export const PROFILE = {
 };
 
 export const ABOUT = {
-  heading: 'More Than Just Code.',
+  heading: 'THE MIND BEHIND THE CODE',
+  subheading: 'Story, curiosity, and the craft between experiments.',
   paragraphs: [
-    "I'm Jasintha, a Computer Science and Engineering student with a curiosity for technology and a passion for creativity.",
-    'My journey started with learning how things work and gradually grew into building applications, exploring artificial intelligence, and solving real-world problems through software.',
-    'I enjoy learning through experimentation, taking on new challenges, and turning ideas into something people can actually use.',
-    "For me, development is not just about writing code. It's about creativity, curiosity, problem-solving, and continuous growth.",
+    "I'm Jasintha, a Computer Science and Engineering undergraduate at Anand Institute of Higher Technology, Chennai (8.14 CGPA). I didn't start coding to chase trends—I started because taking software apart and rebuilding it felt like sketching on an endless canvas.",
+    'From building full-stack web apps with authentication, role permissions, and PostgreSQL/MongoDB storage to implementing research papers like neural delta deduplication in PyTorch, I learn fastest by shipping real systems and testing where they break.',
+    'Two remote internships (Techno Versatile and Zidio Development) taught me how production UI details, resilient AI fallbacks, and clean team codebases actually hold together outside classrooms.',
+    "Outside the editor, drawing, mehndi geometry, music, cinema, cricket, and tennis shape how I think about rhythm, symmetry, timing, and patience when solving hard engineering problems.",
   ],
   personalDetails: [
     { label: 'Location', value: 'Chennai, India' },
-    { label: 'Institution', value: 'Anand Institute of Higher Technology' },
+    { label: 'Institution', value: 'Anand Institute of Higher Technology, Kazhipattur' },
     { label: 'Degree', value: 'B.E. Computer Science & Engineering' },
     { label: 'Academic Standing', value: 'CGPA 8.14 / 10 (2023–2027)' },
   ],
@@ -132,41 +165,41 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     id: 'cse-foundation',
     phase: '01',
     period: '2023 – 2027',
-    title: 'Computer Science & Engineering Journey',
-    subtitle: 'Anand Institute of Higher Technology, Chennai',
+    title: 'Computer Science Foundations',
+    subtitle: 'Anand Institute of Higher Technology, Chennai · CGPA 8.14',
     description:
-      'Started my B.E. in Computer Science and Engineering (CGPA: 8.14), building a disciplined foundation in Data Structures & Algorithms, OOP, Cloud Computing, Machine Learning, and Computer Networks.',
-    tags: ['DSA', 'OOP', 'Cloud Computing', 'Computer Networks'],
+      'Started my B.E. in Computer Science and Engineering, building disciplined fundamentals in Data Structures & Algorithms, OOP, Machine Learning, Cloud Computing, and Computer Networks.',
+    tags: ['DSA', 'OOPs', 'Machine Learning', 'Cloud Computing', 'Computer Networks'],
   },
   {
     id: 'web-exploration',
     phase: '02',
     period: 'Foundations',
-    title: 'Exploring Programming & Web Development',
+    title: 'Code & Web Experiments',
     subtitle: 'Python · JavaScript · TypeScript · SQL',
     description:
-      'Moved from understanding core programming concepts to crafting responsive, accessible web interfaces with React, HTML, CSS, Tailwind CSS, and relational/NoSQL databases.',
-    tags: ['Python', 'TypeScript', 'React', 'Tailwind CSS'],
+      'Moved from core algorithmic exercises to responsive, accessible interfaces with React, TypeScript, Tailwind CSS, and relational/NoSQL databases.',
+    tags: ['Python', 'JavaScript', 'TypeScript', 'React', 'SQL'],
   },
   {
     id: 'fullstack-builds',
     phase: '03',
     period: 'May – July 2026',
-    title: 'Developing Full-Stack Applications',
-    subtitle: 'VaultShare & TableFlow',
+    title: 'Shipping Full-Stack Systems',
+    subtitle: 'VaultShare (May 2026) & TableFlow (July 2026)',
     description:
-      'Shipped production-minded full-stack platforms: VaultShare (Node.js, Express, Supabase PostgreSQL + Storage, audit analytics, deployed on Render) and TableFlow (MERN operations console with HTTP-only JWT cookies and Zod validation).',
-    tags: ['MERN', 'Supabase', 'JWT Auth', 'Render'],
+      'Engineered VaultShare (Node.js, Express, Supabase PostgreSQL + Storage, bcrypt, Multer/Helmet hardening, Chart.js audit logs on Render) and TableFlow (MERN reservations, HTTP-only cookie JWT, server-side role checks, Zod validation).',
+    tags: ['Node.js', 'Express', 'Supabase', 'MERN', 'HTTP-Only JWT'],
   },
   {
     id: 'techno-versatile',
     phase: '04',
     period: 'June – July 2026',
     title: 'Techno Versatile Internship',
-    subtitle: 'Web Development Intern · Chennai, Tamil Nadu',
+    subtitle: 'Web Development Intern · Remote',
     description:
-      'Redesigned the Nearvo Admin Portal using React, TypeScript, and Tailwind CSS breakpoints, built Framer Motion UI animations and Recharts visualizations, and shipped production features.',
-    tags: ['Nearvo Admin', 'React', 'TypeScript', 'Framer Motion'],
+      'Led a responsive redesign of the Nearvo Admin Portal in React and TypeScript using Tailwind CSS breakpoints, built Framer Motion UI animations and Recharts data visualizations, and contributed production features.',
+    tags: ['Nearvo Admin', 'React', 'TypeScript', 'Framer Motion', 'Recharts'],
   },
   {
     id: 'zidio-development',
@@ -175,63 +208,97 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     title: 'Zidio Development Internship',
     subtitle: 'Web Development Intern · Remote',
     description:
-      'Engineered LOOP, a multi-tenant AI customer-feedback intelligence platform featuring JWT RBAC, hybrid RAG Q&A (384-dim embeddings + TF-IDF) with refusal guardrails, and Claude/Gemini/local fallbacks.',
-    tags: ['LOOP', 'Multi-Tenant MERN', 'Hybrid RAG', 'Recharts'],
+      'Built LOOP, a multi-tenant AI customer-feedback intelligence platform (MERN) with Admin/Analyst/Viewer JWT RBAC, hybrid RAG Q&A (384-d embeddings + TF-IDF) with refusal guardrails, Claude/Gemini/local fallbacks, CSV import, and Recharts analytics.',
+    tags: ['LOOP', 'Multi-Tenant MERN', 'Hybrid RAG', '384-d Embeddings'],
   },
   {
     id: 'ai-research',
     phase: '06',
     period: 'June – October 2026',
-    title: 'Exploring AI Applications & Research Systems',
-    subtitle: 'DevFinder & DCLC',
+    title: 'AI Discovery & Neural Compression Research',
+    subtitle: 'DevFinder (June 2026) & DCLC (Oct 2026)',
     description:
-      'Built DevFinder (FastAPI, Groq API recommendations, GitHub OAuth, Supabase RLS, deployed on Vercel) and DCLC, a research-based cloud redundancy elimination system achieving 87.8% storage savings with 100% bit-exact restoration across a 269-test pytest suite.',
-    tags: ['FastAPI', 'Groq API', 'PyTorch', 'FastCDC + BallTree'],
+      'Built DevFinder (FastAPI, APScheduler, Supabase RLS, GitHub OAuth, Groq recommendations, deployed on Vercel) and DCLC, achieving up to 87.8% storage savings (8.19x compression) vs 84.5% exact deduplication with 100% bit-exact restoration across a 269-test pytest suite.',
+    tags: ['FastAPI', 'Groq API', 'PyTorch', 'FastCDC', 'BallTree'],
   },
   {
     id: 'continuous-growth',
     phase: '07',
     period: 'Ongoing',
-    title: 'Continuously Improving Engineering Craft',
-    subtitle: 'Certifications & Open Source',
+    title: 'Open Source & Verified Craft',
+    subtitle: 'SSoC Season 6 · IIT Kanpur NPTEL · Credly',
     description:
-      'Earned MongoDB Certified Developer Associate (C100DEV), scored 66% (25/25 assignments) in NPTEL Cloud Computing (IIT Kanpur), completed NASSCOM & Accenture Nordics credentials, and contributed to Climate Shield in SSoC Season 6.',
-    tags: ['C100DEV', 'IIT Kanpur NPTEL', 'SSoC Season 6', 'Open Source'],
+      'Contributed features to Climate Shield in SSoC Season 6, scored 66% (25/25 assignments) in NPTEL Cloud Computing (IIT Kanpur), completed NASSCOM & Accenture Nordics Forage credentials, and earned 21 public Credly skill badges.',
+    tags: ['SSoC Season 6', 'IIT Kanpur NPTEL', 'MongoDB', 'Credly'],
   },
 ];
 
 export const CREATIVE_SIDE: CreativeInterest[] = [
   {
-    id: 'creativity',
-    category: 'CREATIVITY',
-    title: 'Drawing & Mehndi Art',
+    id: 'drawing',
+    issueNo: 'NOTE 01',
+    category: 'Visual Arts',
+    title: 'Drawing',
+    subtitle: 'Line weight, observation & negative space',
     description:
-      'Freehand sketching and intricate mehndi patterns sharpen my eye for symmetry, negative space, patience, and fine visual detail—habits that naturally carry into UI composition.',
-    accent: '#B9A9FF',
+      'Sketching on paper slows my brain down after hours of debugging. Studying light, shadow, and proportion trains how I judge layout hierarchy and spacing in software interfaces.',
+    studioNote: 'Focus: Pencil studies, clean silhouettes & visual restraint.',
+    accent: '#D2F865',
   },
   {
-    id: 'curiosity',
-    category: 'CURIOSITY',
-    title: 'Exploring Technologies & Learning',
+    id: 'mehndi',
+    issueNo: 'NOTE 02',
+    category: 'Craft & Pattern',
+    title: 'Mehndi Art',
+    subtitle: 'Precision symmetry under a steady hand',
     description:
-      'Whether dissecting a research paper on neural compression or testing a new inference API, I love figuring out how systems work under the hood and turning curiosity into prototypes.',
-    accent: '#42D9FF',
+      'Intricate mehndi work is pure algorithmic geometry applied freehand—repeating motifs that scale cleanly from fine borders to dense mandalas without an undo button.',
+    studioNote: 'Focus: Radial symmetry, patience & micro-detailing.',
+    accent: '#B6A6FF',
   },
   {
-    id: 'entertainment',
-    category: 'ENTERTAINMENT',
-    title: 'Music & Movies',
+    id: 'music',
+    issueNo: 'NOTE 03',
+    category: 'Soundtrack',
+    title: 'Music',
+    subtitle: 'Flow-state instrumentation & acoustic rhythm',
     description:
-      'Good soundtracks power my late-night debugging sessions, and great cinema inspires how I think about pacing, storytelling, and emotional atmosphere in digital experiences.',
-    accent: '#695CFF',
+      'Music sets the tempo for late-night architecture sessions—helping me stay locked in while tracing async API pipelines or refining motion curves.',
+    studioNote: 'Focus: Deep focus playlists & rhythmic pacing.',
+    accent: '#8AF2C9',
   },
   {
-    id: 'sports',
-    category: 'SPORTS',
-    title: 'Cricket & Tennis',
+    id: 'movies',
+    issueNo: 'NOTE 04',
+    category: 'Visual Storytelling',
+    title: 'Movies',
+    subtitle: 'Pacing, cinematography & narrative arcs',
     description:
-      'Playing and following cricket and tennis keeps me grounded in strategy, quick reflexes, teamwork, and staying composed under pressure.',
-    accent: '#2EE6C5',
+      'Great cinema inspires how digital products should unfold: deliberate openings, crisp scene transitions, and atmosphere that never feels accidental.',
+    studioNote: 'Focus: Frame composition, lighting & editorial storytelling.',
+    accent: '#D2F865',
+  },
+  {
+    id: 'cricket',
+    issueNo: 'NOTE 05',
+    category: 'Field Strategy',
+    title: 'Cricket',
+    subtitle: 'Reading game state & composure under pressure',
+    description:
+      'Following and playing cricket reinforces situational awareness—adapting tactics ball by ball, trusting teammates, and pacing a long innings steadily.',
+    studioNote: 'Focus: Tactical adaptation, patience & team coordination.',
+    accent: '#8AF2C9',
+  },
+  {
+    id: 'tennis',
+    issueNo: 'NOTE 06',
+    category: 'Court Craft',
+    title: 'Tennis',
+    subtitle: 'Footwork, reflexes & precision placement',
+    description:
+      'Tennis strips competition down to footwork, anticipation, and split-second angle adjustments—reminding me that small directional refinements win rallies.',
+    studioNote: 'Focus: Agility, precision angles & solo discipline.',
+    accent: '#B6A6FF',
   },
 ];
 
@@ -370,133 +437,223 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
 ];
 
+export const COURSEWORK = [
+  'Data Structures & Algorithms',
+  'Object-Oriented Programming',
+  'Machine Learning',
+  'Cloud Computing',
+  'Computer Networks',
+];
+
+export const TOOLKIT_NODES: ToolkitNode[] = [
+  { id: 'python', name: 'Python', layer: 'Languages', role: 'FastAPI backends, PyTorch research pipelines & ML orchestration', projects: ['DevFinder', 'DCLC'] },
+  { id: 'javascript', name: 'JavaScript', layer: 'Languages', role: 'Full-stack MERN services, REST APIs & browser clients', projects: ['LOOP', 'VaultShare', 'TableFlow'] },
+  { id: 'typescript', name: 'TypeScript', layer: 'Languages', role: 'Typed React interfaces, API contracts & schema validation', projects: ['DCLC', 'Nearvo'] },
+  { id: 'sql', name: 'SQL', layer: 'Languages', role: 'Relational modeling, RLS policies & audit logging queries', projects: ['DevFinder', 'VaultShare'] },
+  { id: 'react', name: 'React', layer: 'Frameworks', role: 'Component architecture, dashboards & interactive state UIs', projects: ['LOOP', 'DevFinder', 'DCLC', 'TableFlow', 'Nearvo'] },
+  { id: 'nodejs', name: 'Node.js', layer: 'Frameworks', role: 'Event-driven backend runtimes & file upload services', projects: ['LOOP', 'VaultShare', 'TableFlow'] },
+  { id: 'express', name: 'Express', layer: 'Frameworks', role: 'Middleware chains, JWT RBAC & REST routing', projects: ['LOOP', 'VaultShare', 'TableFlow'] },
+  { id: 'fastapi', name: 'FastAPI', layer: 'Frameworks', role: 'Async Python APIs, APScheduler jobs & model inference endpoints', projects: ['DevFinder', 'DCLC'] },
+  { id: 'flask', name: 'Flask', layer: 'Frameworks', role: 'Lightweight Python web services & rapid prototyping', projects: ['DCLC'] },
+  { id: 'mongodb', name: 'MongoDB', layer: 'Data & Storage', role: 'Multi-tenant document stores & Atlas cloud persistence', projects: ['LOOP', 'TableFlow'] },
+  { id: 'supabase', name: 'Supabase', layer: 'Data & Storage', role: 'Managed PostgreSQL with RLS & cloud object storage', projects: ['DevFinder', 'VaultShare'] },
+  { id: 'sqlite', name: 'SQLite', layer: 'Data & Storage', role: 'Embedded zero-config prototyping & local persistence', projects: ['VaultShare'] },
+  { id: 'pytorch', name: 'PyTorch', layer: 'AI / ML', role: 'Contrastive Transformer training & chunk similarity embeddings', projects: ['DCLC'] },
+  { id: 'langchain', name: 'LangChain', layer: 'AI / ML', role: 'Structured RAG retrieval flows & prompt orchestration', projects: ['LOOP'] },
+  { id: 'chromadb', name: 'ChromaDB', layer: 'AI / ML', role: 'Dense 384-d vector indexing & hybrid retrieval pipelines', projects: ['LOOP'] },
+  { id: 'huggingface', name: 'Hugging Face', layer: 'AI / ML', role: 'Pretrained local embeddings & transformer weights', projects: ['LOOP', 'DCLC'] },
+  { id: 'groq', name: 'Groq API', layer: 'AI / ML', role: 'Low-latency personalized developer recommendation inference', projects: ['DevFinder'] },
+  { id: 'git', name: 'Git', layer: 'Platforms & Auth', role: 'Branching workflows, history hygiene & collaborative PRs', projects: ['LOOP', 'DevFinder', 'DCLC', 'VaultShare', 'TableFlow'] },
+  { id: 'github', name: 'GitHub', layer: 'Platforms & Auth', role: 'OAuth identity, source hosting & open-source SSoC delivery', projects: ['LOOP', 'DevFinder', 'DCLC', 'VaultShare', 'TableFlow'] },
+  { id: 'vercel', name: 'Vercel', layer: 'Platforms & Auth', role: 'Production edge hosting & full-stack preview pipelines', projects: ['LOOP', 'DevFinder'] },
+  { id: 'render', name: 'Render', layer: 'Platforms & Auth', role: 'Cloud container & backend service deployments', projects: ['LOOP', 'VaultShare'] },
+];
+
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'loop',
     number: '01',
     title: 'LOOP',
-    category: 'AI / Full-Stack Development',
+    category: 'AI Customer-Feedback Intelligence',
+    track: 'ai-research',
     timeframe: 'Aug 2026 – Oct 2026',
     featured: true,
     theme: {
-      primary: '#5245E5',
-      secondary: '#B9A9FF',
-      glow: 'rgba(105, 92, 255, 0.22)',
-      aesthetic: 'AI Analytics Intelligence',
+      primary: '#B6A6FF',
+      secondary: '#D2F865',
+      glow: 'rgba(182, 166, 255, 0.2)',
+      aesthetic: 'Multi-Tenant Hybrid RAG',
     },
+    visualMode: 'screenshot',
+    screenshots: [
+      {
+        src: loopLiveImg,
+        label: 'Live Auth Portal',
+        caption: 'Captured directly from loop-project-zidio.vercel.app workspace entry',
+      },
+    ],
     problemStatement:
-      'Product teams drown in scattered CSV exports and raw customer feedback without tenant isolation, grounded Q&A, or reliable LLM fallbacks.',
+      'Product teams struggle to extract trustworthy insights from raw customer feedback CSVs without tenant data leakage or LLM hallucinations.',
     whatIBuilt:
-      'An AI-powered customer-feedback intelligence platform engineered with multi-tenant MERN architecture, hybrid RAG Q&A, automated sentiment & theme classification, and Recharts analytics.',
+      'Built an AI customer-feedback intelligence platform (MERN) with multi-tenant workspaces, JWT auth, Admin/Analyst/Viewer RBAC, hybrid RAG Q&A, sentiment/theme classification, CSV import, and Recharts analytics.',
     architectureSummary:
-      'Multi-tenant MERN backend with workspace-scoped JWT RBAC (Admin/Analyst/Viewer), 384-d local embeddings + TF-IDF hybrid retrieval, refusal guardrails, and Claude/Gemini/local LLM fallback chain.',
+      'Multi-tenant MERN backend isolating workspace collections via JWT claims -> Hybrid RAG engine fusing 384-dimension local embeddings + TF-IDF with a refusal guardrail and Claude, Gemini & local fallbacks.',
     outcomeSummary:
-      'Delivered as core intern build at Zidio Development with CSV ingestion, automated theme/sentiment classification, and Recharts analytics.',
+      'Shipped end-to-end during my Zidio Development internship and deployed live on Vercel & Render.',
+    engineeringDecisions: [
+      'Combined dense 384-d local embeddings with sparse TF-IDF scoring plus a refusal guardrail so out-of-context queries safely decline instead of fabricating answers.',
+      'Chained Claude, Gemini, and local fallback models to eliminate single-provider outages or rate-limit downtime.',
+      'Enforced workspace-scoped JWT RBAC middleware separating Admin, Analyst, and Viewer mutations at the API layer.',
+    ],
     stack: [
       'MongoDB',
       'Express',
       'React',
       'Node.js',
-      'JWT',
-      'TF-IDF + Local Embeddings',
+      'JWT RBAC',
+      '384-d Embeddings + TF-IDF',
       'Claude / Gemini',
       'Recharts',
     ],
     features: [
-      'Multi-tenant workspaces with isolated tenant data boundaries',
-      'JWT authentication with Admin, Analyst, and Viewer role access control',
-      'Hybrid RAG question-answering (384-dimension local embeddings + TF-IDF) with refusal guardrails',
-      'Resilient multi-model inference supporting Claude, Gemini, and local model fallbacks',
-      'AI sentiment & theme classification with bulk CSV data import',
-      'Interactive Recharts analytics dashboard for feedback trends',
+      'Multi-tenant workspaces with JWT authentication and Admin/Analyst/Viewer roles',
+      'Hybrid RAG Q&A (384-dimension local embeddings + TF-IDF) with refusal guardrail',
+      'Automated sentiment & theme classification + bulk CSV ingestion',
+      'Interactive Recharts analytics dashboard with resilient LLM fallback routing',
     ],
     metrics: [
-      { label: 'Embedding Dim', value: '384-d' },
-      { label: 'Access Tiers', value: '3 Roles' },
+      { label: 'Retrieval', value: '384-d + TF-IDF' },
+      { label: 'RBAC', value: '3 Roles' },
       { label: 'LLM Routing', value: '3 Fallbacks' },
     ],
     liveUrl: 'https://loop-project-zidio.vercel.app',
     githubUrl: 'https://github.com/jasinthashankar/Loop-project-Zidio',
     architectureHighlights: [
-      'Combined dense 384-dimension local embeddings with sparse TF-IDF scoring and a refusal guardrail to minimize hallucinations on out-of-context queries.',
-      'Enforced workspace-scoped JWT authorization middleware separating Admin, Analyst, and Viewer permissions across API endpoints.',
-      'Designed provider fallback orchestration across Claude, Gemini, and local inference to maintain uptime during API rate limits.',
+      'Hybrid retrieval scores semantic similarity alongside exact keyword TF-IDF weights before passing context through a grounded refusal check.',
+      'Resilient provider orchestration degrades gracefully across Claude, Gemini, and local fallback paths.',
+      'Built during Zidio Development internship (Aug 2026 – Oct 2026).',
     ],
   },
   {
     id: 'devfinder',
     number: '02',
     title: 'DevFinder',
-    category: 'AI / Developer Productivity',
+    category: 'AI Opportunity Discovery',
+    track: 'ai-research',
     timeframe: 'June 2026',
     featured: true,
     theme: {
-      primary: '#42D9FF',
-      secondary: '#38BDF8',
-      glow: 'rgba(66, 217, 255, 0.2)',
-      aesthetic: 'Developer Discovery Ecosystem',
+      primary: '#8AF2C9',
+      secondary: '#D2F865',
+      glow: 'rgba(138, 242, 201, 0.18)',
+      aesthetic: 'Developer Signal Aggregator',
     },
+    visualMode: 'gallery',
+    screenshots: [
+      {
+        src: devfinderHomeImg,
+        label: 'Home Feed',
+        caption: 'DevFinder primary dashboard uniting trending repositories, remote jobs & AI digest triggers',
+      },
+      {
+        src: devfinderReposImg,
+        label: 'Repositories',
+        caption: 'Live GitHub trending repositories view with language filtering and star telemetry',
+      },
+      {
+        src: devfinderRecsImg,
+        label: 'AI Picks',
+        caption: 'Personalized developer recommendations generated through Groq API inference',
+      },
+      {
+        src: devfinderJobsImg,
+        label: 'Remote Jobs',
+        caption: 'Curated remote engineering roles and internship listings aggregated on schedule',
+      },
+    ],
     problemStatement:
-      'Developers waste time checking disconnected feeds for trending open-source repositories, remote roles, and relevant internships.',
+      'Developers juggle fragmented boards and GitHub feeds to find open-source repos to contribute to, remote roles, and internships matched to their stack.',
     whatIBuilt:
-      'An AI-powered developer opportunity discovery platform aggregating GitHub trending repositories, remote jobs, and internships with personalized Groq API recommendations and automated email alerts.',
+      'Built an AI-powered aggregator uniting GitHub trending repositories, remote jobs, and internships with Groq API recommendations, GitHub OAuth + JWT auth, APScheduler ingestion, SlowAPI rate limiting, Supabase RLS, and Resend alerts.',
     architectureSummary:
-      'React frontend paired with FastAPI backend, APScheduler ingestion, SlowAPI rate limiting, GitHub OAuth + JWT auth, Supabase PostgreSQL with RLS, Groq recommendations, and Resend alerts.',
+      'React frontend + FastAPI backend orchestrating APScheduler background ingestion, SlowAPI rate limits, Supabase PostgreSQL with Row-Level Security (RLS), GitHub OAuth, Groq inference, and Resend digests.',
     outcomeSummary:
-      'Deployed live on Vercel with automated scheduled syncing, personalized AI matching, and email digest delivery.',
+      'Deployed on Vercel with automated scheduled refreshes, OAuth onboarding, and personalized AI rankings.',
+    engineeringDecisions: [
+      'Protected user feed tables at the database edge using Supabase PostgreSQL Row-Level Security (RLS) paired with stateless JWT sessions from GitHub OAuth.',
+      'Offloaded periodic GitHub trending & job scraping into APScheduler background jobs with SlowAPI rate limiting so client page loads stay fast.',
+      'Used Groq inference for low-latency repository & opportunity summarization and matched alert delivery via Resend.',
+    ],
     stack: [
       'React',
       'FastAPI',
-      'Supabase',
-      'PostgreSQL (RLS)',
+      'Supabase (RLS)',
       'Groq API',
       'GitHub OAuth',
       'APScheduler',
+      'SlowAPI',
       'Resend',
       'Vercel',
     ],
     features: [
-      'GitHub trending repository explorer with live filtering',
-      'Remote jobs and internship aggregation pipeline',
-      'AI-powered personalized recommendations via Groq API',
-      'GitHub OAuth authentication paired with JWT session tokens',
-      'FastAPI backend with APScheduler, SlowAPI rate limiting, and Supabase RLS',
-      'Automated email alerts delivered through Resend',
+      'GitHub trending repository explorer, remote job board & internship discovery',
+      'Groq API personalized opportunity recommendations',
+      'GitHub OAuth + JWT session handling with Supabase PostgreSQL RLS',
+      'APScheduler automated syncs, SlowAPI rate limiting & Resend email alerts',
     ],
     metrics: [
       { label: 'Auth', value: 'GitHub OAuth' },
-      { label: 'Data Security', value: 'Supabase RLS' },
-      { label: 'Deployment', value: 'Vercel' },
+      { label: 'Security', value: 'Supabase RLS' },
+      { label: 'Deploy', value: 'Vercel' },
     ],
     liveUrl: 'https://devfinder-pied-eta.vercel.app/',
     githubUrl: 'https://github.com/jasinthashankar/Devfinder',
     architectureHighlights: [
-      'Built scheduled background ingestion jobs using APScheduler inside FastAPI while protecting endpoints with SlowAPI rate limiting.',
-      'Configured Supabase PostgreSQL Row-Level Security (RLS) policies alongside GitHub OAuth + JWT authentication.',
-      'Integrated Groq API for low-latency developer matching and Resend for automated opportunity digests.',
+      'FastAPI backend schedules background syncs via APScheduler while guarding public routes with SlowAPI rate limiting.',
+      'Supabase PostgreSQL RLS policies isolate saved alerts and developer profiles by authenticated identity.',
+      'Deployed live on Vercel (June 2026).',
     ],
   },
   {
     id: 'dclc',
     number: '03',
     title: 'DCLC',
-    category: 'Research / AI / Cloud Computing',
+    category: 'Neural Storage Compression Research',
+    track: 'ai-research',
     timeframe: 'Oct 2026',
     featured: true,
     theme: {
-      primary: '#B9A9FF',
-      secondary: '#42D9FF',
-      glow: 'rgba(185, 169, 255, 0.22)',
-      aesthetic: 'Scientific Research System',
+      primary: '#B6A6FF',
+      secondary: '#8AF2C9',
+      glow: 'rgba(182, 166, 255, 0.2)',
+      aesthetic: 'Research Systems Pipeline',
     },
+    visualMode: 'gallery',
+    screenshots: [
+      {
+        src: dclcEvaluationImg,
+        label: 'Benchmark Results',
+        caption: 'Storage footprint & savings chart: up to 87.8% savings (8.19x) vs 84.5% exact deduplication',
+      },
+      {
+        src: dclcTradeoffImg,
+        label: 'MRD Trade-off',
+        caption: 'Candidate search reduction and multi-reference delta trade-off from DCLC evaluation suite',
+      },
+    ],
     problemStatement:
-      'Exact chunk deduplication misses near-identical byte sequences across cloud backups, leaving significant storage savings unrealized.',
+      'Traditional exact hash deduplication misses near-identical chunks produced by small edits or version updates across cloud backups.',
     whatIBuilt:
-      'A research-based cloud storage redundancy elimination system implementing FastCDC chunking, a Transformer encoder trained with contrastive learning, and BallTree similarity retrieval behind FastAPI and React/TypeScript interfaces.',
+      'Implemented a research-paper-based cloud redundancy elimination pipeline in Python/PyTorch using FastCDC chunking, a Transformer encoder trained with contrastive learning, BallTree similarity retrieval, and FastAPI + React/TypeScript interfaces.',
     architectureSummary:
-      'FastCDC content-defined chunking -> PyTorch contrastive Transformer encoder -> Stream Locality & BallTree lookup -> delta encoding & FastAPI/React-TS restoration pipeline.',
+      'FastCDC content-defined slicing -> Contrastive Transformer embedding model (PyTorch) -> BallTree nearest-neighbor candidate lookup -> delta encoding & lossless byte restoration behind FastAPI & React/TS.',
     outcomeSummary:
-      'Benchmarked on 464 held-out chunks (3.56 MB): achieved 87.79% savings (8.19x) with DCLC-SR Stream Locality and 87.10% (7.75x) with BallTree vs 84.45% exact SHA-256 dedup, with 100% bit-exact restoration across 269 pytest tests.',
+      'Achieved up to 87.8% storage savings (8.19x compression) vs 84.5% exact deduplication with 100% bit-exact restoration verified by a 269-test pytest suite.',
+    engineeringDecisions: [
+      'Trained the Transformer chunk encoder with contrastive learning so minor byte shifts cluster closely in embedding space for delta matching.',
+      'Paired content-defined FastCDC boundaries with BallTree nearest-neighbor candidate search to reduce delta lookup overhead while preserving 100% bit-exact recovery.',
+      'Built FastAPI + React/TypeScript inspection interfaces and a 269-test pytest suite verifying chunking, encoding, restoration, and API contracts.',
+    ],
     stack: [
       'Python',
       'PyTorch',
@@ -509,23 +666,21 @@ export const PROJECTS: ProjectItem[] = [
       'Pytest',
     ],
     features: [
-      'Content-defined chunking powered by FastCDC',
-      'Transformer encoder trained with contrastive learning for delta candidate matching',
-      'Stream Locality (W=32) & BallTree retrieval indexing',
-      'FastAPI inference/storage service with React and TypeScript interface',
-      '87.79% savings (8.19x, Stream Locality), 87.68% (8.12x, MRD) & 87.10% (7.75x, BallTree) vs 84.45% exact SHA-256 dedup',
-      '100% bit-exact file restoration verified by 269 automated pytest tests (0 failures)',
+      'FastCDC content-defined chunking and contrastive Transformer encoder',
+      'BallTree nearest-neighbor candidate lookup for delta compression',
+      'Up to 87.8% storage savings (8.19x) vs 84.5% exact dedup with 100% bit-exact restoration',
+      'FastAPI + React/TypeScript interface backed by 269 passing pytest tests',
     ],
     metrics: [
-      { label: 'Peak Savings (3A)', value: '87.79% (8.19x)' },
+      { label: 'Storage Savings', value: '87.8% (8.19x)' },
       { label: 'Restoration', value: '100% Bit-Exact' },
-      { label: 'Verification', value: '269 Pytests' },
+      { label: 'Test Suite', value: '269 Pytests' },
     ],
     githubUrl: 'https://github.com/jasinthashankar/DCLC',
     architectureHighlights: [
-      'Implemented the research pipeline end-to-end: FastCDC boundary slicing -> contrastive Transformer embeddings -> Stream Locality / BallTree candidate search -> delta encoding.',
-      'On 464 held-out chunks (3.56 MB logical), benchmark runs reached 87.79% savings (8.19x, Stream Locality W=32), 87.68% (8.12x, MRD W=3), and 87.10% (7.75x, BallTree) vs 84.45% (6.43x) exact SHA-256 dedup.',
-      'Validated every pipeline stage—chunking, embedding lookup, delta reconstruction, and API contracts—with 269 automated pytest tests (0 failures).',
+      'Resume-verified headline result: up to 87.8% storage savings (8.19x compression) vs 84.5% exact deduplication.',
+      '100% bit-exact byte reconstruction verified across the 269-test automated pytest suite.',
+      'End-to-end research implementation bridging PyTorch ML inference with FastAPI and React/TypeScript UI.',
     ],
   },
   {
@@ -533,27 +688,41 @@ export const PROJECTS: ProjectItem[] = [
     number: '04',
     title: 'VaultShare',
     category: 'Secure Digital File Sharing',
+    track: 'full-stack',
     timeframe: 'May 2026',
     featured: false,
     theme: {
-      primary: '#2EE6C5',
-      secondary: '#B9A9FF',
-      glow: 'rgba(46, 230, 197, 0.18)',
-      aesthetic: 'Controlled File Sharing',
+      primary: '#8AF2C9',
+      secondary: '#B6A6FF',
+      glow: 'rgba(138, 242, 201, 0.18)',
+      aesthetic: 'Hardened Access & Telemetry',
     },
+    visualMode: 'screenshot',
+    screenshots: [
+      {
+        src: vaultshareLiveImg,
+        label: 'Live Portal',
+        caption: 'Captured live from vaultshare-1.onrender.com authentication interface',
+      },
+    ],
     problemStatement:
-      'Ad-hoc file sharing links lack access accountability, secure credential hygiene, and usage visibility.',
+      'Lightweight file-sharing tools often lack hardened authentication boundaries, cloud object migration paths, and visible audit accountability.',
     whatIBuilt:
-      'A controlled file-sharing platform featuring JWT auth, bcrypt password hashing, hardened file uploads, Supabase PostgreSQL + Storage migration, audit logging, and a Chart.js analytics dashboard deployed on Render.',
+      'Built a controlled file-sharing platform using Node.js and Express with JWT auth, bcrypt hashing, Multer/Helmet-secured uploads, migration from SQLite to Supabase (PostgreSQL + Storage), and a Chart.js audit analytics dashboard deployed on Render.',
     architectureSummary:
-      'Node.js & Express API with Multer/Helmet upload hardening, bcrypt hashing, JWT auth, Supabase PostgreSQL + Storage persistence, and Chart.js audit telemetry.',
+      'Express + Helmet security middleware -> Multer upload validation -> bcrypt + JWT auth -> Supabase PostgreSQL audit logs & Object Storage -> Chart.js telemetry UI hosted on Render.',
     outcomeSummary:
-      'Migrated from local SQLite to Supabase cloud persistence with full access audit logging and deployed live on Render.',
+      'Migrated cleanly from local SQLite to Supabase cloud persistence with full access audit logging and deployed live on Render.',
+    engineeringDecisions: [
+      'Migrated persistence from local SQLite + disk storage to Supabase PostgreSQL and cloud Object Storage so ephemeral Render containers never drop uploaded files.',
+      'Hardened Express upload and header handling with Helmet, Multer upload checks, bcrypt credential hashing, and JWT auth.',
+      'Added structured audit logging and Chart.js analytics to surface access activity clearly.',
+    ],
     stack: [
       'Node.js',
       'Express',
       'Supabase',
-      'PostgreSQL',
+      'PostgreSQL + Storage',
       'JWT',
       'bcrypt',
       'Multer / Helmet',
@@ -561,62 +730,69 @@ export const PROJECTS: ProjectItem[] = [
       'Render',
     ],
     features: [
-      'JWT authentication and bcrypt password hashing',
-      'Multer & Helmet-secured file upload pipeline',
-      'Migrated persistence from SQLite to Supabase PostgreSQL + Storage',
-      'Comprehensive audit logging for file access events',
-      'Chart.js analytics dashboard in a responsive dark-themed UI',
+      'Controlled file-sharing with JWT authentication & bcrypt password hashing',
+      'Multer & Helmet-secured file upload middleware',
+      'Migrated storage from SQLite to Supabase PostgreSQL + Storage',
+      'Chart.js analytics dashboard paired with file access audit logging on Render',
     ],
     metrics: [
-      { label: 'Storage', value: 'Supabase' },
+      { label: 'Cloud Storage', value: 'Supabase' },
       { label: 'Hardening', value: 'Helmet + bcrypt' },
       { label: 'Deploy', value: 'Render' },
     ],
     liveUrl: 'https://vaultshare-1.onrender.com/',
     githubUrl: 'https://github.com/jasinthashankar/vaultshare',
     architectureHighlights: [
-      'Refactored local SQLite + disk storage into cloud-native Supabase PostgreSQL and Object Storage for production deployment on Render.',
-      'Added granular audit trails and visual access analytics via Chart.js.',
+      'Production migration from SQLite to Supabase PostgreSQL and Object Storage.',
+      'Security middleware combining Helmet headers, bcrypt password digests, Multer upload checks, and JWT access control.',
+      'Deployed live on Render (May 2026).',
     ],
   },
   {
     id: 'tableflow',
     number: '05',
     title: 'TableFlow',
-    category: 'MERN Stack',
+    category: 'MERN Reservation & Operations System',
+    track: 'full-stack',
     timeframe: 'July 2026',
     featured: false,
     theme: {
-      primary: '#8B7EFF',
-      secondary: '#42D9FF',
-      glow: 'rgba(139, 126, 255, 0.2)',
-      aesthetic: 'Operations & Reservation Console',
+      primary: '#B6A6FF',
+      secondary: '#D2F865',
+      glow: 'rgba(182, 166, 255, 0.16)',
+      aesthetic: 'RBAC Operations Console',
     },
+    visualMode: 'schematic',
     problemStatement:
-      'Hospitality operations require real-time coordination between floor tables, guest waitlists, and kitchen/service tickets with strict role separation.',
+      'Restaurant floor staff need synchronized table state, waitlist queues, and service ticket routing without client-side token exposure or unvalidated payloads.',
     whatIBuilt:
-      'A full-stack MERN reservation and operations management platform with role-based dashboards, table CRUD, waitlist tracking, service tickets, HTTP-only cookie JWT auth, and Zod schema validation.',
+      'Built a MERN reservation and operations system featuring role-based dashboards, interactive table CRUD, waitlist tracking, service tickets, HTTP-only cookie JWT authentication, server-side role checks, and Zod request validation.',
     architectureSummary:
-      'MERN full-stack app enforcing HTTP-only cookie JWT sessions, server-side role guards, and Zod input validation across table, waitlist, and ticket mutations.',
+      'React role-based views -> Express API guarded by HTTP-only cookie JWT verification, server-side RBAC middleware & Zod payload schemas -> MongoDB operations collections.',
     outcomeSummary:
-      'Delivered role-separated hospitality operations covering table CRUD, guest waitlist queues, and service ticketing.',
-    stack: ['MongoDB', 'Express', 'React', 'Node.js', 'JWT Cookies', 'Zod'],
+      'Delivered complete full-stack floor reservation, waitlist, and ticketing workflows with hardened server-side cookie sessions.',
+    engineeringDecisions: [
+      'Stored JWT sessions in HTTP-only cookies rather than browser localStorage to mitigate XSS token theft.',
+      'Enforced server-side role checks alongside Zod runtime payload validation on every table, waitlist, and ticket mutation.',
+      'Structured role-specific UI dashboards around distinct hospitality workflows (floor CRUD, queue management, and service tickets).',
+    ],
+    stack: ['MongoDB', 'Express', 'React', 'Node.js', 'HTTP-Only JWT', 'Zod'],
     features: [
-      'Role-based operational dashboards with server-side role checks',
-      'Interactive table CRUD and live status management',
-      'Guest waitlist management and service ticket workflows',
-      'JWT authentication stored in secure HTTP-only cookies',
-      'End-to-end request validation powered by Zod',
+      'Role-based operational dashboards for restaurant teams',
+      'Table CRUD, live floor management, waitlist & service ticket workflows',
+      'JWT authentication via secure HTTP-only cookies & server-side role checks',
+      'End-to-end API input validation using Zod schemas',
     ],
     metrics: [
-      { label: 'Auth Mode', value: 'HTTP-Only JWT' },
+      { label: 'Session Auth', value: 'HTTP-Only JWT' },
       { label: 'Validation', value: 'Zod Schemas' },
-      { label: 'Stack', value: 'MERN' },
+      { label: 'Architecture', value: 'MERN RBAC' },
     ],
     githubUrl: 'https://github.com/jasinthashankar/Table-flow',
     architectureHighlights: [
-      'Replaced vulnerable localStorage tokens with HTTP-only cookie JWT sessions and strict server-side RBAC guards.',
-      'Standardized API payload validation using Zod schemas across reservation, waitlist, and ticketing mutations.',
+      'Architectural schematic displayed intentionally (no hosted live demo or application screenshot exists yet).',
+      'Server-side RBAC checks and Zod validation guard every database state mutation.',
+      'Built across MongoDB, Express, React, and Node.js (July 2026).',
     ],
   },
 ];
@@ -629,12 +805,11 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: 'August 2026 – October 2026',
     location: 'Remote',
     summary:
-      'Architected and delivered LOOP, a multi-tenant AI customer-feedback intelligence platform from database design to RAG inference.',
+      'Built LOOP, an AI customer-feedback intelligence platform across multi-tenant MERN architecture, hybrid RAG, and Recharts telemetry.',
     highlights: [
-      'Built LOOP, an AI customer-feedback intelligence platform (MERN).',
-      'Implemented multi-tenant architecture, JWT authentication, and Admin/Analyst/Viewer access control.',
-      'Developed hybrid RAG question-answering (384-dimension local embeddings + TF-IDF) with refusal guardrails and Claude, Gemini, and local fallbacks.',
-      'Integrated AI sentiment & theme classification, CSV import, and Recharts analytics dashboards.',
+      'Built LOOP, an AI customer-feedback intelligence platform (MERN) with multi-tenant workspaces, JWT authentication, and Admin/Analyst/Viewer access control.',
+      'Implemented hybrid RAG Q&A (384-dimension local embeddings + TF-IDF) with a refusal guardrail and Claude, Gemini, and local fallbacks.',
+      'Added AI sentiment/theme classification, CSV import, and a Recharts analytics dashboard.',
     ],
     stack: ['MongoDB', 'Express', 'React', 'Node.js', 'Hybrid RAG', 'JWT', 'Recharts'],
   },
@@ -643,14 +818,13 @@ export const EXPERIENCES: ExperienceItem[] = [
     company: 'TECHNO VERSATILE',
     role: 'Web Development Intern',
     period: 'June 2026 – July 2026',
-    location: 'Chennai, Tamil Nadu',
+    location: 'Remote',
     summary:
-      'Led responsive UI modernization and interactive data visualizations for the Nearvo local business discovery platform.',
+      'Redesigned the Nearvo Admin Portal UI and shipped animated production features for a JustDial-style local business discovery platform.',
     highlights: [
-      'Worked on the Nearvo Admin Portal, a JustDial-style local business discovery platform.',
-      'Led responsive interface redesigns using React, TypeScript, and Tailwind CSS breakpoints.',
-      'Implemented fluid UI animations with Framer Motion.',
-      'Developed interactive data visualizations using Recharts for admin dashboards and shipped production features.',
+      'Led a responsive redesign of the Nearvo Admin Portal (React, TypeScript) using Tailwind CSS breakpoints.',
+      'Implemented UI animations (Framer Motion) and data visualizations (Recharts) for admin dashboards.',
+      'Contributed production features to Nearvo, a JustDial-style local business discovery platform.',
     ],
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Recharts'],
   },
@@ -659,26 +833,27 @@ export const EXPERIENCES: ExperienceItem[] = [
 export const CERTIFICATIONS: CertificationItem[] = [
   {
     id: 'mongodb',
-    title: 'MongoDB University — Developer & AI Skill Credentials',
+    title: 'MongoDB Certified Developer Associate (C100DEV)',
     issuer: 'MongoDB',
     detail:
-      '19 verified Credly skill badges spanning data modeling, aggregation, indexing, CRUD, Vector Search, and AI agents (C100DEV track listed on resume).',
-    badge: '19 Credly Badges',
+      'Preserved exactly per resume. Schema modeling, aggregation pipelines, indexing, and CRUD operations.',
+    badge: 'C100DEV',
     category: 'Certification',
+    verificationNote: 'Flagged for verification: resume lists C100DEV; public Credly currently displays 19 MongoDB University badges without C100DEV exam badge.',
   },
   {
     id: 'nptel',
     title: 'NPTEL Cloud Computing',
     issuer: 'IIT Kanpur',
-    detail: 'Scored 66% overall with a 25/25 perfect score across all weekly assignments.',
-    badge: '25/25 Assignments',
+    detail: 'Scored 66% overall with 25/25 in assignments.',
+    badge: '66% · 25/25',
     category: 'Academic',
   },
   {
     id: 'nasscom',
     title: 'Data Science for Beginners (Bronze)',
     issuer: 'NASSCOM FutureSkills Prime',
-    detail: 'Foundational proficiency in data exploration, statistical reasoning, and ML workflows.',
+    detail: 'Foundational data science, statistical reasoning, and analytical workflows.',
     badge: 'Bronze',
     category: 'Certification',
   },
@@ -686,15 +861,15 @@ export const CERTIFICATIONS: CertificationItem[] = [
     id: 'accenture',
     title: 'Accenture Nordics Software Engineering Job Simulation',
     issuer: 'Forage',
-    detail: 'Completed practical architecture, debugging, security, and agile engineering modules.',
-    badge: 'Simulation',
+    detail: 'Architecture, debugging, security practices, and engineering lifecycle simulation.',
+    badge: 'Forage',
     category: 'Engineering',
   },
   {
     id: 'ssoc',
     title: 'Open Source Contributor – SSoC Season 6',
     issuer: 'Social Summer of Code',
-    detail: 'Contributed production features and collaborative pull requests for the Climate Shield project.',
+    detail: 'Built production features and pull requests for the Climate Shield project.',
     badge: 'Climate Shield',
     category: 'Open Source',
   },
@@ -702,7 +877,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     id: 'deployments',
     title: 'Built and Deployed 3+ Full-Stack Applications',
     issuer: 'Production Engineering',
-    detail: 'End-to-end delivery spanning MERN, FastAPI, Supabase PostgreSQL, and AI pipelines.',
+    detail: 'End-to-end delivery spanning MERN, FastAPI, Supabase, and AI technologies.',
     badge: '3+ Live Apps',
     category: 'Engineering',
   },

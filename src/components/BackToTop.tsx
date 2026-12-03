@@ -1,78 +1,32 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 
 export function BackToTop() {
   const [visible, setVisible] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const prefersReduced = useReducedMotion();
 
   useEffect(() => {
-    const onScroll = () => {
-      const scrollTop = window.scrollY;
-      const docHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      setVisible(scrollTop > 420);
-      setProgress(docHeight > 0 ? Math.min(1, scrollTop / docHeight) : 0);
-    };
+    const onScroll = () => setVisible(window.scrollY > 560);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const radius = 19;
-  const circumference = 2 * Math.PI * radius;
-  const offset = circumference * (1 - progress);
-
   return (
     <AnimatePresence>
       {visible && (
-        <motion.button
-          type="button"
-          onClick={scrollToTop}
-          initial={{ opacity: 0, scale: 0.85, y: 12 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.85, y: 12 }}
-          transition={{ duration: 0.22 }}
+        <motion.a
+          href="#top"
           aria-label="Back to top"
-          className="fixed bottom-6 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#101629]/90 text-[#F4F3FF] shadow-[0_12px_36px_rgba(8,11,22,0.8)] backdrop-blur-md transition-colors hover:text-[#42D9FF] sm:bottom-8 sm:right-8"
+          initial={prefersReduced ? undefined : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={prefersReduced ? undefined : { opacity: 0, y: 12 }}
+          transition={{ duration: 0.2 }}
+          className="fixed bottom-5 right-5 z-40 hidden min-h-[44px] min-w-[44px] items-center justify-center border border-[#D2F865] bg-[#0B0B0E]/92 text-[#D2F865] shadow-lg backdrop-blur-md transition-colors hover:bg-[#D2F865] hover:text-[#0B0B0E] md:inline-flex"
         >
-          <svg
-            className="absolute inset-0 h-12 w-12 -rotate-90"
-            viewBox="0 0 48 48"
-            aria-hidden="true"
-          >
-            <defs>
-              <linearGradient id="btt-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#695CFF" />
-                <stop offset="100%" stopColor="#42D9FF" />
-              </linearGradient>
-            </defs>
-            <circle
-              cx="24"
-              cy="24"
-              r={radius}
-              fill="none"
-              stroke="rgba(185,169,255,0.16)"
-              strokeWidth="2"
-            />
-            <circle
-              cx="24"
-              cy="24"
-              r={radius}
-              fill="none"
-              stroke="url(#btt-grad)"
-              strokeWidth="2"
-              strokeDasharray={circumference}
-              strokeDashoffset={offset}
-              strokeLinecap="round"
-            />
-          </svg>
-          <ArrowUp className="relative h-4 w-4" />
-        </motion.button>
+          <ArrowUp className="h-4 w-4" />
+        </motion.a>
       )}
     </AnimatePresence>
   );

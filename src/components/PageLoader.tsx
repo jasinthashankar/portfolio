@@ -10,7 +10,7 @@ export function PageLoader() {
       setVisible(false);
       return;
     }
-    const timer = window.setTimeout(() => setVisible(false), 650);
+    const timer = window.setTimeout(() => setVisible(false), 520);
     return () => window.clearTimeout(timer);
   }, [prefersReduced]);
 
@@ -18,53 +18,17 @@ export function PageLoader() {
     <AnimatePresence>
       {visible && (
         <motion.div
-          key="page-loader"
-          initial={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-          exit={{
-            clipPath: 'inset(0% 0% 100% 0%)',
-            transition: { duration: 0.65, ease: [0.76, 0, 0.24, 1] },
-          }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#060913] px-6"
+          initial={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-[120] flex flex-col items-center justify-center bg-[#0B0B0E] px-6 text-[#F4F0E8]"
           aria-hidden="true"
         >
-          <div className="relative flex flex-col items-center gap-6">
-            {/* Geometric rotating prism frame */}
-            <div className="relative flex h-20 w-20 items-center justify-center">
-              <motion.div
-                animate={{ rotate: 90 }}
-                transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute inset-0 border border-[#695CFF]/50 bg-[#101629]/80 shadow-[0_0_50px_rgba(105,92,255,0.28)]"
-              />
-              <motion.div
-                animate={{ rotate: -45 }}
-                transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute inset-2 border border-[#42D9FF]/45"
-              />
-              <span className="relative font-display text-2xl font-bold tracking-tight text-[#F4F3FF]">
-                JS
-              </span>
-            </div>
-
-            <div className="flex flex-col items-center gap-2.5">
-              <div className="overflow-hidden">
-                <motion.p
-                  initial={{ y: '100%' }}
-                  animate={{ y: '0%' }}
-                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  className="font-mono-tech text-[11px] uppercase tracking-[0.34em] text-[#B9A9FF]"
-                >
-                  JASINTHA S // PORTFOLIO
-                </motion.p>
-              </div>
-              <div className="h-[2px] w-48 overflow-hidden bg-[#101629]">
-                <motion.div
-                  initial={{ x: '-100%' }}
-                  animate={{ x: '0%' }}
-                  transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-                  className="h-full w-full bg-gradient-to-r from-[#695CFF] via-[#B9A9FF] to-[#42D9FF]"
-                />
-              </div>
-            </div>
+          <div className="flex items-center gap-3 border border-[#F4F0E8]/20 bg-[#131318] px-4 py-2.5">
+            <span className="h-2.5 w-2.5 bg-[#D2F865]" />
+            <span className="font-mono-tech text-xs font-medium tracking-[0.22em] text-[#F4F0E8]">
+              LAB // JASINTHA S.
+            </span>
           </div>
         </motion.div>
       )}

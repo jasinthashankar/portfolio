@@ -4,109 +4,74 @@ import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-moti
 export function CustomCursor() {
   const prefersReduced = useReducedMotion();
   const [enabled, setEnabled] = useState(false);
-  const [hoverVariant, setHoverVariant] = useState<'default' | 'pointer' | 'card'>('default');
   const [visible, setVisible] = useState(false);
+  const [cursorMode, setCursorMode] = useState<'default' | 'link' | 'inspect'>('default');
 
-  const rawX = useMotionValue(-100);
-  const rawY = useMotionValue(-100);
-
-  const springX = useSpring(rawX, { stiffness: 460, damping: 30, mass: 0.38 });
-  const springY = useSpring(rawY, { stiffness: 460, damping: 30, mass: 0.38 });
+  const mouseX = useMotionValue(-100);
+  const mouseY = useMotionValue(-100);
+  const ringX = useSpring(mouseX, { stiffness: 360, damping: 28, mass: 0.4 });
+  const ringY = useSpring(mouseY, { stiffness: 360, damping: 28, mass: 0.4 });
 
   useEffect(() => {
-    if (prefersReduced) return;
-    const finePointer = window.matchMedia('(pointer: fine)');
-    if (!finePointer.matches) return;
+    if (prefersReduced || typeof window === 'undefined') return;
+    const finePointer = window.matchMedia('(pointer: fine) and (hover: hover)').matches;
+    if (!finePointer) return;
 
     setEnabled(true);
 
-    const handleMove = (e: MouseEvent) => {
-      rawX.set(e.clientX);
-      rawY.set(e.clientY);
-      if (!visible) setVisible(true);
+    const onMove = (e: MouseEvent) => {
+      mouseX.set(e.clientX);
+      mouseY.set(e.clientY);
+      setVisible(true);
 
       const target = e.target as HTMLElement | null;
-      if (!target) return;
+      if (!target) {
+        setCursorMode('default');
+        return;
+      }
 
-      if (target.closest('[data-cursor="card"]')) {
-        setHoverVariant('card');
-      } else if (target.closest('a, button, input, textarea, [role="button"], [role="tab"]')) {
-        setHoverVariant('pointer');
+      if (target.closest('[data-cursor="inspect"]')) {
+        setCursorMode('inspect');
+      } else if (target.closest('a, button, [role="button"], input, textarea')) {
+        setCursorMode('link');
       } else {
-        setHoverVariant('default');
+        setCursorMode('default');
       }
     };
 
-    const handleLeave = () => setVisible(false);
-    const handleEnter = () => setVisible(true);
+    const onLeave = () => setVisible(false);
 
-    window.addEventListener('mousemove', handleMove, { passive: true });
-    document.addEventListener('mouseleave', handleLeave);
-    document.addEventListener('mouseenter', handleEnter);
+    window.addEventListener('mousemove', onMove, { passive: true });
+    document.addEventListener('mouseleave', onLeave);
 
     return () => {
-      window.removeEventListener('mousemove', handleMove);
-      document.removeEventListener('mouseleave', handleLeave);
-      document.removeEventListener('mouseenter', handleEnter);
+      window.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseleave', onLeave);
     };
-  }, [prefersReduced, rawX, rawY, visible]);
+  }, [prefersReduced, mouseX, mouseY]);
 
-  if (!enabled) return null;
-
-  const isCard = hoverVariant === 'card';
-  const isPointer = hoverVariant === 'pointer';
+  if (!enabled || !visible) return null;
 
   return (
-    <div
-      className="pointer-events-none fixed inset-0 z-[90] hidden lg:block"
-      aria-hidden="true"
-    >
+    <div className="pointer-events-none fixed inset-0 z-[105]" aria-hidden="true">
       <motion.div
-        style={{
-          x: springX,
-          y: springY,
-          translateX: '-50%',
-          translateY: '-50%',
-        }}
+        style={{ x: ringX, y: ringY }}
         animate={{
-          width: isCard ? 66 : isPointer ? 38 : 26,
-          height: isCard ? 28 : isPointer ? 38 : 26,
-          borderRadius: isCard ? 9999 : 9999,
-          opacity: visible ? 1 : 0,
-          borderColor: isCard
-            ? 'rgba(66, 217, 255, 0.85)'
-            : isPointer
-              ? 'rgba(105, 92, 255, 0.95)'
-              : 'rgba(185, 169, 255, 0.45)',
-          backgroundColor: isCard
-            ? 'rgba(16, 22, 41, 0.82)'
-            : isPointer
-              ? 'rgba(105, 92, 255, 0.14)'
-              : 'rgba(105, 92, 255, 0)',
+          width: cursorMode === 'inspect' ? 76 : cursorMode === 'link' ? 40 : 24,
+          height: cursorMode === 'inspect' ? 30 : cursorMode === 'link' ? 40 : 24,
+          borderRadius: cursorMode === 'inspect' ? 4 : 9999,
+          marginLeft: cursorMode === 'inspect' ? -38 : cursorMode === 'link' ? -20 : -12,
+          marginTop: cursorMode === 'inspect' ? -15 : cursorMode === 'link' ? -20 : -12,
         }}
-        transition={{ duration: 0.18, ease: 'easeOut' }}
-        className="fixed left-0 top-0 flex items-center justify-center border backdrop-blur-sm"
+        transition={{ duration: 0.16 }}
+        className="flex items-center justify-center border border-[#D2F865] bg-[#0B0B0E]/75 mix-blend-difference backdrop-blur-[1px]"
       >
-        {isCard && (
-          <span className="font-mono-tech text-[9px] font-semibold tracking-[0.2em] text-[#42D9FF]">
+        {cursorMode === 'inspect' && (
+          <span className="font-mono-tech text-[10px] font-semibold tracking-[0.14em] text-[#D2F865]">
             INSPECT
           </span>
         )}
       </motion.div>
-
-      <motion.div
-        style={{
-          x: rawX,
-          y: rawY,
-          translateX: '-50%',
-          translateY: '-50%',
-        }}
-        animate={{
-          opacity: visible && !isCard ? 1 : 0,
-          scale: isPointer ? 0.65 : 1,
-        }}
-        className="fixed left-0 top-0 h-1.5 w-1.5 rounded-full bg-[#42D9FF] shadow-[0_0_10px_#42D9FF]"
-      />
     </div>
   );
 }

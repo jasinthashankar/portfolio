@@ -1,404 +1,243 @@
-import { useState } from 'react';
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from 'framer-motion';
-import {
-  ArrowDown,
-  ArrowUpRight,
-  ChevronDown,
-  Download,
-  Github,
-  Linkedin,
-  Mail,
-  MapPin,
-} from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowDown, ArrowUpRight, Download, Github, Linkedin } from 'lucide-react';
 import portraitImg from '../assets/profile-jasintha.jpg';
 import { PROFILE } from '../data/portfolio';
-import { MagneticWrap, RevealLetters, RevealWords } from './MotionPrimitives';
+import { KineticLineMask, MagneticWrap } from './MotionPrimitives';
 
 export function HeroSection() {
   const prefersReduced = useReducedMotion();
-  const [statusExpanded, setStatusExpanded] = useState(false);
-
-  const { scrollY } = useScroll();
-  const geoParallaxSlow = useTransform(scrollY, [0, 600], [0, -55]);
-  const geoParallaxFast = useTransform(scrollY, [0, 600], [0, 70]);
 
   return (
     <section
-      id="hero"
-      className="relative flex min-h-screen items-center overflow-hidden pb-16 pt-28 sm:pb-24 sm:pt-32"
+      id="top"
+      className="relative overflow-hidden bg-[#0B0B0E] bg-lab-grid-dark pb-16 pt-28 text-[#F4F0E8] sm:pb-20 sm:pt-32 lg:pb-24 lg:pt-36"
     >
-      <div className="relative mx-auto w-full max-w-6xl px-4 sm:px-6">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
-          {/* Left Column: Oversized Editorial Identity */}
-          <div className="order-2 flex flex-col items-start lg:order-1 lg:col-span-7">
-            {/* Interactive Availability Indicator */}
-            <motion.div
-              initial={{ opacity: 0, y: prefersReduced ? 0 : 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="mb-6 w-full max-w-md"
-            >
-              <button
-                type="button"
-                onClick={() => setStatusExpanded((prev) => !prev)}
-                aria-expanded={statusExpanded}
-                className="group inline-flex min-h-[44px] items-center gap-2.5 border border-[#695CFF]/40 bg-[#101629]/90 px-3.5 py-2 text-left transition-colors hover:border-[#42D9FF]"
-              >
-                <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#42D9FF] opacity-80" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#42D9FF]" />
-                </span>
-                <span className="font-mono-tech text-[11px] font-medium tracking-[0.14em] text-[#B9A9FF]">
-                  {PROFILE.availability}
-                </span>
-                <ChevronDown
-                  className={`h-3.5 w-3.5 text-[#42D9FF] transition-transform duration-200 ${
-                    statusExpanded ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
+      <div className="bg-studio-grain pointer-events-none absolute inset-0" aria-hidden="true" />
 
-              <AnimatePresence>
-                {statusExpanded && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.22 }}
-                    className="overflow-hidden border-x border-b border-[#695CFF]/25 bg-[#0D1222]/95"
-                  >
-                    <div className="grid grid-cols-3 gap-2 px-3.5 py-2.5 font-mono-tech text-[11px]">
-                      <div>
-                        <span className="block text-[#A7B3CE]">COHORT</span>
-                        <span className="text-[#F4F3FF]">B.E. CSE &apos;27</span>
-                      </div>
-                      <div>
-                        <span className="block text-[#A7B3CE]">FOCUS</span>
-                        <span className="text-[#42D9FF]">Full-Stack + AI</span>
-                      </div>
-                      <div>
-                        <span className="block text-[#A7B3CE]">MODE</span>
-                        <span className="text-[#B9A9FF]">Chennai / Remote</span>
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Top Lab Specimen Bar */}
+        <motion.div
+          initial={prefersReduced ? undefined : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          className="mb-10 flex flex-wrap items-center justify-between gap-3 border-b border-[#F4F0E8]/14 pb-4"
+        >
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="inline-flex items-center gap-2 border border-[#D2F865]/40 bg-[#D2F865]/10 px-3 py-1 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D2F865]">
+              <span className="h-2 w-2 bg-[#D2F865]" aria-hidden="true" />
+              {PROFILE.availability}
+            </span>
+            <span className="font-mono-tech text-xs text-[#B8B4AC]">
+              {PROFILE.location}
+            </span>
+          </div>
+
+          <span className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#8AF2C9]">
+            B.E. CSE ’27 · CGPA 8.14
+          </span>
+        </motion.div>
+
+        {/* Asymmetric 12-Column Studio Composition */}
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-10">
+          {/* Left Editorial Statement Column (7 cols) */}
+          <div className="lg:col-span-7">
+            <motion.div
+              initial={prefersReduced ? undefined : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.08 }}
+              className="mb-5 flex flex-wrap items-baseline gap-x-4 gap-y-1"
+            >
+              <span className="font-display text-xl font-bold tracking-tight text-[#F4F0E8] sm:text-2xl">
+                {PROFILE.name}
+              </span>
+              <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#B6A6FF]">
+                {PROFILE.professionalTitle}
+              </span>
             </motion.div>
 
-            {/* Creative Name Treatment + Professional Title */}
-            <div className="mb-4 space-y-2">
-              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <div className="flex items-baseline gap-2">
-                  <RevealLetters
-                    text={PROFILE.firstName}
-                    delayOffset={0.14}
-                    className="font-display text-2xl font-bold tracking-[0.18em] text-[#F4F3FF] sm:text-3xl"
-                  />
-                  <RevealLetters
-                    text={PROFILE.lastInitial}
-                    delayOffset={0.38}
-                    className="font-display text-2xl font-bold tracking-[0.12em] text-stroke-lavender sm:text-3xl"
-                  />
-                </div>
-                <span className="hidden h-4 w-px bg-[#B9A9FF]/25 sm:inline-block" aria-hidden="true" />
-                <motion.span
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.5, delay: 0.48 }}
-                  className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#A7B3CE]"
-                >
-                  <MapPin className="h-3.5 w-3.5 text-[#42D9FF]" />
-                  {PROFILE.location}
-                </motion.span>
-              </div>
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.42 }}
-                className="font-mono-tech text-xs font-medium tracking-[0.12em] text-[#B9A9FF] sm:text-sm"
-              >
-                {PROFILE.professionalTitle}
-              </motion.p>
-            </div>
-
-            {/* Oversized Cinematic Tagline & Supporting Headline */}
-            <h1 className="font-display text-[2.4rem] font-bold leading-[1.02] tracking-[-0.035em] text-[#F4F3FF] sm:text-[3.35rem] lg:text-[3.85rem] xl:text-[4.3rem]">
-              <span className="block text-gradient-indigo-cyan">
-                <RevealWords text={PROFILE.tagline} delayOffset={0.22} />
-              </span>
+            <h1 className="font-display text-[2.65rem] font-bold leading-[0.98] tracking-[-0.03em] text-[#F4F0E8] sm:text-6xl lg:text-[4.5rem] xl:text-[5rem]">
+              <KineticLineMask delay={0.1}>Curiosity is my</KineticLineMask>
+              <KineticLineMask delay={0.22}>
+                <span className="font-editorial font-normal italic tracking-normal text-[#D2F865]">
+                  creative engine.
+                </span>
+              </KineticLineMask>
             </h1>
 
             <motion.p
-              initial={{ opacity: 0, y: prefersReduced ? 0 : 12 }}
+              initial={prefersReduced ? undefined : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.5 }}
-              className="mt-4 font-display text-xl font-semibold leading-snug tracking-tight text-[#F4F3FF]/95 sm:text-2xl"
+              transition={{ duration: 0.55, delay: 0.34 }}
+              className="mt-7 max-w-2xl font-display text-lg font-medium leading-relaxed text-[#E4E0D8] sm:text-xl"
             >
               {PROFILE.supportingHeadline}
             </motion.p>
 
-            {/* Description */}
             <motion.p
-              initial={{ opacity: 0, y: prefersReduced ? 0 : 14 }}
+              initial={prefersReduced ? undefined : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.65 }}
-              className="mt-4 max-w-xl text-sm leading-relaxed text-[#A7B3CE] sm:text-base"
+              transition={{ duration: 0.55, delay: 0.42 }}
+              className="mt-3 max-w-xl text-sm leading-relaxed text-[#B8B4AC] sm:text-[15px]"
             >
               {PROFILE.description}
             </motion.p>
 
-            {/* Magnetic CTAs */}
+            {/* Primary & Secondary Action Bar (>=44px tap targets) */}
             <motion.div
-              initial={{ opacity: 0, y: prefersReduced ? 0 : 16 }}
+              initial={prefersReduced ? undefined : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.78 }}
-              className="mt-8 flex flex-wrap items-center gap-4"
+              transition={{ duration: 0.5, delay: 0.5 }}
+              className="mt-9 flex flex-wrap items-center gap-3"
             >
-              <MagneticWrap strength={0.26}>
+              <MagneticWrap>
                 <a
-                  href="#about"
-                  className="group relative inline-flex min-h-[44px] items-center gap-2.5 overflow-hidden border border-[#42D9FF]/50 bg-[#5245E5] px-6 py-3 text-sm font-semibold text-[#F4F3FF] shadow-[0_14px_40px_rgba(82,69,229,0.4)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_50px_rgba(66,217,255,0.3)]"
+                  href="#projects"
+                  className="inline-flex min-h-[48px] items-center gap-2.5 bg-[#D2F865] px-6 py-3 text-sm font-bold text-[#0B0B0E] transition-colors hover:bg-[#8AF2C9]"
                 >
-                  <span
-                    className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full"
-                    aria-hidden="true"
-                  />
-                  <span className="relative">Explore My World</span>
-                  <ArrowUpRight className="relative h-4 w-4 text-[#42D9FF] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
-              </MagneticWrap>
-
-              <MagneticWrap strength={0.22}>
-                <a
-                  href={PROFILE.resumePath}
-                  download={PROFILE.resumeFilename}
-                  className="group inline-flex min-h-[44px] items-center gap-2 border border-[#B9A9FF]/25 bg-[#101629]/90 px-6 py-3 text-sm font-semibold text-[#F4F3FF] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#42D9FF] hover:text-[#42D9FF]"
-                >
-                  <Download className="h-4 w-4 text-[#B9A9FF] transition-transform duration-200 group-hover:translate-y-0.5 group-hover:text-[#42D9FF]" />
-                  <span>Download Resume</span>
+                  <span>Explore My Work</span>
+                  <ArrowUpRight className="h-4 w-4" />
                 </a>
               </MagneticWrap>
 
               <a
-                href="#projects"
-                className="inline-flex min-h-[44px] items-center gap-1.5 border-b border-[#42D9FF]/40 px-1 py-2 font-mono-tech text-xs uppercase tracking-[0.14em] text-[#42D9FF] transition-colors hover:border-[#F4F3FF] hover:text-[#F4F3FF]"
+                href={PROFILE.resumePath}
+                download={PROFILE.resumeFilename}
+                className="inline-flex min-h-[48px] items-center gap-2 border border-[#F4F0E8]/30 bg-[#131318] px-5 py-3 text-sm font-semibold text-[#F4F0E8] transition-colors hover:border-[#D2F865] hover:text-[#D2F865]"
               >
-                <span>View Flagship Projects</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <Download className="h-4 w-4 text-[#D2F865]" />
+                <span>Download Resume</span>
               </a>
-            </motion.div>
 
-            {/* Editorial Social Bar (44px min tap height) */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.92 }}
-              className="mt-10 flex flex-wrap items-center gap-2.5 border-t border-[#B9A9FF]/12 pt-6"
-            >
-              <span className="mr-1 font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#A7B3CE]">
-                Profiles
-              </span>
               <a
                 href={PROFILE.socials.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 border border-[#B9A9FF]/20 bg-[#101629]/75 px-3.5 py-2 text-xs font-medium text-[#E5E3FA] transition-colors hover:border-[#42D9FF]/60 hover:text-[#42D9FF]"
+                className="inline-flex min-h-[48px] items-center gap-2 border border-[#F4F0E8]/20 bg-[#131318]/80 px-4 py-3 text-sm font-medium text-[#E4E0D8] transition-colors hover:border-[#B6A6FF] hover:text-[#B6A6FF]"
               >
-                <Github className="h-3.5 w-3.5" />
+                <Github className="h-4 w-4" />
                 <span>GitHub</span>
               </a>
+
               <a
                 href={PROFILE.socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 border border-[#B9A9FF]/20 bg-[#101629]/75 px-3.5 py-2 text-xs font-medium text-[#E5E3FA] transition-colors hover:border-[#42D9FF]/60 hover:text-[#42D9FF]"
+                className="inline-flex min-h-[48px] items-center gap-2 border border-[#F4F0E8]/20 bg-[#131318]/80 px-4 py-3 text-sm font-medium text-[#E4E0D8] transition-colors hover:border-[#8AF2C9] hover:text-[#8AF2C9]"
               >
-                <Linkedin className="h-3.5 w-3.5" />
+                <Linkedin className="h-4 w-4" />
                 <span>LinkedIn</span>
               </a>
-              <a
-                href={`mailto:${PROFILE.socials.email}`}
-                className="inline-flex min-h-[44px] items-center gap-2 border border-[#B9A9FF]/20 bg-[#101629]/75 px-3.5 py-2 text-xs font-medium text-[#E5E3FA] transition-colors hover:border-[#42D9FF]/60 hover:text-[#42D9FF]"
-              >
-                <Mail className="h-3.5 w-3.5" />
-                <span>{PROFILE.socials.email}</span>
-              </a>
+            </motion.div>
+
+            {/* Studio Spec Telemetry Row */}
+            <motion.div
+              initial={prefersReduced ? undefined : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.62 }}
+              className="mt-12 grid grid-cols-3 gap-4 border-t border-[#F4F0E8]/14 pt-6"
+            >
+              <div>
+                <p className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#B8B4AC]">
+                  Internships
+                </p>
+                <p className="mt-1 font-display text-lg font-bold text-[#F4F0E8] sm:text-xl">
+                  02 Remote
+                </p>
+              </div>
+              <div>
+                <p className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#B8B4AC]">
+                  Archive
+                </p>
+                <p className="mt-1 font-display text-lg font-bold text-[#B6A6FF] sm:text-xl">
+                  05 Systems
+                </p>
+              </div>
+              <div>
+                <p className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#B8B4AC]">
+                  Focus
+                </p>
+                <p className="mt-1 font-display text-lg font-bold text-[#8AF2C9] sm:text-xl">
+                  Web + AI
+                </p>
+              </div>
             </motion.div>
           </div>
 
-          {/* Right Column: Distinctive Asymmetric Portrait & 3D Geometric Composition */}
-          <div className="order-1 flex justify-center lg:order-2 lg:col-span-5 lg:justify-end">
-            <div className="relative w-full max-w-[310px] sm:max-w-[335px]">
-              {/* Animated Gradient Halo Behind Portrait */}
-              <motion.div
-                animate={
-                  prefersReduced
-                    ? undefined
-                    : {
-                        scale: [0.95, 1.07, 0.95],
-                        rotate: [0, 12, 0],
-                      }
-                }
-                transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-                className="pointer-events-none absolute -inset-8 rounded-full bg-gradient-to-tr from-[#695CFF]/40 via-[#B9A9FF]/20 to-[#42D9FF]/35 blur-3xl"
-                aria-hidden="true"
-              />
-
-              {/* Floating 3D-Inspired Wireframe Octahedron (Top-Right Parallax) */}
-              <motion.div
-                style={prefersReduced ? undefined : { y: geoParallaxSlow }}
-                animate={
-                  prefersReduced
-                    ? undefined
-                    : { y: [0, -10, 0], rotate: [0, 8, 0] }
-                }
-                transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
-                className="pointer-events-none absolute -right-7 -top-8 z-20 hidden sm:block"
-                aria-hidden="true"
-              >
-                <svg
-                  width="74"
-                  height="74"
-                  viewBox="0 0 80 80"
-                  fill="none"
-                  className="drop-shadow-[0_0_24px_rgba(66,217,255,0.35)]"
-                >
-                  <polygon
-                    points="40,4 74,40 40,76 6,40"
-                    stroke="url(#prismGrad)"
-                    strokeWidth="1.2"
-                    fill="rgba(105,92,255,0.08)"
-                  />
-                  <line x1="40" y1="4" x2="40" y2="76" stroke="#42D9FF" strokeOpacity="0.45" strokeWidth="1" />
-                  <line x1="6" y1="40" x2="74" y2="40" stroke="#B9A9FF" strokeOpacity="0.45" strokeWidth="1" />
-                  <defs>
-                    <linearGradient id="prismGrad" x1="6" y1="4" x2="74" y2="76" gradientUnits="userSpaceOnUse">
-                      <stop stopColor="#42D9FF" />
-                      <stop offset="1" stopColor="#695CFF" />
-                    </linearGradient>
-                  </defs>
-                </svg>
-              </motion.div>
-
-              {/* Floating 3D-Inspired Glass Prism Shard (Bottom-Left Parallax) */}
-              <motion.div
-                style={prefersReduced ? undefined : { y: geoParallaxFast }}
-                animate={
-                  prefersReduced
-                    ? undefined
-                    : { y: [0, 9, 0], rotate: [-4, 4, -4] }
-                }
-                transition={{ duration: 7.5, repeat: Infinity, ease: 'easeInOut' }}
-                className="pointer-events-none absolute -bottom-6 -left-8 z-20 hidden border border-[#42D9FF]/35 bg-[#101629]/85 px-3.5 py-2.5 shadow-[0_18px_40px_rgba(0,0,0,0.65)] backdrop-blur-md sm:block"
-                aria-hidden="true"
-              >
-                <span className="block font-mono-tech text-[9px] uppercase tracking-[0.2em] text-[#42D9FF]">
-                  Architecture
-                </span>
-                <span className="mt-0.5 block font-display text-xs font-semibold text-[#F4F3FF]">
-                  MERN · FastAPI · RAG
-                </span>
-              </motion.div>
-
-              {/* Offset Geometric Backdrop Rail */}
+          {/* Right Architectural Portrait Specimen (5 cols) */}
+          <div className="lg:col-span-5">
+            <motion.div
+              initial={
+                prefersReduced
+                  ? { opacity: 1 }
+                  : { opacity: 0, y: 18 }
+              }
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="relative mx-auto max-w-[390px] lg:ml-auto lg:mr-0"
+            >
+              {/* Asymmetric structural backdrop border */}
               <div
-                className="pointer-events-none absolute -bottom-3.5 -right-3.5 h-full w-full border border-[#695CFF]/40 bg-gradient-to-br from-[#695CFF]/10 to-[#42D9FF]/5"
+                className="pointer-events-none absolute -bottom-3 -right-3 h-full w-full border border-[#B6A6FF]/50"
                 aria-hidden="true"
               />
 
-              {/* Main Portrait Composition with Clip-Path Reveal */}
-              <motion.div
-                initial={
-                  prefersReduced
-                    ? { opacity: 1 }
-                    : { clipPath: 'inset(100% 0% 0% 0%)', opacity: 0.4 }
-                }
-                animate={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
-                transition={{ duration: 0.95, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                className="relative border border-[#B9A9FF]/22 bg-[#101629] p-3 shadow-[0_32px_80px_rgba(3,5,14,0.85)]"
-              >
-                {/* Top Editorial Telemetry Row */}
-                <div className="mb-2.5 flex items-center justify-between px-1">
-                  <span className="font-mono-tech text-[11px] tracking-[0.16em] text-[#A7B3CE]">
-                    00 // ENGINEER
+              <div className="relative border border-[#F4F0E8]/20 bg-[#131318] p-3.5 shadow-2xl">
+                <div className="mb-3 flex items-center justify-between border-b border-[#F4F0E8]/12 pb-2.5">
+                  <span className="font-mono-tech text-[11px] tracking-[0.16em] text-[#B8B4AC]">
+                    SPECIMEN // 00
                   </span>
-                  <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-[#42D9FF]">
-                    <span className="h-1.5 w-1.5 bg-[#42D9FF]" />
-                    B.E. CSE &apos;27
+                  <span className="font-mono-tech text-[11px] font-medium text-[#D2F865]">
+                    BUILDER PROFILE
                   </span>
                 </div>
 
-                {/* Natural 312x408 Portrait Frame */}
-                <div className="relative aspect-[312/408] w-full overflow-hidden bg-[#080B16]">
-                  {/* Crisp internal architectural ticks */}
+                {/* Natural portrait frame (312/408), untouched photo */}
+                <div className="relative aspect-[312/408] w-full overflow-hidden bg-[#0B0B0E]">
                   <span
-                    className="pointer-events-none absolute left-3 top-3 z-20 h-3.5 w-3.5 border-l-2 border-t-2 border-[#42D9FF]"
+                    className="pointer-events-none absolute left-3 top-3 z-10 h-3.5 w-3.5 border-l-2 border-t-2 border-[#D2F865]"
                     aria-hidden="true"
                   />
                   <span
-                    className="pointer-events-none absolute right-3 top-3 z-20 h-3.5 w-3.5 border-r-2 border-t-2 border-[#695CFF]"
+                    className="pointer-events-none absolute bottom-3 right-3 z-10 h-3.5 w-3.5 border-b-2 border-r-2 border-[#8AF2C9]"
                     aria-hidden="true"
                   />
 
                   <img
                     src={portraitImg}
-                    alt="Jasintha S — Software Developer portrait"
-                    className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
+                    alt="Jasintha S. — Software Developer portrait"
+                    className="h-full w-full object-cover object-top"
                     loading="eager"
                   />
-
-                  {/* Subtle Bottom Midnight Vignette */}
-                  <div
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#080B16]/90 via-[#080B16]/35 to-transparent"
-                    aria-hidden="true"
-                  />
-
-                  <div className="absolute inset-x-3 bottom-3 flex items-center justify-between border border-[#B9A9FF]/20 bg-[#080B16]/82 px-3 py-2 backdrop-blur-md">
-                    <div>
-                      <p className="font-display text-xs font-bold tracking-wide text-[#F4F3FF]">
-                        JASINTHA S.
-                      </p>
-                      <p className="font-mono-tech text-[11px] text-[#A7B3CE]">
-                        Full-Stack &amp; AI Enthusiast
-                      </p>
-                    </div>
-                    <span className="border border-[#695CFF]/40 bg-[#695CFF]/20 px-2 py-0.5 font-mono-tech text-[11px] font-semibold text-[#B9A9FF]">
-                      8.14 CGPA
-                    </span>
-                  </div>
                 </div>
-              </motion.div>
-            </div>
+
+                <div className="mt-3 flex items-center justify-between border-t border-[#F4F0E8]/12 pt-2.5">
+                  <div>
+                    <p className="font-display text-sm font-bold text-[#F4F0E8]">
+                      JASINTHA S.
+                    </p>
+                    <p className="font-mono-tech text-[11px] text-[#B8B4AC]">
+                      Full-Stack &amp; AI Systems
+                    </p>
+                  </div>
+                  <span className="border border-[#B6A6FF]/40 bg-[#B6A6FF]/12 px-2.5 py-1 font-mono-tech text-[11px] font-semibold text-[#B6A6FF]">
+                    AIHT ’27
+                  </span>
+                </div>
+              </div>
+            </motion.div>
           </div>
         </div>
 
-        {/* Scroll Indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 0.6 }}
-          className="mt-14 flex justify-center lg:mt-16"
-        >
+        {/* Scroll Anchor */}
+        <div className="mt-12 flex justify-start border-t border-[#F4F0E8]/12 pt-5">
           <a
-            href="#about"
-            className="group inline-flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-2 px-3 py-1 text-xs text-[#A7B3CE] transition-colors hover:text-[#42D9FF]"
-            aria-label="Scroll to About section"
+            href="#story"
+            className="group inline-flex min-h-[44px] items-center gap-3 px-1 font-mono-tech text-xs uppercase tracking-[0.18em] text-[#B8B4AC] transition-colors hover:text-[#D2F865]"
           >
-            <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em]">
-              Scroll to explore
-            </span>
-            <span className="flex h-8 w-5 items-start justify-center border border-[#B9A9FF]/25 p-1 transition-colors group-hover:border-[#42D9FF]">
-              <ArrowDown className="h-3 w-3 animate-bounce text-[#42D9FF]" />
-            </span>
+            <ArrowDown className="h-4 w-4 text-[#D2F865] transition-transform group-hover:translate-y-0.5" />
+            <span>Enter Chapter 01 — The Mind Behind the Code</span>
           </a>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

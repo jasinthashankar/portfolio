@@ -1,141 +1,129 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Briefcase, Calendar, Download, Globe } from 'lucide-react';
+import { ArrowUpRight, Briefcase, Calendar, Download, MapPin } from 'lucide-react';
 import { EXPERIENCES, PROFILE } from '../data/portfolio';
-import { SectionDivider } from './MotionPrimitives';
+import { SectionSpecHeader } from './MotionPrimitives';
 
 export function ExperienceSection() {
   const prefersReduced = useReducedMotion();
 
   return (
-    <section id="experience" className="relative py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionDivider index="06" label="PROFESSIONAL EXPERIENCE" />
+    <section
+      id="experience"
+      className="relative overflow-hidden bg-[#F4F0E8] bg-lab-grid-light py-20 text-[#0B0B0E] sm:py-28"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionSpecHeader
+          index="05"
+          kicker="Industry Practice"
+          title="EXPERIENCE"
+          accentWord="ledger."
+          description="Remote web and AI engineering internships bridging production React interfaces, animations, and multi-tenant RAG systems."
+          surface="light"
+        />
 
-        <div className="mb-12">
-          <h2 className="font-display text-3xl font-bold tracking-[-0.03em] text-[#F4F3FF] sm:text-4xl lg:text-[2.95rem]">
-            Engineering in Production.
-          </h2>
-        </div>
-
-        {/* Architectural Vertical Timeline */}
-        <div className="relative pl-6 sm:pl-10">
-          {/* Glowing Indigo-to-Cyan Vertical Rail */}
-          <div
-            className="absolute bottom-2 left-2 top-2 w-px bg-gradient-to-b from-[#42D9FF] via-[#695CFF] to-transparent sm:left-3.5"
-            aria-hidden="true"
-          />
-
-          <div className="space-y-8">
-            {EXPERIENCES.map((exp, idx) => (
-              <motion.article
-                key={exp.id}
-                initial={{ opacity: 0, y: prefersReduced ? 0 : 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.55, delay: idx * 0.1 }}
-                className="group relative border border-[#B9A9FF]/16 bg-[#0D1224]/90 p-6 transition-colors duration-300 hover:border-[#695CFF]/50 sm:p-8"
-              >
-                {/* Timeline Node */}
-                <span
-                  className="absolute -left-[21px] top-8 flex h-3.5 w-3.5 items-center justify-center border border-[#42D9FF] bg-[#080B16] shadow-[0_0_16px_rgba(66,217,255,0.65)] sm:-left-[29px]"
-                  aria-hidden="true"
-                >
-                  <span className="h-1.5 w-1.5 bg-[#42D9FF]" />
-                </span>
-
-                <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-                  {/* Left Meta Column */}
-                  <div className="border-b border-[#B9A9FF]/12 pb-5 lg:col-span-4 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-6">
-                    <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold tracking-[0.16em] text-[#42D9FF]">
-                      <Briefcase className="h-3.5 w-3.5" />
-                      {exp.company}
-                    </span>
-
-                    <h3 className="mt-2 font-display text-2xl font-bold text-[#F4F3FF]">
-                      {exp.role}
-                    </h3>
-
-                    <div className="mt-4 space-y-2 font-mono-tech text-xs text-[#8E9BB8]">
-                      <p className="flex items-center gap-2">
-                        <Calendar className="h-3.5 w-3.5 text-[#695CFF]" />
-                        <span>{exp.period}</span>
-                      </p>
-                      <p className="flex items-center gap-2">
-                        <Globe className="h-3.5 w-3.5 text-[#695CFF]" />
-                        <span>{exp.location}</span>
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Right Deliverables Column */}
-                  <div className="lg:col-span-8">
-                    <p className="text-sm font-medium leading-relaxed text-[#F4F3FF] sm:text-base">
-                      {exp.summary}
-                    </p>
-
-                    <ul className="mt-4 space-y-2.5">
-                      {exp.highlights.map((point) => (
-                        <li
-                          key={point}
-                          className="flex items-start gap-2.5 text-sm leading-relaxed text-[#A7B3CE]"
-                        >
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#695CFF]" />
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="mt-6 flex flex-wrap gap-1.5 border-t border-[#B9A9FF]/10 pt-4">
-                      {exp.stack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="border border-[#B9A9FF]/15 bg-[#080B16] px-2.5 py-1 font-mono-tech text-[11px] text-[#D7D5F0]"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+        {/* Editorial Two-Column Experience Ledger */}
+        <div className="mt-12 divide-y divide-[#0B0B0E]/16 border-y border-[#0B0B0E]/20 bg-[#F9F7F2]">
+          {EXPERIENCES.map((exp, idx) => (
+            <motion.article
+              key={exp.id}
+              initial={prefersReduced ? undefined : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.08 }}
+              transition={{ duration: 0.45, delay: idx * 0.08 }}
+              className="grid grid-cols-1 gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:gap-10"
+            >
+              {/* Left Metadata Column (4 cols) */}
+              <div className="lg:col-span-4">
+                <div className="inline-flex items-center gap-2 border border-[#5235CE]/35 bg-[#5235CE]/10 px-2.5 py-1 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5235CE]">
+                  <Briefcase className="h-3.5 w-3.5" />
+                  Internship 0{idx + 1}
                 </div>
-              </motion.article>
-            ))}
-          </div>
+
+                <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-[#0B0B0E]">
+                  {exp.company}
+                </h3>
+                <p className="mt-1 font-display text-base font-semibold text-[#5235CE]">
+                  {exp.role}
+                </p>
+
+                <div className="mt-4 space-y-1.5 font-mono-tech text-xs text-[#3B3934]">
+                  <p className="inline-flex items-center gap-2">
+                    <Calendar className="h-3.5 w-3.5 text-[#0B6E4B]" />
+                    <span>{exp.period}</span>
+                  </p>
+                  <p className="flex items-center gap-2">
+                    <MapPin className="h-3.5 w-3.5 text-[#5235CE]" />
+                    <span>{exp.location}</span>
+                  </p>
+                </div>
+              </div>
+
+              {/* Right Responsibilities & Stack Column (8 cols) */}
+              <div className="flex flex-col justify-between lg:col-span-8">
+                <div>
+                  <p className="text-sm font-medium leading-relaxed text-[#1B1A18] sm:text-base">
+                    {exp.summary}
+                  </p>
+
+                  <ul className="mt-4 space-y-2.5">
+                    {exp.highlights.map((bullet) => (
+                      <li
+                        key={bullet}
+                        className="flex items-start gap-3 text-sm leading-relaxed text-[#2B2925]"
+                      >
+                        <span
+                          className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#5235CE]"
+                          aria-hidden="true"
+                        />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-6 flex flex-wrap gap-2 border-t border-[#0B0B0E]/12 pt-4">
+                  {exp.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="border border-[#0B0B0E]/20 bg-[#EAE4D6] px-2.5 py-1 font-mono-tech text-[11px] font-medium text-[#0B0B0E]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </motion.article>
+          ))}
         </div>
 
-        {/* Recruiter Action Strip */}
-        <motion.div
-          initial={{ opacity: 0, y: prefersReduced ? 0 : 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 0.45 }}
-          className="mt-10 flex flex-col justify-between gap-4 border border-[#695CFF]/30 bg-gradient-to-r from-[#101629] to-[#0B1020] p-5 sm:flex-row sm:items-center sm:p-6"
-        >
+        {/* Recruiter Action Callout */}
+        <div className="mt-8 flex flex-col justify-between gap-4 border border-[#0B0B0E] bg-[#0B0B0E] p-6 text-[#F4F0E8] sm:flex-row sm:items-center sm:p-7">
           <div>
-            <p className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#42D9FF]">
-              For Hiring Teams &amp; Recruiters
-            </p>
-            <p className="mt-1 font-display text-base font-semibold text-[#F4F3FF] sm:text-lg">
-              Ready to contribute to full-stack engineering and AI product teams.
+            <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D2F865]">
+              For Engineering Managers &amp; Recruiters
+            </span>
+            <p className="mt-1 font-display text-lg font-bold text-[#F4F0E8] sm:text-xl">
+              Full details preserved identically in my downloadable resume PDF.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <a
               href={PROFILE.resumePath}
               download={PROFILE.resumeFilename}
-              className="inline-flex min-h-[44px] items-center gap-2 border border-[#B9A9FF]/25 bg-[#080B16] px-4 py-2.5 text-xs font-semibold text-[#F4F3FF] transition-colors hover:border-[#42D9FF] hover:text-[#42D9FF]"
+              className="inline-flex min-h-[44px] items-center gap-2 border border-[#F4F0E8]/30 bg-[#131318] px-4 py-2.5 text-xs font-semibold text-[#F4F0E8] transition-colors hover:border-[#D2F865] hover:text-[#D2F865]"
             >
-              <Download className="h-3.5 w-3.5 text-[#42D9FF]" />
+              <Download className="h-3.5 w-3.5 text-[#D2F865]" />
               <span>Download Resume</span>
             </a>
             <a
               href="#contact"
-              className="inline-flex min-h-[44px] items-center gap-1.5 bg-[#5245E5] px-4 py-2.5 text-xs font-semibold text-[#F4F3FF] transition-colors hover:bg-[#42D9FF] hover:text-[#080B16]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 bg-[#D2F865] px-4 py-2.5 text-xs font-bold text-[#0B0B0E] transition-colors hover:bg-[#8AF2C9]"
             >
-              <span>Schedule a Conversation</span>
+              <span>Start Conversation</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
