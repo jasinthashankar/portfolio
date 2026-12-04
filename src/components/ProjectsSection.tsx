@@ -207,17 +207,17 @@ export function ProjectsSection() {
 
                     {/* Verified Metrics Row */}
                     {project.metrics && project.metrics.length > 0 && (
-                      <div className="mt-5 grid grid-cols-3 gap-2.5">
+                      <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-2.5">
                         {project.metrics.map((metric) => (
                           <div
                             key={metric.label}
-                            className="border border-[#F4F0E8]/14 bg-[#0B0B0E] px-3 py-2.5"
+                            className="flex items-baseline justify-between gap-3 border border-[#F4F0E8]/14 bg-[#0B0B0E] px-3 py-2.5 sm:block"
                           >
                             <span className="block font-mono-tech text-xs uppercase tracking-wide text-[#C8C4BC]">
                               {metric.label}
                             </span>
                             <span
-                              className="mt-0.5 block font-display text-sm font-bold sm:text-[15px]"
+                              className="block font-display text-sm font-bold sm:mt-0.5 sm:text-[15px]"
                               style={{ color: project.theme.secondary }}
                             >
                               {metric.value}
