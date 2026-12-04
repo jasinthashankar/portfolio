@@ -10,7 +10,7 @@ export function PageLoader() {
       setVisible(false);
       return;
     }
-    const timer = window.setTimeout(() => setVisible(false), 380);
+    const timer = window.setTimeout(() => setVisible(false), 320);
     return () => window.clearTimeout(timer);
   }, [prefersReduced]);
 
@@ -20,12 +20,12 @@ export function PageLoader() {
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[120] flex flex-col items-center justify-center bg-[#FAF8F3] px-6 text-[#171717]"
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-[120] flex flex-col items-center justify-center bg-[#F3EBDD] px-6 text-[#292725]"
           aria-hidden="true"
         >
-          <div className="border-b border-[#3D5527] pb-2">
-            <span className="font-mono-tech text-xs font-medium tracking-[0.2em] text-[#171717]">
+          <div className="border-b-2 border-[#542333] pb-2">
+            <span className="font-mono-tech text-xs font-medium tracking-[0.2em] text-[#542333]">
               JASINTHA S.
             </span>
           </div>

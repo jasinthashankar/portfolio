@@ -23,7 +23,7 @@ export function BackToTop() {
           animate={{ opacity: 1, y: 0 }}
           exit={prefersReduced ? undefined : { opacity: 0, y: 12 }}
           transition={{ duration: 0.2 }}
-          className="fixed bottom-5 right-5 z-40 hidden min-h-[44px] min-w-[44px] items-center justify-center border border-[#C7BFA9] bg-[#FAF8F3]/95 text-[#171717] shadow-sm backdrop-blur-md transition-colors hover:border-[#3D5527] hover:bg-[#3D5527] hover:text-[#FAF8F3] md:inline-flex"
+          className="fixed bottom-5 right-5 z-40 hidden min-h-[44px] min-w-[44px] items-center justify-center border border-[#D9C9B9] bg-[#FAF6EF]/95 text-[#542333] shadow-sm backdrop-blur-md transition-colors hover:border-[#542333] hover:bg-[#542333] hover:text-[#F3EBDD] md:inline-flex"
         >
           <ArrowUp className="h-4 w-4" />
         </motion.a>

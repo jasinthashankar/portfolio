@@ -4,12 +4,12 @@ import { ArrowUpRight, FileText, Menu, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 
 const NAV_LINKS = [
-  { label: 'About', href: '#story' },
-  { label: 'Experience', href: '#experience' },
+  { label: 'About', href: '#about' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Skills', href: '#toolkit' },
+  { label: 'Toolkit', href: '#toolkit' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Education', href: '#education' },
   { label: 'Credentials', href: '#credentials' },
-  { label: 'Journal', href: '#journal' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -47,7 +47,7 @@ export function Navbar() {
           if (entry.isIntersecting) setActiveId(`#${entry.target.id}`);
         });
       },
-      { rootMargin: '-32% 0px -55% 0px' },
+      { rootMargin: '-28% 0px -58% 0px' },
     );
 
     elements.forEach((el) => observer.observe(el));
@@ -66,13 +66,13 @@ export function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'border-b border-[#DDD6C8] bg-[#FAF8F3]/95 backdrop-blur-md'
-          : 'border-b border-[#DDD6C8]/60 bg-[#FAF8F3]/85 backdrop-blur-sm'
+          ? 'border-b border-[#D9C9B9] bg-[#F3EBDD]/95 backdrop-blur-md'
+          : 'border-b border-[#D9C9B9]/70 bg-[#F3EBDD]/88 backdrop-blur-sm'
       }`}
     >
       <motion.div
         style={{ scaleX: prefersReduced ? 0 : scaleX, transformOrigin: '0% 50%' }}
-        className="h-[2px] w-full bg-[#3D5527]"
+        className="h-[2px] w-full bg-[#542333]"
         aria-hidden="true"
       />
 
@@ -82,15 +82,15 @@ export function Navbar() {
           className="group inline-flex min-h-[44px] items-center gap-3 pr-2"
           aria-label="Jasintha S. — Back to top"
         >
-          <span className="flex h-9 w-9 items-center justify-center border border-[#171717] bg-[#FAF8F3] font-display text-sm font-bold text-[#171717] transition-colors group-hover:bg-[#3D5527] group-hover:border-[#3D5527] group-hover:text-[#FAF8F3]">
+          <span className="flex h-9 w-9 items-center justify-center border border-[#542333] bg-[#542333] font-display text-sm font-bold text-[#F3EBDD] transition-colors group-hover:bg-[#3F1926]">
             JS
           </span>
           <div className="hidden sm:block">
-            <span className="block font-display text-sm font-bold tracking-tight text-[#171717]">
+            <span className="block font-display text-sm font-bold tracking-tight text-[#292725]">
               Jasintha S.
             </span>
-            <span className="block font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#5E5B52]">
-              Software Developer
+            <span className="block font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[#777B50]">
+              Software Engineer
             </span>
           </div>
         </a>
@@ -104,8 +104,8 @@ export function Navbar() {
                 href={item.href}
                 className={`inline-flex min-h-[44px] items-center px-3 py-2 text-[13px] font-medium transition-colors ${
                   isActive
-                    ? 'font-semibold text-[#3D5527]'
-                    : 'text-[#4A473F] hover:text-[#171717]'
+                    ? 'font-semibold text-[#542333] underline decoration-[#542333] decoration-2 underline-offset-8'
+                    : 'text-[#57524C] hover:text-[#292725]'
                 }`}
               >
                 {item.label}
@@ -118,17 +118,17 @@ export function Navbar() {
           <a
             href={PROFILE.resumePath}
             download={PROFILE.resumeFilename}
-            className="hidden min-h-[44px] items-center gap-1.5 border border-[#C7BFA9] bg-[#FAF8F3] px-3.5 py-2 text-[13px] font-medium text-[#171717] transition-colors hover:border-[#3D5527] hover:text-[#3D5527] sm:inline-flex"
+            className="hidden min-h-[44px] items-center gap-1.5 border border-[#D9C9B9] bg-[#FAF6EF] px-3.5 py-2 text-[13px] font-medium text-[#292725] transition-colors hover:border-[#542333] hover:text-[#542333] sm:inline-flex"
           >
-            <FileText className="h-3.5 w-3.5 text-[#3D5527]" />
+            <FileText className="h-3.5 w-3.5 text-[#542333]" />
             <span>Resume</span>
           </a>
 
           <a
             href="#contact"
-            className="hidden min-h-[44px] items-center gap-1.5 bg-[#3D5527] px-4 py-2 text-[13px] font-semibold text-[#FAF8F3] transition-colors hover:bg-[#2C3F1B] md:inline-flex"
+            className="hidden min-h-[44px] items-center gap-1.5 bg-[#542333] px-4 py-2 text-[13px] font-semibold text-[#F3EBDD] transition-colors hover:bg-[#3F1926] md:inline-flex"
           >
-            <span>Connect</span>
+            <span>Contact</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
 
@@ -137,7 +137,7 @@ export function Navbar() {
             onClick={() => setDrawerOpen((prev) => !prev)}
             aria-expanded={drawerOpen}
             aria-label={drawerOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[#C7BFA9] bg-[#FAF8F3] text-[#171717] transition-colors hover:border-[#3D5527] lg:hidden"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[#D9C9B9] bg-[#FAF6EF] text-[#292725] transition-colors hover:border-[#542333] lg:hidden"
           >
             {drawerOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -152,7 +152,7 @@ export function Navbar() {
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
             aria-label="Mobile navigation"
-            className="overflow-hidden border-t border-[#DDD6C8] bg-[#FAF8F3] lg:hidden"
+            className="overflow-hidden border-t border-[#D9C9B9] bg-[#F3EBDD] lg:hidden"
           >
             <div className="mx-auto flex max-w-7xl flex-col px-4 py-4">
               {NAV_LINKS.map((item, idx) => (
@@ -160,10 +160,10 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setDrawerOpen(false)}
-                  className="flex min-h-[44px] items-center justify-between border-b border-[#DDD6C8]/70 px-1 py-2.5 text-sm font-medium text-[#171717] transition-colors hover:text-[#3D5527]"
+                  className="flex min-h-[44px] items-center justify-between border-b border-[#D9C9B9]/75 px-1 py-2.5 text-sm font-medium text-[#292725] transition-colors hover:text-[#542333]"
                 >
                   <span>{item.label}</span>
-                  <span className="font-mono-tech text-xs text-[#5E5B52]">
+                  <span className="font-mono-tech text-xs text-[#777B50]">
                     0{idx + 1}
                   </span>
                 </a>
@@ -174,15 +174,15 @@ export function Navbar() {
                   href={PROFILE.resumePath}
                   download={PROFILE.resumeFilename}
                   onClick={() => setDrawerOpen(false)}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 border border-[#C7BFA9] bg-[#F1EDE4] px-3 py-2 text-xs font-semibold text-[#171717]"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 border border-[#D9C9B9] bg-[#FAF6EF] px-3 py-2 text-xs font-semibold text-[#292725]"
                 >
-                  <FileText className="h-3.5 w-3.5 text-[#3D5527]" />
+                  <FileText className="h-3.5 w-3.5 text-[#542333]" />
                   <span>Resume PDF</span>
                 </a>
                 <a
                   href="#contact"
                   onClick={() => setDrawerOpen(false)}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 bg-[#3D5527] px-3 py-2 text-xs font-semibold text-[#FAF8F3]"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 bg-[#542333] px-3 py-2 text-xs font-semibold text-[#F3EBDD]"
                 >
                   <span>Contact</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />

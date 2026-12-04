@@ -63,7 +63,7 @@ export function ProjectDetailModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#1A1B19]/75 p-3 backdrop-blur-sm sm:p-6"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#292725]/75 p-3 backdrop-blur-sm sm:p-6"
           onClick={onClose}
           role="dialog"
           aria-modal="true"
@@ -76,15 +76,15 @@ export function ProjectDetailModal({
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 10 }}
             transition={{ duration: 0.22 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto border border-[#C7BFA9] bg-[#FAF8F3] text-[#171717] shadow-2xl"
+            className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto border border-[#D9C9B9] bg-[#F3EBDD] text-[#292725] shadow-2xl"
           >
             {/* Header */}
-            <div className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-[#DDD6C8] bg-[#FAF8F3]/96 px-5 py-4 backdrop-blur-md sm:px-7">
+            <div className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-[#D9C9B9] bg-[#F3EBDD]/96 px-5 py-4 backdrop-blur-md sm:px-7">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="border border-[#B9CEBD] bg-[#E8EFE0] px-2.5 py-1 font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-[#2C3F1B]">
+                <span className="border border-[#542333]/30 bg-[#ECE1DE] px-2.5 py-1 font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-[#542333]">
                   {project.number} // {project.timeframe}
                 </span>
-                <span className="font-mono-tech text-xs text-[#5E5B52]">
+                <span className="font-mono-tech text-xs text-[#777B50]">
                   {project.category}
                 </span>
               </div>
@@ -93,7 +93,7 @@ export function ProjectDetailModal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close case study"
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[#C7BFA9] bg-[#F1EDE4] text-[#171717] transition-colors hover:border-[#3D5527] hover:text-[#3D5527]"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[#D9C9B9] bg-[#FAF6EF] text-[#292725] transition-colors hover:border-[#542333] hover:text-[#542333]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -103,11 +103,11 @@ export function ProjectDetailModal({
               <div>
                 <h2
                   id="modal-project-title"
-                  className="font-display text-3xl font-bold tracking-tight text-[#171717] sm:text-4xl"
+                  className="font-display text-3xl font-bold tracking-tight text-[#292725] sm:text-4xl"
                 >
                   {project.title}
                 </h2>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-[#33322E] sm:text-base">
+                <p className="mt-2.5 text-[15px] leading-relaxed text-[#57524C] sm:text-base">
                   {project.whatIBuilt}
                 </p>
 
@@ -116,12 +116,12 @@ export function ProjectDetailModal({
                     {project.metrics.map((metric) => (
                       <div
                         key={metric.label}
-                        className="border border-[#DDD6C8] bg-[#F1EDE4] p-3.5"
+                        className="border border-[#D9C9B9] bg-[#FAF6EF] p-3.5"
                       >
-                        <span className="block font-mono-tech text-xs uppercase tracking-wider text-[#5E5B52]">
+                        <span className="block font-mono-tech text-xs uppercase tracking-wider text-[#777B50]">
                           {metric.label}
                         </span>
-                        <span className="mt-1 block font-display text-base font-bold text-[#3D5527]">
+                        <span className="mt-1 block font-display text-base font-bold text-[#542333]">
                           {metric.value}
                         </span>
                       </div>
@@ -132,9 +132,9 @@ export function ProjectDetailModal({
 
               {/* Screenshot Gallery OR Architecture Schematic */}
               {project.screenshots && project.screenshots.length > 0 ? (
-                <div className="border border-[#DDD6C8] bg-[#F1EDE4]">
+                <div className="border border-[#D9C9B9] bg-[#FAF6EF]">
                   {project.screenshots.length > 1 && (
-                    <div className="flex flex-wrap gap-1.5 border-b border-[#DDD6C8] bg-[#FCFBF8] p-3">
+                    <div className="flex flex-wrap gap-1.5 border-b border-[#D9C9B9] bg-[#F3EBDD] p-3">
                       {project.screenshots.map((shot, idx) => (
                         <button
                           key={shot.label}
@@ -142,8 +142,8 @@ export function ProjectDetailModal({
                           onClick={() => setActiveShotIndex(idx)}
                           className={`min-h-[44px] border px-3 py-1.5 font-mono-tech text-xs transition-colors ${
                             idx === activeShotIndex
-                              ? 'border-[#3D5527] bg-[#3D5527] font-semibold text-[#FAF8F3]'
-                              : 'border-[#C7BFA9] bg-[#FAF8F3] text-[#33322E] hover:border-[#3D5527]'
+                              ? 'border-[#542333] bg-[#542333] font-semibold text-[#F3EBDD]'
+                              : 'border-[#D9C9B9] bg-[#FAF6EF] text-[#292725] hover:border-[#542333]'
                           }`}
                         >
                           {shot.label}
@@ -152,7 +152,7 @@ export function ProjectDetailModal({
                     </div>
                   )}
 
-                  <div className="aspect-[16/9] w-full overflow-hidden bg-[#E7E1D5]">
+                  <div className="aspect-[16/9] w-full overflow-hidden bg-[#EADFD2]">
                     <img
                       src={
                         (project.screenshots[activeShotIndex] || project.screenshots[0]).src
@@ -160,13 +160,13 @@ export function ProjectDetailModal({
                       alt={`${project.title} screenshot`}
                       className={`h-full w-full ${
                         project.id === 'dclc'
-                          ? 'bg-[#FCFBF8] object-contain p-2'
+                          ? 'bg-[#FAF6EF] object-contain p-2'
                           : 'object-cover object-top'
                       }`}
                     />
                   </div>
-                  <div className="border-t border-[#DDD6C8] bg-[#FCFBF8] px-4 py-3">
-                    <p className="font-mono-tech text-xs leading-relaxed text-[#4A473F]">
+                  <div className="border-t border-[#D9C9B9] bg-[#FAF6EF] px-4 py-3">
+                    <p className="font-mono-tech text-xs leading-relaxed text-[#57524C]">
                       {(project.screenshots[activeShotIndex] || project.screenshots[0]).caption}
                     </p>
                   </div>
@@ -177,32 +177,32 @@ export function ProjectDetailModal({
 
               {/* Problem, Architecture & Decisions */}
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <div className="border border-[#DDD6C8] bg-[#FCFBF8] p-5">
-                  <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-[#3D5527]">
+                <div className="border border-[#D9C9B9] bg-[#FAF6EF] p-5">
+                  <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-[#542333]">
                     Problem Statement
                   </span>
-                  <p className="mt-2 text-sm leading-relaxed text-[#33322E] sm:text-[15px]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#57524C] sm:text-[15px]">
                     {project.problemStatement}
                   </p>
 
-                  <span className="mt-5 inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-[#3D5527]">
+                  <span className="mt-5 inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-[#777B50]">
                     <Cpu className="h-3.5 w-3.5" />
                     System Architecture
                   </span>
-                  <p className="mt-2 text-sm leading-relaxed text-[#171717] sm:text-[15px]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#292725] sm:text-[15px]">
                     {project.architectureSummary}
                   </p>
                 </div>
 
-                <div className="border border-[#DDD6C8] bg-[#FCFBF8] p-5">
-                  <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-[#3D5527]">
+                <div className="border border-[#D9C9B9] bg-[#FAF6EF] p-5">
+                  <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-[#542333]">
                     <Lightbulb className="h-3.5 w-3.5" />
                     Engineering Decisions
                   </span>
-                  <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[#33322E] sm:text-[15px]">
+                  <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[#57524C] sm:text-[15px]">
                     {project.engineeringDecisions.map((decision, dIdx) => (
                       <li key={decision} className="flex items-start gap-2.5">
-                        <span className="font-mono-tech text-xs font-semibold text-[#3D5527]">
+                        <span className="font-mono-tech text-xs font-semibold text-[#542333]">
                           0{dIdx + 1}
                         </span>
                         <span>{decision}</span>
@@ -213,8 +213,8 @@ export function ProjectDetailModal({
               </div>
 
               {/* Stack & Outcome */}
-              <div className="border border-[#DDD6C8] bg-[#F1EDE4] p-5">
-                <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-[#3D5527]">
+              <div className="border border-[#D9C9B9] bg-[#FAF6EF] p-5">
+                <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-[#777B50]">
                   <Layers className="h-3.5 w-3.5" />
                   Technology Stack
                 </span>
@@ -222,14 +222,14 @@ export function ProjectDetailModal({
                   {project.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="border border-[#DDD6C8] bg-[#FAF8F3] px-3 py-1 font-mono-tech text-xs text-[#171717]"
+                      className="border border-[#D9C9B9] bg-[#F3EBDD] px-3 py-1 font-mono-tech text-xs text-[#292725]"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
 
-                <p className="mt-5 border-t border-[#DDD6C8] pt-4 text-sm text-[#2C3F1B]">
+                <p className="mt-5 border-t border-[#D9C9B9] pt-4 text-sm text-[#542333]">
                   <strong className="font-mono-tech text-xs uppercase tracking-wider">
                     Verified Outcome:{' '}
                   </strong>
@@ -238,14 +238,14 @@ export function ProjectDetailModal({
               </div>
 
               {/* Footer Links & Switcher */}
-              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#DDD6C8] pt-5">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#D9C9B9] pt-5">
                 <div className="flex flex-wrap items-center gap-2.5">
                   {project.liveUrl && (
                     <a
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-2 bg-[#3D5527] px-4 py-2 text-[13px] font-semibold text-[#FAF8F3] transition-colors hover:bg-[#2C3F1B]"
+                      className="inline-flex min-h-[44px] items-center gap-2 bg-[#542333] px-4 py-2 text-[13px] font-semibold text-[#F3EBDD] transition-colors hover:bg-[#3F1926]"
                     >
                       <span>Live Demo</span>
                       <ExternalLink className="h-3.5 w-3.5" />
@@ -256,9 +256,9 @@ export function ProjectDetailModal({
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-2 border border-[#C7BFA9] bg-[#F1EDE4] px-4 py-2 text-[13px] font-semibold text-[#171717] transition-colors hover:border-[#3D5527] hover:text-[#3D5527]"
+                      className="inline-flex min-h-[44px] items-center gap-2 border border-[#D9C9B9] bg-[#FAF6EF] px-4 py-2 text-[13px] font-semibold text-[#292725] transition-colors hover:border-[#542333] hover:text-[#542333]"
                     >
-                      <Github className="h-3.5 w-3.5 text-[#3D5527]" />
+                      <Github className="h-3.5 w-3.5 text-[#542333]" />
                       <span>GitHub Repository</span>
                     </a>
                   )}
@@ -268,7 +268,7 @@ export function ProjectDetailModal({
                   <button
                     type="button"
                     onClick={onPrev}
-                    className="inline-flex min-h-[44px] items-center gap-1 border border-[#C7BFA9] bg-[#F1EDE4] px-3 py-2 text-xs font-medium text-[#171717] transition-colors hover:border-[#3D5527]"
+                    className="inline-flex min-h-[44px] items-center gap-1 border border-[#D9C9B9] bg-[#FAF6EF] px-3 py-2 text-xs font-medium text-[#292725] transition-colors hover:border-[#542333]"
                   >
                     <ChevronLeft className="h-4 w-4" />
                     <span>Prev</span>
@@ -276,7 +276,7 @@ export function ProjectDetailModal({
                   <button
                     type="button"
                     onClick={onNext}
-                    className="inline-flex min-h-[44px] items-center gap-1 border border-[#C7BFA9] bg-[#F1EDE4] px-3 py-2 text-xs font-medium text-[#171717] transition-colors hover:border-[#3D5527]"
+                    className="inline-flex min-h-[44px] items-center gap-1 border border-[#D9C9B9] bg-[#FAF6EF] px-3 py-2 text-xs font-medium text-[#292725] transition-colors hover:border-[#542333]"
                   >
                     <span>Next</span>
                     <ChevronRight className="h-4 w-4" />

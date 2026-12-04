@@ -3,7 +3,7 @@ import { AboutSection } from './components/AboutSection';
 import { BackToTop } from './components/BackToTop';
 import { CertificationsSection } from './components/CertificationsSection';
 import { ContactSection } from './components/ContactSection';
-import { CreativeSideSection } from './components/CreativeSideSection';
+import { EducationSection } from './components/EducationSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
@@ -15,10 +15,10 @@ import { SkillsSection } from './components/SkillsSection';
 export function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#FAF8F3] text-[#171717]">
+      <div className="relative min-h-screen bg-[#F3EBDD] text-[#292725]">
         <a
-          href="#story"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[130] focus:bg-[#3D5527] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#FAF8F3]"
+          href="#about"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[130] focus:bg-[#542333] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#F3EBDD]"
         >
           Skip to main content
         </a>
@@ -29,11 +29,11 @@ export function App() {
         <main className="relative z-10">
           <HeroSection />
           <AboutSection />
-          <ExperienceSection />
           <ProjectsSection />
           <SkillsSection />
+          <ExperienceSection />
+          <EducationSection />
           <CertificationsSection />
-          <CreativeSideSection />
           <ContactSection />
         </main>
 

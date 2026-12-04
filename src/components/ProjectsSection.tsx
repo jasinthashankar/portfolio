@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, ExternalLink, Github, Layers, Lightbulb, Wrench } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Github, Layers } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../data/portfolio';
 import { ProjectDetailModal } from './ProjectDetailModal';
 import { ProjectVisualStage } from './ProjectMockups';
@@ -20,7 +20,7 @@ export function ProjectActionButtons({
       <button
         type="button"
         onClick={onOpenDetails}
-        className="inline-flex min-h-[44px] items-center gap-2 bg-[#3D5527] px-4 py-2.5 text-[13px] font-semibold text-[#FAF8F3] transition-colors hover:bg-[#2C3F1B]"
+        className="inline-flex min-h-[44px] items-center gap-2 bg-[#542333] px-4 py-2.5 text-[13px] font-semibold text-[#F3EBDD] transition-colors hover:bg-[#3F1926]"
       >
         <span>Case Study</span>
         <ArrowUpRight className="h-3.5 w-3.5" />
@@ -31,7 +31,7 @@ export function ProjectActionButtons({
           href={project.liveUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[44px] items-center gap-2 border border-[#B9CEBD] bg-[#E8EFE0] px-4 py-2.5 text-[13px] font-semibold text-[#2C3F1B] transition-colors hover:border-[#3D5527] hover:bg-[#DCE5C8]"
+          className="inline-flex min-h-[44px] items-center gap-2 border border-[#777B50] bg-[#E8E6D9] px-4 py-2.5 text-[13px] font-semibold text-[#292725] transition-colors hover:bg-[#777B50] hover:text-[#F3EBDD]"
         >
           <span>Live Demo</span>
           <ExternalLink className="h-3.5 w-3.5" />
@@ -43,12 +43,97 @@ export function ProjectActionButtons({
           href={project.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[44px] items-center gap-2 border border-[#C7BFA9] bg-[#FAF8F3] px-4 py-2.5 text-[13px] font-semibold text-[#171717] transition-colors hover:border-[#3D5527] hover:text-[#3D5527]"
+          className="inline-flex min-h-[44px] items-center gap-2 border border-[#D9C9B9] bg-[#FAF6EF] px-4 py-2.5 text-[13px] font-semibold text-[#292725] transition-colors hover:border-[#542333] hover:text-[#542333]"
         >
-          <Github className="h-3.5 w-3.5 text-[#3D5527]" />
+          <Github className="h-3.5 w-3.5 text-[#542333]" />
           <span>GitHub Repository</span>
         </a>
       )}
+    </div>
+  );
+}
+
+function CaseStudyCopy({
+  project,
+  onOpenDetails,
+  compact = false,
+}: {
+  project: ProjectItem;
+  onOpenDetails: () => void;
+  compact?: boolean;
+}) {
+  return (
+    <div>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D9C9B9] pb-3">
+        <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-[#542333]">
+          {project.number} // {project.category}
+        </span>
+        <span className="font-mono-tech text-xs text-[#777B50]">
+          {project.timeframe}
+        </span>
+      </div>
+
+      <h3 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#292725] sm:text-4xl">
+        {project.title}
+      </h3>
+
+      <div className={`mt-5 space-y-4 text-[15px] leading-relaxed ${compact ? '' : 'sm:text-base'}`}>
+        <div>
+          <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-[#777B50]">
+            Problem
+          </span>
+          <p className="mt-1 text-[#57524C]">{project.problemStatement}</p>
+        </div>
+
+        <div>
+          <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-[#542333]">
+            My Contribution
+          </span>
+          <p className="mt-1 text-[#292725]">{project.whatIBuilt}</p>
+        </div>
+
+        <div className="border-l-2 border-[#542333] bg-[#F3EBDD] p-4">
+          <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-[#542333]">
+            Technical Approach
+          </span>
+          <p className="mt-1.5 text-sm leading-relaxed text-[#292725]">
+            {project.engineeringDecisions[0]}
+          </p>
+        </div>
+      </div>
+
+      {project.metrics && project.metrics.length > 0 && (
+        <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-2.5">
+          {project.metrics.map((metric) => (
+            <div
+              key={metric.label}
+              className="flex items-baseline justify-between gap-3 border border-[#D9C9B9] bg-[#F3EBDD] px-3 py-2.5 sm:block"
+            >
+              <span className="block font-mono-tech text-xs uppercase tracking-wide text-[#777B50]">
+                {metric.label}
+              </span>
+              <span className="block font-display text-sm font-bold text-[#292725] sm:mt-0.5">
+                {metric.value}
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div className="mt-5 flex flex-wrap gap-1.5">
+        {project.stack.map((tech) => (
+          <span
+            key={tech}
+            className="border border-[#D9C9B9] bg-[#FAF6EF] px-2.5 py-1 font-mono-tech text-xs text-[#292725]"
+          >
+            {tech}
+          </span>
+        ))}
+      </div>
+
+      <div className="mt-6 border-t border-[#D9C9B9] pt-5">
+        <ProjectActionButtons project={project} onOpenDetails={onOpenDetails} />
+      </div>
     </div>
   );
 }
@@ -85,19 +170,18 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative overflow-hidden border-t border-[#DDD6C8] bg-[#F1EDE4] py-18 text-[#171717] sm:py-24"
+      className="relative overflow-hidden border-t border-[#D9C9B9] bg-[#F3EBDD] py-18 text-[#292725] sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionSpecHeader
-          index="03"
-          kicker="Selected Systems & Case Studies"
-          title="PROJECT"
-          accentWord="archive."
-          description="Five real systems presented with live application screenshots, research benchmarks, architecture decisions, and verified repository links."
+          index="02"
+          kicker="Selected Projects"
+          title="Engineering case studies."
+          description="Five real systems presented with live application screenshots, technical architecture, verified metrics, and repository links."
         />
 
         {/* Track Filter Controls */}
-        <div className="mt-9 flex flex-wrap items-center justify-between gap-4 border-b border-[#DDD6C8] pb-5">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#D9C9B9] pb-5">
           <div
             className="flex flex-wrap gap-2"
             role="tablist"
@@ -118,8 +202,8 @@ export function ProjectsSection() {
                   onClick={() => setActiveTrack(tab.id)}
                   className={`inline-flex min-h-[44px] items-center gap-2 border px-4 py-2 font-mono-tech text-xs font-semibold uppercase tracking-[0.1em] transition-colors ${
                     active
-                      ? 'border-[#3D5527] bg-[#3D5527] text-[#FAF8F3]'
-                      : 'border-[#C7BFA9] bg-[#FAF8F3] text-[#33322E] hover:border-[#3D5527]'
+                      ? 'border-[#542333] bg-[#542333] text-[#F3EBDD]'
+                      : 'border-[#D9C9B9] bg-[#FAF6EF] text-[#292725] hover:border-[#542333]'
                   }`}
                 >
                   <Layers className="h-3.5 w-3.5" />
@@ -129,114 +213,139 @@ export function ProjectsSection() {
             })}
           </div>
 
-          <span className="font-mono-tech text-xs text-[#5E5B52]">
-            Click any preview frame to inspect full case study
+          <span className="font-mono-tech text-xs text-[#777B50]">
+            Click preview frames for full technical dossier
           </span>
         </div>
 
-        {/* Asymmetric Editorial Project Plates */}
-        <div className="mt-10 space-y-10">
+        {/* Varying Editorial Case-Study Compositions */}
+        <div className="mt-10 space-y-12">
           {filteredProjects.map((project, idx) => {
-            const isFlipped = idx % 2 === 1;
+            // Varying compositions instead of identical repeated cards:
+            // 0 (LOOP): 5/7 asymmetric split (copy left, wide portal right)
+            // 1 (DevFinder): 7/5 reversed gallery split (wide gallery left, copy right)
+            // 2 (DCLC): Research Monograph header + 2-col benchmark chart & engineering breakdown
+            // 3 (VaultShare): 6/6 split with charcoal system-header framing
+            // 4 (TableFlow): 5/7 architecture schematic feature
+            const isDclc = project.id === 'dclc';
+            const isDevfinder = project.id === 'devfinder';
+
+            if (isDclc) {
+              return (
+                <motion.article
+                  key={project.id}
+                  initial={prefersReduced ? undefined : { opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.06 }}
+                  transition={{ duration: 0.36 }}
+                  className="border border-[#D9C9B9] bg-[#FAF6EF] p-5 sm:p-8 lg:p-10"
+                >
+                  {/* Full-width Research Monograph Header */}
+                  <div className="grid grid-cols-1 gap-6 border-b border-[#D9C9B9] pb-7 lg:grid-cols-12 lg:items-end">
+                    <div className="lg:col-span-7">
+                      <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-[#542333]">
+                        {project.number} // {project.category} · {project.timeframe}
+                      </span>
+                      <h3 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#292725] sm:text-4xl">
+                        {project.title} — Deep Contrastive Learning for Cloud Storage
+                      </h3>
+                    </div>
+                    <div className="lg:col-span-5">
+                      <p className="text-sm leading-relaxed text-[#57524C] sm:text-[15px]">
+                        {project.problemStatement}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Benchmark Chart + Technical Details */}
+                  <div className="mt-7 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
+                    <div className="lg:col-span-7">
+                      <ProjectVisualStage
+                        project={project}
+                        onInspect={() => setSelectedProject(project)}
+                      />
+                    </div>
+
+                    <div className="lg:col-span-5">
+                      <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-[#542333]">
+                        Research Approach &amp; Contribution
+                      </span>
+                      <p className="mt-1.5 text-[15px] leading-relaxed text-[#292725]">
+                        {project.whatIBuilt}
+                      </p>
+
+                      <div className="mt-5 border-l-2 border-[#777B50] bg-[#F3EBDD] p-4">
+                        <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-[#777B50]">
+                          Architecture Pipeline
+                        </span>
+                        <p className="mt-1.5 text-sm leading-relaxed text-[#292725]">
+                          {project.architectureSummary}
+                        </p>
+                      </div>
+
+                      {project.metrics && (
+                        <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                          {project.metrics.map((metric) => (
+                            <div
+                              key={metric.label}
+                              className="border border-[#D9C9B9] bg-[#F3EBDD] px-3 py-2.5"
+                            >
+                              <span className="block font-mono-tech text-xs uppercase text-[#777B50]">
+                                {metric.label}
+                              </span>
+                              <span className="mt-0.5 block font-display text-sm font-bold text-[#542333]">
+                                {metric.value}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
+                      <div className="mt-5 flex flex-wrap gap-1.5">
+                        {project.stack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="border border-[#D9C9B9] bg-[#F3EBDD] px-2.5 py-1 font-mono-tech text-xs text-[#292725]"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="mt-6 border-t border-[#D9C9B9] pt-5">
+                        <ProjectActionButtons
+                          project={project}
+                          onOpenDetails={() => setSelectedProject(project)}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </motion.article>
+              );
+            }
+
+            const visualColSpan = isDevfinder ? 'lg:col-span-7 lg:order-1' : 'lg:col-span-6 lg:order-2';
+            const copyColSpan = isDevfinder ? 'lg:col-span-5 lg:order-2' : 'lg:col-span-6 lg:order-1';
 
             return (
               <motion.article
                 key={project.id}
                 initial={prefersReduced ? undefined : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.34, delay: idx * 0.03 }}
-                className="border border-[#DDD6C8] bg-[#FAF8F3] p-5 sm:p-8 lg:p-10"
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.06 }}
+                transition={{ duration: 0.36, delay: Math.min(idx, 2) * 0.04 }}
+                className="border border-[#D9C9B9] bg-[#FAF6EF] p-5 sm:p-8 lg:p-10"
               >
                 <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-                  {/* Editorial Case-Study Narrative (6 cols) */}
-                  <div className={`lg:col-span-6 ${isFlipped ? 'lg:order-2' : 'lg:order-1'}`}>
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DDD6C8] pb-3">
-                      <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-[#3D5527]">
-                        {project.number} // {project.theme.aesthetic}
-                      </span>
-                      <span className="font-mono-tech text-xs text-[#5E5B52]">
-                        {project.timeframe}
-                      </span>
-                    </div>
-
-                    <div className="mt-4 flex flex-wrap items-baseline gap-3">
-                      <h3 className="font-display text-3xl font-bold tracking-tight text-[#171717] sm:text-4xl">
-                        {project.title}
-                      </h3>
-                      <span className="font-mono-tech text-xs font-medium text-[#5E5B52] sm:text-[13px]">
-                        {project.category}
-                      </span>
-                    </div>
-
-                    <div className="mt-5 space-y-4 text-[15px] leading-relaxed">
-                      <div>
-                        <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-[#5E5B52]">
-                          Problem Solved
-                        </span>
-                        <p className="mt-1 text-[#33322E]">{project.problemStatement}</p>
-                      </div>
-
-                      <div>
-                        <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-[#3D5527]">
-                          <Wrench className="h-3.5 w-3.5" />
-                          Technical Contribution
-                        </span>
-                        <p className="mt-1 text-[#171717]">{project.whatIBuilt}</p>
-                      </div>
-
-                      <div className="border-l-2 border-[#3D5527] bg-[#F1EDE4] p-4">
-                        <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-[#2C3F1B]">
-                          <Lightbulb className="h-3.5 w-3.5" />
-                          Key Engineering Decision
-                        </span>
-                        <p className="mt-1.5 text-sm leading-relaxed text-[#33322E]">
-                          {project.engineeringDecisions[0]}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Verified Metrics */}
-                    {project.metrics && project.metrics.length > 0 && (
-                      <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-2.5">
-                        {project.metrics.map((metric) => (
-                          <div
-                            key={metric.label}
-                            className="flex items-baseline justify-between gap-3 border border-[#DDD6C8] bg-[#F1EDE4] px-3 py-2.5 sm:block"
-                          >
-                            <span className="block font-mono-tech text-xs uppercase tracking-wide text-[#5E5B52]">
-                              {metric.label}
-                            </span>
-                            <span className="block font-display text-sm font-bold text-[#171717] sm:mt-0.5 sm:text-[15px]">
-                              {metric.value}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    {/* Stack */}
-                    <div className="mt-5 flex flex-wrap gap-1.5">
-                      {project.stack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="border border-[#DDD6C8] bg-[#FCFBF8] px-2.5 py-1 font-mono-tech text-xs text-[#33322E]"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* Verified Links */}
-                    <div className="mt-6 border-t border-[#DDD6C8] pt-5">
-                      <ProjectActionButtons
-                        project={project}
-                        onOpenDetails={() => setSelectedProject(project)}
-                      />
-                    </div>
+                  <div className={copyColSpan}>
+                    <CaseStudyCopy
+                      project={project}
+                      onOpenDetails={() => setSelectedProject(project)}
+                      compact={isDevfinder}
+                    />
                   </div>
 
-                  {/* Real Visual Stage / Gallery / Schematic (6 cols) */}
-                  <div className={`lg:col-span-6 ${isFlipped ? 'lg:order-1' : 'lg:order-2'}`}>
+                  <div className={visualColSpan}>
                     <ProjectVisualStage
                       project={project}
                       onInspect={() => setSelectedProject(project)}
