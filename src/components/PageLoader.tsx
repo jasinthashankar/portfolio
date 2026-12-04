@@ -10,7 +10,7 @@ export function PageLoader() {
       setVisible(false);
       return;
     }
-    const timer = window.setTimeout(() => setVisible(false), 520);
+    const timer = window.setTimeout(() => setVisible(false), 380);
     return () => window.clearTimeout(timer);
   }, [prefersReduced]);
 
@@ -20,14 +20,13 @@ export function PageLoader() {
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[120] flex flex-col items-center justify-center bg-[#0B0B0E] px-6 text-[#F4F0E8]"
+          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-[120] flex flex-col items-center justify-center bg-[#FAF8F3] px-6 text-[#171717]"
           aria-hidden="true"
         >
-          <div className="flex items-center gap-3 border border-[#F4F0E8]/20 bg-[#131318] px-4 py-2.5">
-            <span className="h-2.5 w-2.5 bg-[#D2F865]" />
-            <span className="font-mono-tech text-xs font-medium tracking-[0.22em] text-[#F4F0E8]">
-              LAB // JASINTHA S.
+          <div className="border-b border-[#3D5527] pb-2">
+            <span className="font-mono-tech text-xs font-medium tracking-[0.2em] text-[#171717]">
+              JASINTHA S.
             </span>
           </div>
         </motion.div>

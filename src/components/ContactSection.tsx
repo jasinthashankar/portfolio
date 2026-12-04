@@ -10,7 +10,7 @@ import {
   Send,
 } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
-import { MagneticWrap, SectionSpecHeader } from './MotionPrimitives';
+import { SectionSpecHeader } from './MotionPrimitives';
 
 export function ContactSection() {
   const [name, setName] = useState('');
@@ -60,14 +60,12 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-[#0B0B0E] bg-lab-grid-dark py-20 text-[#F4F0E8] sm:py-28"
+      className="relative overflow-hidden bg-[#1A1B19] py-18 text-[#FAF8F3] sm:py-24"
     >
-      <div className="bg-studio-grain pointer-events-none absolute inset-0" aria-hidden="true" />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionSpecHeader
           index="07"
-          kicker="Studio Dispatch"
+          kicker="Direct Dispatch"
           title="LET’S BUILD"
           accentWord="together."
           description="Open to software development internships, full-stack engineering roles, and ambitious AI collaborations."
@@ -76,72 +74,74 @@ export function ContactSection() {
 
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left Direct Channels (5 cols) */}
-          <div className="flex flex-col justify-between space-y-6 lg:col-span-5">
-            <div className="border border-[#F4F0E8]/16 bg-[#131318] p-6">
-              <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-[#D2F865]">
-                Direct Email
-              </span>
+          <div className="lg:col-span-5">
+            <div className="flex h-full flex-col justify-between border border-[#FAF8F3]/14 bg-[#222320] p-6 sm:p-7">
+              <div>
+                <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-[#B9CE8B]">
+                  Direct Email
+                </span>
 
-              <div className="mt-4 flex items-center justify-between gap-2 border border-[#F4F0E8]/16 bg-[#0B0B0E] px-3 py-2">
-                <a
-                  href={`mailto:${PROFILE.socials.email}`}
-                  className="flex min-h-[44px] min-w-0 flex-1 items-center gap-3 text-sm font-medium text-[#F4F0E8] transition-colors hover:text-[#D2F865]"
-                >
-                  <Mail className="h-4 w-4 shrink-0 text-[#8AF2C9]" />
-                  <span className="truncate">{PROFILE.socials.email}</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  aria-label="Copy email address"
-                  className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 border border-[#F4F0E8]/20 bg-[#131318] px-3 py-2 font-mono-tech text-xs text-[#F4F0E8] transition-colors hover:border-[#D2F865] hover:text-[#D2F865]"
-                >
-                  {copiedEmail ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-[#D2F865]" />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
-              </div>
+                <div className="mt-4 flex items-center justify-between gap-2 border border-[#FAF8F3]/16 bg-[#1A1B19] px-3 py-2">
+                  <a
+                    href={`mailto:${PROFILE.socials.email}`}
+                    className="flex min-h-[44px] min-w-0 flex-1 items-center gap-3 text-sm font-medium text-[#FAF8F3] transition-colors hover:text-[#B9CE8B]"
+                  >
+                    <Mail className="h-4 w-4 shrink-0 text-[#B9CE8B]" />
+                    <span className="truncate">{PROFILE.socials.email}</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    aria-label="Copy email address"
+                    className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1.5 border border-[#FAF8F3]/20 bg-[#222320] px-3 py-2 font-mono-tech text-xs text-[#FAF8F3] transition-colors hover:border-[#B9CE8B] hover:text-[#B9CE8B]"
+                  >
+                    {copiedEmail ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-[#B9CE8B]" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
 
-              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <a
-                  href={PROFILE.socials.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center justify-between border border-[#F4F0E8]/16 bg-[#0B0B0E] px-4 py-3 text-sm font-medium text-[#F4F0E8] transition-colors hover:border-[#B6A6FF] hover:text-[#B6A6FF]"
-                >
-                  <span className="flex items-center gap-2.5">
-                    <Github className="h-4 w-4 text-[#B6A6FF]" />
-                    <span>GitHub</span>
-                  </span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <a
+                    href={PROFILE.socials.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center justify-between border border-[#FAF8F3]/16 bg-[#1A1B19] px-4 py-3 text-sm font-medium text-[#FAF8F3] transition-colors hover:border-[#B9CE8B] hover:text-[#B9CE8B]"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <Github className="h-4 w-4 text-[#B9CE8B]" />
+                      <span>GitHub</span>
+                    </span>
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
 
-                <a
-                  href={PROFILE.socials.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center justify-between border border-[#F4F0E8]/16 bg-[#0B0B0E] px-4 py-3 text-sm font-medium text-[#F4F0E8] transition-colors hover:border-[#8AF2C9] hover:text-[#8AF2C9]"
-                >
-                  <span className="flex items-center gap-2.5">
-                    <Linkedin className="h-4 w-4 text-[#8AF2C9]" />
-                    <span>LinkedIn</span>
-                  </span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
+                  <a
+                    href={PROFILE.socials.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center justify-between border border-[#FAF8F3]/16 bg-[#1A1B19] px-4 py-3 text-sm font-medium text-[#FAF8F3] transition-colors hover:border-[#B9CE8B] hover:text-[#B9CE8B]"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <Linkedin className="h-4 w-4 text-[#B9CE8B]" />
+                      <span>LinkedIn</span>
+                    </span>
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                </div>
               </div>
 
               <a
                 href={PROFILE.resumePath}
                 download={PROFILE.resumeFilename}
-                className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-2 border border-[#D2F865]/45 bg-[#D2F865]/10 px-4 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#D2F865] transition-colors hover:bg-[#D2F865] hover:text-[#0B0B0E]"
+                className="mt-6 inline-flex min-h-[46px] w-full items-center justify-center gap-2 border border-[#B9CE8B]/50 bg-[#B9CE8B]/12 px-4 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#B9CE8B] transition-colors hover:bg-[#B9CE8B] hover:text-[#1A1B19]"
               >
                 <FileText className="h-4 w-4" />
                 <span>Download Full Resume (PDF)</span>
@@ -153,13 +153,13 @@ export function ContactSection() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="border border-[#F4F0E8]/16 bg-[#131318] p-6 sm:p-8 lg:col-span-7"
+            className="border border-[#FAF8F3]/14 bg-[#222320] p-6 sm:p-8 lg:col-span-7"
           >
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-[#F4F0E8]/12 pb-3">
-              <h3 className="font-display text-lg font-bold text-[#F4F0E8]">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-[#FAF8F3]/12 pb-3">
+              <h3 className="font-display text-lg font-bold text-[#FAF8F3]">
                 Send a Note
               </h3>
-              <span className="font-mono-tech text-xs uppercase tracking-[0.14em] text-[#8AF2C9]">
+              <span className="font-mono-tech text-xs uppercase tracking-[0.12em] text-[#B9CE8B]">
                 Opens Email Client
               </span>
             </div>
@@ -168,7 +168,7 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="mb-1.5 block font-mono-tech text-xs uppercase tracking-wider text-[#C8C4BC]"
+                  className="mb-1.5 block font-mono-tech text-xs uppercase tracking-wider text-[#D6D1C6]"
                 >
                   Name
                 </label>
@@ -178,14 +178,14 @@ export function ContactSection() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your name"
-                  className="min-h-[44px] w-full border border-[#F4F0E8]/20 bg-[#0B0B0E] px-3.5 py-2.5 text-sm text-[#F4F0E8] placeholder-[#9B9790] focus:border-[#D2F865] focus:outline-none"
+                  className="min-h-[44px] w-full border border-[#FAF8F3]/18 bg-[#1A1B19] px-3.5 py-2.5 text-sm text-[#FAF8F3] placeholder-[#9A958A] focus:border-[#B9CE8B] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="mb-1.5 block font-mono-tech text-xs uppercase tracking-wider text-[#C8C4BC]"
+                  className="mb-1.5 block font-mono-tech text-xs uppercase tracking-wider text-[#D6D1C6]"
                 >
                   Email
                 </label>
@@ -195,7 +195,7 @@ export function ContactSection() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@company.com"
-                  className="min-h-[44px] w-full border border-[#F4F0E8]/20 bg-[#0B0B0E] px-3.5 py-2.5 text-sm text-[#F4F0E8] placeholder-[#9B9790] focus:border-[#D2F865] focus:outline-none"
+                  className="min-h-[44px] w-full border border-[#FAF8F3]/18 bg-[#1A1B19] px-3.5 py-2.5 text-sm text-[#FAF8F3] placeholder-[#9A958A] focus:border-[#B9CE8B] focus:outline-none"
                 />
               </div>
             </div>
@@ -203,7 +203,7 @@ export function ContactSection() {
             <div className="mt-4">
               <label
                 htmlFor="contact-message"
-                className="mb-1.5 block font-mono-tech text-xs uppercase tracking-wider text-[#C8C4BC]"
+                className="mb-1.5 block font-mono-tech text-xs uppercase tracking-wider text-[#D6D1C6]"
               >
                 Message
               </label>
@@ -213,7 +213,7 @@ export function ContactSection() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Tell me about a team, role, or engineering project..."
-                className="w-full border border-[#F4F0E8]/20 bg-[#0B0B0E] px-3.5 py-2.5 text-sm text-[#F4F0E8] placeholder-[#9B9790] focus:border-[#D2F865] focus:outline-none"
+                className="w-full border border-[#FAF8F3]/18 bg-[#1A1B19] px-3.5 py-2.5 text-sm text-[#FAF8F3] placeholder-[#9A958A] focus:border-[#B9CE8B] focus:outline-none"
               />
             </div>
 
@@ -224,25 +224,23 @@ export function ContactSection() {
             )}
 
             {sentNotice && (
-              <p className="mt-3 text-xs font-medium text-[#8AF2C9]">
+              <p className="mt-3 text-xs font-medium text-[#B9CE8B]">
                 Opening your email draft to {PROFILE.socials.email}...
               </p>
             )}
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-              <span className="font-mono-tech text-xs text-[#B8B4AC]">
+              <span className="font-mono-tech text-xs text-[#C9C4B8]">
                 Chennai, India · Remote Ready
               </span>
 
-              <MagneticWrap>
-                <button
-                  type="submit"
-                  className="inline-flex min-h-[48px] items-center gap-2 bg-[#D2F865] px-6 py-3 text-sm font-bold text-[#0B0B0E] transition-colors hover:bg-[#8AF2C9]"
-                >
-                  <Send className="h-4 w-4" />
-                  <span>Compose Email</span>
-                </button>
-              </MagneticWrap>
+              <button
+                type="submit"
+                className="inline-flex min-h-[48px] items-center gap-2 bg-[#B9CE8B] px-6 py-3 text-sm font-bold text-[#1A1B19] transition-colors hover:bg-[#D0E0AB]"
+              >
+                <Send className="h-4 w-4" />
+                <span>Compose Email</span>
+              </button>
             </div>
           </form>
         </div>
