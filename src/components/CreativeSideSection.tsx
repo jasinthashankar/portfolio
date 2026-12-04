@@ -123,7 +123,7 @@ export function CreativeSideSection() {
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>
                       <span
-                        className="inline-block font-mono-tech text-[11px] font-semibold uppercase tracking-[0.18em]"
+                        className="inline-block font-mono-tech text-xs font-semibold uppercase tracking-[0.16em]"
                         style={{ color: item.accent }}
                       >
                         {item.issueNo} // {item.category}
@@ -131,7 +131,7 @@ export function CreativeSideSection() {
                       <h3 className="mt-2 font-display text-2xl font-bold text-[#F4F0E8] sm:text-3xl">
                         {item.title}
                       </h3>
-                      <p className="mt-1 font-editorial text-lg italic text-[#B8B4AC]">
+                      <p className="mt-1 font-editorial text-lg italic text-[#C8C4BC]">
                         {item.subtitle}
                       </p>
                     </div>
@@ -141,13 +141,13 @@ export function CreativeSideSection() {
                     </div>
                   </div>
 
-                  <p className="mt-5 text-sm leading-relaxed text-[#D6D2C9] sm:text-[15px]">
+                  <p className="mt-5 text-[15px] leading-relaxed text-[#DDD9D0] sm:text-base">
                     {item.description}
                   </p>
                 </div>
 
                 <div className="mt-6 border-t border-[#F4F0E8]/12 pt-3.5">
-                  <p className="font-mono-tech text-[11px] text-[#B8B4AC]">
+                  <p className="font-mono-tech text-xs leading-relaxed text-[#C8C4BC]">
                     {item.studioNote}
                   </p>
                 </div>

@@ -6,11 +6,11 @@ export function TableFlowArchitectureSchematic() {
   return (
     <div className="border border-[#F4F0E8]/16 bg-[#131318] p-4 sm:p-5">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#F4F0E8]/12 pb-3">
-        <span className="inline-flex items-center gap-2 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B6A6FF]">
+        <span className="inline-flex items-center gap-2 font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-[#C4B7FF]">
           <Cpu className="h-3.5 w-3.5 text-[#D2F865]" />
           Architectural Schematic · No Live UI Screenshot Yet
         </span>
-        <span className="border border-[#D2F865]/35 bg-[#D2F865]/10 px-2 py-0.5 font-mono-tech text-[11px] font-semibold text-[#D2F865]">
+        <span className="border border-[#D2F865]/35 bg-[#D2F865]/10 px-2.5 py-0.5 font-mono-tech text-xs font-semibold text-[#D2F865]">
           MERN RBAC
         </span>
       </div>
@@ -18,44 +18,44 @@ export function TableFlowArchitectureSchematic() {
       {/* Request & Auth Flow Pipeline */}
       <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
         <div className="border border-[#F4F0E8]/14 bg-[#0B0B0E] p-3">
-          <span className="font-mono-tech text-[11px] text-[#8AF2C9]">LAYER 01</span>
+          <span className="font-mono-tech text-xs text-[#8AF2C9]">LAYER 01</span>
           <p className="mt-1 font-display text-sm font-bold text-[#F4F0E8]">
             React Role Dashboards
           </p>
-          <p className="mt-1 font-mono-tech text-[11px] text-[#B8B4AC]">
+          <p className="mt-1 font-mono-tech text-xs leading-relaxed text-[#C8C4BC]">
             Floor Manager · Host · Kitchen
           </p>
         </div>
 
         <div className="border border-[#B6A6FF]/35 bg-[#0B0B0E] p-3">
-          <span className="font-mono-tech text-[11px] text-[#B6A6FF]">LAYER 02</span>
+          <span className="font-mono-tech text-xs text-[#C4B7FF]">LAYER 02</span>
           <p className="mt-1 font-display text-sm font-bold text-[#F4F0E8]">
             Security Gate
           </p>
-          <p className="mt-1 flex items-center gap-1 font-mono-tech text-[11px] text-[#D2F865]">
+          <p className="mt-1 flex items-center gap-1 font-mono-tech text-xs leading-relaxed text-[#D2F865]">
             <Lock className="h-3 w-3 shrink-0" />
             HTTP-Only Cookie JWT + Zod
           </p>
         </div>
 
         <div className="border border-[#8AF2C9]/35 bg-[#0B0B0E] p-3">
-          <span className="font-mono-tech text-[11px] text-[#8AF2C9]">LAYER 03</span>
+          <span className="font-mono-tech text-xs text-[#8AF2C9]">LAYER 03</span>
           <p className="mt-1 font-display text-sm font-bold text-[#F4F0E8]">
             MongoDB Operations
           </p>
-          <p className="mt-1 flex items-center gap-1 font-mono-tech text-[11px] text-[#B8B4AC]">
+          <p className="mt-1 flex items-center gap-1 font-mono-tech text-xs leading-relaxed text-[#C8C4BC]">
             <Table2 className="h-3 w-3 shrink-0" />
             Tables · Waitlists · Tickets
           </p>
         </div>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#F4F0E8]/12 pt-3 font-mono-tech text-[11px] text-[#B8B4AC]">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#F4F0E8]/12 pt-3 font-mono-tech text-xs text-[#C8C4BC]">
         <span className="inline-flex items-center gap-1.5">
           <ShieldCheck className="h-3.5 w-3.5 text-[#8AF2C9]" />
           Server-side role verification before every state mutation
         </span>
-        <span className="inline-flex items-center gap-1 text-[#B6A6FF]">
+        <span className="inline-flex items-center gap-1 text-[#C4B7FF]">
           <span>Schema Validated</span>
           <ArrowRight className="h-3 w-3" />
         </span>
@@ -89,7 +89,7 @@ export function ProjectVisualStage({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F4F0E8]/12 bg-[#0B0B0E] px-3.5 py-2.5">
         <div className="flex items-center gap-2">
           <Camera className="h-3.5 w-3.5 text-[#D2F865]" />
-          <span className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#F4F0E8]">
+          <span className="font-mono-tech text-xs uppercase tracking-[0.12em] text-[#F4F0E8]">
             {currentShot.label}
           </span>
         </div>
@@ -106,10 +106,10 @@ export function ProjectVisualStage({
                   e.stopPropagation();
                   setActiveShot(idx);
                 }}
-                className={`min-h-[44px] min-w-[44px] border px-2.5 py-1 font-mono-tech text-[11px] transition-colors ${
+                className={`min-h-[44px] min-w-[44px] border px-2.5 py-1 font-mono-tech text-xs transition-colors ${
                   idx === activeShot
                     ? 'border-[#D2F865] bg-[#D2F865] font-bold text-[#0B0B0E]'
-                    : 'border-[#F4F0E8]/18 bg-[#131318] text-[#C8C4BC] hover:border-[#F4F0E8]'
+                    : 'border-[#F4F0E8]/18 bg-[#131318] text-[#D6D2C9] hover:border-[#F4F0E8]'
                 }`}
               >
                 0{idx + 1}
@@ -139,8 +139,8 @@ export function ProjectVisualStage({
         </div>
       </button>
 
-      <div className="border-t border-[#F4F0E8]/12 bg-[#131318] px-3.5 py-2.5">
-        <p className="font-mono-tech text-[11px] leading-snug text-[#B8B4AC]">
+      <div className="border-t border-[#F4F0E8]/12 bg-[#131318] px-3.5 py-3">
+        <p className="font-mono-tech text-xs leading-relaxed text-[#D0CCC4]">
           {currentShot.caption}
         </p>
       </div>

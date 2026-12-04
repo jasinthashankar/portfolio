@@ -23,16 +23,16 @@ export function HeroSection() {
           className="mb-10 flex flex-wrap items-center justify-between gap-3 border-b border-[#F4F0E8]/14 pb-4"
         >
           <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 border border-[#D2F865]/40 bg-[#D2F865]/10 px-3 py-1 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D2F865]">
+            <span className="inline-flex items-center gap-2 border border-[#D2F865]/40 bg-[#D2F865]/10 px-2.5 py-1 font-mono-tech text-xs font-semibold uppercase tracking-[0.04em] text-[#D2F865] sm:px-3 sm:tracking-[0.14em]">
               <span className="h-2 w-2 bg-[#D2F865]" aria-hidden="true" />
               {PROFILE.availability}
             </span>
-            <span className="font-mono-tech text-xs text-[#B8B4AC]">
+            <span className="font-mono-tech text-xs text-[#C8C4BC]">
               {PROFILE.location}
             </span>
           </div>
 
-          <span className="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-[#8AF2C9]">
+          <span className="font-mono-tech text-xs uppercase tracking-[0.16em] text-[#8AF2C9]">
             B.E. CSE ’27 · CGPA 8.14
           </span>
         </motion.div>
@@ -55,10 +55,10 @@ export function HeroSection() {
               </span>
             </motion.div>
 
-            <h1 className="font-display text-[2.65rem] font-bold leading-[0.98] tracking-[-0.03em] text-[#F4F0E8] sm:text-6xl lg:text-[4.5rem] xl:text-[5rem]">
+            <h1 className="flex flex-col gap-2 font-display text-[2.35rem] font-bold leading-[1.15] tracking-[-0.025em] text-[#F4F0E8] sm:gap-2.5 sm:text-6xl sm:leading-[1.12] lg:text-[4.25rem] lg:leading-[1.12] xl:text-[4.75rem] xl:leading-[1.12]">
               <KineticLineMask delay={0.1}>Curiosity is my</KineticLineMask>
               <KineticLineMask delay={0.22}>
-                <span className="font-editorial font-normal italic tracking-normal text-[#D2F865]">
+                <span className="font-editorial font-normal italic leading-[1.15] tracking-normal text-[#D2F865]">
                   creative engine.
                 </span>
               </KineticLineMask>
@@ -77,7 +77,7 @@ export function HeroSection() {
               initial={prefersReduced ? undefined : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.42 }}
-              className="mt-3 max-w-xl text-sm leading-relaxed text-[#B8B4AC] sm:text-[15px]"
+              className="mt-3.5 max-w-xl text-[15px] leading-relaxed text-[#D0CCC4] sm:text-base"
             >
               {PROFILE.description}
             </motion.p>
@@ -137,7 +137,7 @@ export function HeroSection() {
               className="mt-12 grid grid-cols-3 gap-4 border-t border-[#F4F0E8]/14 pt-6"
             >
               <div>
-                <p className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#B8B4AC]">
+                <p className="font-mono-tech text-xs uppercase tracking-[0.08em] text-[#C8C4BC] sm:tracking-[0.14em]">
                   Internships
                 </p>
                 <p className="mt-1 font-display text-lg font-bold text-[#F4F0E8] sm:text-xl">
@@ -145,7 +145,7 @@ export function HeroSection() {
                 </p>
               </div>
               <div>
-                <p className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#B8B4AC]">
+                <p className="font-mono-tech text-xs uppercase tracking-[0.08em] text-[#C8C4BC] sm:tracking-[0.14em]">
                   Archive
                 </p>
                 <p className="mt-1 font-display text-lg font-bold text-[#B6A6FF] sm:text-xl">
@@ -153,7 +153,7 @@ export function HeroSection() {
                 </p>
               </div>
               <div>
-                <p className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#B8B4AC]">
+                <p className="font-mono-tech text-xs uppercase tracking-[0.08em] text-[#C8C4BC] sm:tracking-[0.14em]">
                   Focus
                 </p>
                 <p className="mt-1 font-display text-lg font-bold text-[#8AF2C9] sm:text-xl">
@@ -183,10 +183,10 @@ export function HeroSection() {
 
               <div className="relative border border-[#F4F0E8]/20 bg-[#131318] p-3.5 shadow-2xl">
                 <div className="mb-3 flex items-center justify-between border-b border-[#F4F0E8]/12 pb-2.5">
-                  <span className="font-mono-tech text-[11px] tracking-[0.16em] text-[#B8B4AC]">
+                  <span className="font-mono-tech text-xs tracking-[0.14em] text-[#C8C4BC]">
                     SPECIMEN // 00
                   </span>
-                  <span className="font-mono-tech text-[11px] font-medium text-[#D2F865]">
+                  <span className="font-mono-tech text-xs font-medium text-[#D2F865]">
                     BUILDER PROFILE
                   </span>
                 </div>
@@ -215,11 +215,11 @@ export function HeroSection() {
                     <p className="font-display text-sm font-bold text-[#F4F0E8]">
                       JASINTHA S.
                     </p>
-                    <p className="font-mono-tech text-[11px] text-[#B8B4AC]">
+                    <p className="font-mono-tech text-xs text-[#C8C4BC]">
                       Full-Stack &amp; AI Systems
                     </p>
                   </div>
-                  <span className="border border-[#B6A6FF]/40 bg-[#B6A6FF]/12 px-2.5 py-1 font-mono-tech text-[11px] font-semibold text-[#B6A6FF]">
+                  <span className="border border-[#B6A6FF]/40 bg-[#B6A6FF]/12 px-2.5 py-1 font-mono-tech text-xs font-semibold text-[#B6A6FF]">
                     AIHT ’27
                   </span>
                 </div>
@@ -232,7 +232,7 @@ export function HeroSection() {
         <div className="mt-12 flex justify-start border-t border-[#F4F0E8]/12 pt-5">
           <a
             href="#story"
-            className="group inline-flex min-h-[44px] items-center gap-3 px-1 font-mono-tech text-xs uppercase tracking-[0.18em] text-[#B8B4AC] transition-colors hover:text-[#D2F865]"
+            className="group inline-flex min-h-[44px] items-center gap-3 px-1 font-mono-tech text-xs uppercase tracking-[0.16em] text-[#C8C4BC] transition-colors hover:text-[#D2F865]"
           >
             <ArrowDown className="h-4 w-4 text-[#D2F865] transition-transform group-hover:translate-y-0.5" />
             <span>Enter Chapter 01 — The Mind Behind the Code</span>

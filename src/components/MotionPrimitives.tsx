@@ -43,11 +43,11 @@ export function KineticLineMask({
   const prefersReduced = useReducedMotion();
 
   if (prefersReduced) {
-    return <span className={`block ${className}`}>{children}</span>;
+    return <span className={`block py-[0.06em] ${className}`}>{children}</span>;
   }
 
   return (
-    <span className={`block overflow-hidden ${className}`}>
+    <span className={`block overflow-hidden py-[0.06em] ${className}`}>
       <motion.span
         className="block"
         initial={{ y: '108%', opacity: 0 }}
@@ -126,7 +126,7 @@ export function SectionSpecHeader({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
           <span
-            className={`inline-flex shrink-0 whitespace-nowrap items-center border px-2.5 py-1 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.18em] ${
+            className={`inline-flex shrink-0 whitespace-nowrap items-center border px-2.5 py-1 font-mono-tech text-xs font-semibold uppercase tracking-[0.16em] ${
               isLight
                 ? 'border-[#5235CE]/35 bg-[#5235CE]/10 text-[#5235CE]'
                 : 'border-[#D2F865]/40 bg-[#D2F865]/10 text-[#D2F865]'
@@ -135,8 +135,8 @@ export function SectionSpecHeader({
             SPEC // {index}
           </span>
           <span
-            className={`font-mono-tech text-[11px] uppercase tracking-[0.2em] ${
-              isLight ? 'text-[#4A4843]' : 'text-[#B8B4AC]'
+            className={`font-mono-tech text-xs uppercase tracking-[0.18em] ${
+              isLight ? 'text-[#3B3934]' : 'text-[#C8C4BC]'
             }`}
           >
             {kicker}
@@ -144,7 +144,7 @@ export function SectionSpecHeader({
         </div>
 
         <span
-          className={`hidden font-mono-tech text-[11px] uppercase tracking-[0.18em] sm:inline ${
+          className={`hidden font-mono-tech text-xs uppercase tracking-[0.16em] sm:inline ${
             isLight ? 'text-[#0B6E4B]' : 'text-[#8AF2C9]'
           }`}
         >
@@ -154,7 +154,7 @@ export function SectionSpecHeader({
 
       <div className="mt-6 grid grid-cols-1 items-end gap-5 lg:grid-cols-12">
         <h2
-          className={`font-display text-3xl font-bold leading-[1.03] tracking-tight sm:text-5xl lg:col-span-8 lg:text-[3.25rem] ${
+          className={`font-display text-3xl font-bold leading-[1.14] tracking-tight sm:text-5xl sm:leading-[1.12] lg:col-span-8 lg:text-[3.25rem] ${
             isLight ? 'text-[#0B0B0E]' : 'text-[#F4F0E8]'
           }`}
         >
@@ -171,8 +171,8 @@ export function SectionSpecHeader({
         </h2>
         {description && (
           <p
-            className={`text-sm leading-relaxed sm:text-[15px] lg:col-span-4 ${
-              isLight ? 'text-[#3B3934]' : 'text-[#C8C4BC]'
+            className={`text-[15px] leading-relaxed sm:text-base lg:col-span-4 ${
+              isLight ? 'text-[#2B2925]' : 'text-[#D6D2C9]'
             }`}
           >
             {description}

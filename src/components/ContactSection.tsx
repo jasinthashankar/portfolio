@@ -78,7 +78,7 @@ export function ContactSection() {
           {/* Left Direct Channels (5 cols) */}
           <div className="flex flex-col justify-between space-y-6 lg:col-span-5">
             <div className="border border-[#F4F0E8]/16 bg-[#131318] p-6">
-              <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D2F865]">
+              <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-[#D2F865]">
                 Direct Email
               </span>
 
@@ -159,7 +159,7 @@ export function ContactSection() {
               <h3 className="font-display text-lg font-bold text-[#F4F0E8]">
                 Send a Note
               </h3>
-              <span className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#8AF2C9]">
+              <span className="font-mono-tech text-xs uppercase tracking-[0.14em] text-[#8AF2C9]">
                 Opens Email Client
               </span>
             </div>

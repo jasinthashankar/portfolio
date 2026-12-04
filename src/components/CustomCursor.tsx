@@ -67,7 +67,7 @@ export function CustomCursor() {
         className="flex items-center justify-center border border-[#D2F865] bg-[#0B0B0E]/75 mix-blend-difference backdrop-blur-[1px]"
       >
         {cursorMode === 'inspect' && (
-          <span className="font-mono-tech text-[10px] font-semibold tracking-[0.14em] text-[#D2F865]">
+          <span className="font-mono-tech text-[11px] font-semibold tracking-[0.14em] text-[#D2F865]">
             INSPECT
           </span>
         )}

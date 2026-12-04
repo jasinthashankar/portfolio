@@ -20,7 +20,7 @@ export function ProjectActionButtons({
       <button
         type="button"
         onClick={onOpenDetails}
-        className="inline-flex min-h-[44px] items-center gap-2 bg-[#D2F865] px-4 py-2.5 text-xs font-bold text-[#0B0B0E] transition-colors hover:bg-[#8AF2C9]"
+        className="inline-flex min-h-[44px] items-center gap-2 bg-[#D2F865] px-4 py-2.5 text-[13px] font-bold text-[#0B0B0E] transition-colors hover:bg-[#8AF2C9]"
       >
         <span>Case Study</span>
         <ArrowUpRight className="h-3.5 w-3.5" />
@@ -31,7 +31,7 @@ export function ProjectActionButtons({
           href={project.liveUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[44px] items-center gap-2 border border-[#8AF2C9]/50 bg-[#8AF2C9]/10 px-4 py-2.5 text-xs font-semibold text-[#8AF2C9] transition-colors hover:bg-[#8AF2C9] hover:text-[#0B0B0E]"
+          className="inline-flex min-h-[44px] items-center gap-2 border border-[#8AF2C9]/50 bg-[#8AF2C9]/10 px-4 py-2.5 text-[13px] font-semibold text-[#8AF2C9] transition-colors hover:bg-[#8AF2C9] hover:text-[#0B0B0E]"
         >
           <span>Live Demo</span>
           <ExternalLink className="h-3.5 w-3.5" />
@@ -43,7 +43,7 @@ export function ProjectActionButtons({
           href={project.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[44px] items-center gap-2 border border-[#F4F0E8]/25 bg-[#131318] px-4 py-2.5 text-xs font-semibold text-[#F4F0E8] transition-colors hover:border-[#B6A6FF] hover:text-[#B6A6FF]"
+          className="inline-flex min-h-[44px] items-center gap-2 border border-[#F4F0E8]/25 bg-[#131318] px-4 py-2.5 text-[13px] font-semibold text-[#F4F0E8] transition-colors hover:border-[#B6A6FF] hover:text-[#B6A6FF]"
         >
           <Github className="h-3.5 w-3.5 text-[#B6A6FF]" />
           <span>GitHub Repository</span>
@@ -128,7 +128,7 @@ export function ProjectsSection() {
             })}
           </div>
 
-          <span className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#B8B4AC]">
+          <span className="font-mono-tech text-xs uppercase tracking-[0.14em] text-[#C8C4BC]">
             Real App Captures · Click Preview to Inspect
           </span>
         </div>
@@ -163,7 +163,7 @@ export function ProjectsSection() {
                       >
                         ARCHIVE {project.number} // {project.theme.aesthetic}
                       </span>
-                      <span className="font-mono-tech text-xs text-[#B8B4AC]">
+                      <span className="font-mono-tech text-xs text-[#C8C4BC]">
                         {project.timeframe}
                       </span>
                     </div>
@@ -172,34 +172,34 @@ export function ProjectsSection() {
                       <h3 className="font-display text-3xl font-bold tracking-tight text-[#F4F0E8] sm:text-4xl">
                         {project.title}
                       </h3>
-                      <span className="font-mono-tech text-xs text-[#B6A6FF]">
+                      <span className="font-mono-tech text-xs font-medium text-[#C4B7FF] sm:text-[13px]">
                         {project.category}
                       </span>
                     </div>
 
                     {/* Problem -> Contribution -> Engineering Decision */}
-                    <div className="mt-5 space-y-3.5 text-sm leading-relaxed">
+                    <div className="mt-5 space-y-4 text-[15px] leading-relaxed">
                       <div>
-                        <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B8B4AC]">
+                        <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-[#C8C4BC]">
                           Problem Solved
                         </span>
-                        <p className="mt-0.5 text-[#D6D2C9]">{project.problemStatement}</p>
+                        <p className="mt-1 text-[#DDD9D0]">{project.problemStatement}</p>
                       </div>
 
                       <div>
-                        <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D2F865]">
-                          <Wrench className="h-3 w-3" />
+                        <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-[#D2F865]">
+                          <Wrench className="h-3.5 w-3.5" />
                           My Technical Contribution
                         </span>
-                        <p className="mt-0.5 text-[#F4F0E8]">{project.whatIBuilt}</p>
+                        <p className="mt-1 text-[#F4F0E8]">{project.whatIBuilt}</p>
                       </div>
 
-                      <div className="border-l-2 border-[#B6A6FF] bg-[#0B0B0E]/85 p-3.5">
-                        <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.14em] text-[#B6A6FF]">
-                          <Lightbulb className="h-3 w-3" />
+                      <div className="border-l-2 border-[#B6A6FF] bg-[#0B0B0E]/85 p-4">
+                        <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold uppercase tracking-[0.12em] text-[#C4B7FF]">
+                          <Lightbulb className="h-3.5 w-3.5" />
                           Key Engineering Decision
                         </span>
-                        <p className="mt-1 text-xs leading-relaxed text-[#E4E0D8] sm:text-[13px]">
+                        <p className="mt-1.5 text-sm leading-relaxed text-[#EFECE6]">
                           {project.engineeringDecisions[0]}
                         </p>
                       </div>
@@ -213,11 +213,11 @@ export function ProjectsSection() {
                             key={metric.label}
                             className="border border-[#F4F0E8]/14 bg-[#0B0B0E] px-3 py-2.5"
                           >
-                            <span className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#B8B4AC]">
+                            <span className="block font-mono-tech text-xs uppercase tracking-wide text-[#C8C4BC]">
                               {metric.label}
                             </span>
                             <span
-                              className="mt-0.5 block font-display text-xs font-bold sm:text-sm"
+                              className="mt-0.5 block font-display text-sm font-bold sm:text-[15px]"
                               style={{ color: project.theme.secondary }}
                             >
                               {metric.value}
@@ -232,7 +232,7 @@ export function ProjectsSection() {
                       {project.stack.map((tech) => (
                         <span
                           key={tech}
-                          className="border border-[#F4F0E8]/16 bg-[#0B0B0E] px-2.5 py-1 font-mono-tech text-[11px] text-[#E4E0D8]"
+                          className="border border-[#F4F0E8]/16 bg-[#0B0B0E] px-2.5 py-1 font-mono-tech text-xs text-[#EAE6DE]"
                         >
                           {tech}
                         </span>

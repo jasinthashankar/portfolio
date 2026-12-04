@@ -81,10 +81,10 @@ export function ProjectDetailModal({
             {/* Header */}
             <div className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-[#F4F0E8]/14 bg-[#0B0B0E]/96 px-5 py-4 backdrop-blur-md sm:px-7">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="border border-[#D2F865]/40 bg-[#D2F865]/12 px-2.5 py-1 font-mono-tech text-[11px] font-bold uppercase tracking-[0.14em] text-[#D2F865]">
+                <span className="border border-[#D2F865]/40 bg-[#D2F865]/12 px-2.5 py-1 font-mono-tech text-xs font-bold uppercase tracking-[0.12em] text-[#D2F865]">
                   ARCHIVE {project.number} // {project.timeframe}
                 </span>
-                <span className="font-mono-tech text-xs text-[#B8B4AC]">
+                <span className="font-mono-tech text-xs text-[#C8C4BC]">
                   {project.category}
                 </span>
               </div>
@@ -108,7 +108,7 @@ export function ProjectDetailModal({
                 >
                   {project.title}
                 </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#D6D2C9] sm:text-base">
+                <p className="mt-2.5 text-[15px] leading-relaxed text-[#E4E0D8] sm:text-base">
                   {project.whatIBuilt}
                 </p>
 
@@ -119,7 +119,7 @@ export function ProjectDetailModal({
                         key={metric.label}
                         className="border border-[#F4F0E8]/14 bg-[#0B0B0E] p-3.5"
                       >
-                        <span className="block font-mono-tech text-[11px] uppercase tracking-wider text-[#B8B4AC]">
+                        <span className="block font-mono-tech text-xs uppercase tracking-wider text-[#C8C4BC]">
                           {metric.label}
                         </span>
                         <span className="mt-1 block font-display text-base font-bold text-[#D2F865]">
@@ -166,8 +166,8 @@ export function ProjectDetailModal({
                       }`}
                     />
                   </div>
-                  <div className="border-t border-[#F4F0E8]/12 px-4 py-2.5">
-                    <p className="font-mono-tech text-xs text-[#B8B4AC]">
+                  <div className="border-t border-[#F4F0E8]/12 px-4 py-3">
+                    <p className="font-mono-tech text-xs leading-relaxed text-[#D0CCC4]">
                       {(project.screenshots[activeShotIndex] || project.screenshots[0]).caption}
                     </p>
                   </div>
@@ -179,28 +179,28 @@ export function ProjectDetailModal({
               {/* Problem, Engineering Decisions, Architecture & Capabilities */}
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <div className="border border-[#F4F0E8]/14 bg-[#0B0B0E] p-5">
-                  <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B6A6FF]">
+                  <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-[#C4B7FF]">
                     Problem Statement
                   </span>
-                  <p className="mt-2 text-sm leading-relaxed text-[#D6D2C9]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#DDD9D0] sm:text-[15px]">
                     {project.problemStatement}
                   </p>
 
-                  <span className="mt-5 inline-flex items-center gap-1.5 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8AF2C9]">
+                  <span className="mt-5 inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-[#8AF2C9]">
                     <Cpu className="h-3.5 w-3.5" />
                     System Architecture
                   </span>
-                  <p className="mt-2 text-sm leading-relaxed text-[#F4F0E8]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#F4F0E8] sm:text-[15px]">
                     {project.architectureSummary}
                   </p>
                 </div>
 
                 <div className="border border-[#F4F0E8]/14 bg-[#0B0B0E] p-5">
-                  <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D2F865]">
+                  <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-[#D2F865]">
                     <Lightbulb className="h-3.5 w-3.5" />
                     Engineering Decisions
                   </span>
-                  <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[#D6D2C9]">
+                  <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[#DDD9D0] sm:text-[15px]">
                     {project.engineeringDecisions.map((decision) => (
                       <li key={decision} className="flex items-start gap-2.5">
                         <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#D2F865]" />
@@ -213,7 +213,7 @@ export function ProjectDetailModal({
 
               {/* Stack & Outcome */}
               <div className="border border-[#F4F0E8]/14 bg-[#0B0B0E] p-5">
-                <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B6A6FF]">
+                <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-[#C4B7FF]">
                   <Layers className="h-3.5 w-3.5" />
                   Technology Stack
                 </span>

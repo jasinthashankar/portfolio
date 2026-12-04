@@ -90,7 +90,7 @@ export function Navbar() {
             <span className="block font-display text-sm font-bold tracking-wide text-[#F4F0E8]">
               JASINTHA S.
             </span>
-            <span className="block font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#B8B4AC]">
+            <span className="block font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#C8C4BC]">
               Creative Developer Lab
             </span>
           </div>
@@ -110,7 +110,7 @@ export function Navbar() {
                     : 'text-[#C8C4BC] hover:text-[#F4F0E8]'
                 }`}
               >
-                <span className="text-[10px] text-[#B6A6FF]">{item.index}</span>
+                <span className="text-[11px] text-[#B6A6FF]">{item.index}</span>
                 <span>{item.label}</span>
               </a>
             );

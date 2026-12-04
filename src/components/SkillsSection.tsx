@@ -85,12 +85,12 @@ export function SkillsSection() {
         <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Interactive Nodes Grid (7 cols) */}
           <div className="border border-[#0B0B0E]/18 bg-[#F9F7F2] p-5 sm:p-6 lg:col-span-7">
-            <div className="mb-4 flex items-center justify-between border-b border-[#0B0B0E]/12 pb-3">
-              <span className="inline-flex items-center gap-2 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5235CE]">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#0B0B0E]/12 pb-3">
+              <span className="inline-flex items-center gap-2 font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-[#5235CE]">
                 <Layers className="h-3.5 w-3.5" />
                 Active Production Technologies ({visibleNodes.length})
               </span>
-              <span className="font-mono-tech text-[11px] text-[#4A4843]">
+              <span className="font-mono-tech text-xs text-[#3B3934]">
                 Click node to inspect
               </span>
             </div>
@@ -114,12 +114,12 @@ export function SkillsSection() {
                         isSelected ? 'bg-[#D2F865]' : 'bg-[#5235CE]'
                       }`}
                     />
-                    <span className="font-display text-xs font-bold sm:text-sm">
+                    <span className="font-display text-sm font-bold">
                       {node.name}
                     </span>
                     <span
-                      className={`font-mono-tech text-[11px] ${
-                        isSelected ? 'text-[#8AF2C9]' : 'text-[#4A4843]'
+                      className={`font-mono-tech text-xs ${
+                        isSelected ? 'text-[#8AF2C9]' : 'text-[#3B3934]'
                       }`}
                     >
                       [{node.projects.length}]
@@ -141,11 +141,11 @@ export function SkillsSection() {
                 transition={{ duration: 0.2 }}
               >
                 <div className="flex items-center justify-between gap-2 border-b border-[#F4F0E8]/14 pb-3">
-                  <span className="inline-flex items-center gap-2 font-mono-tech text-[11px] font-semibold uppercase tracking-[0.16em] text-[#D2F865]">
+                  <span className="inline-flex items-center gap-2 font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-[#D2F865]">
                     <Cpu className="h-3.5 w-3.5" />
                     {selectedNode.layer}
                   </span>
-                  <span className="font-mono-tech text-[11px] text-[#8AF2C9]">
+                  <span className="font-mono-tech text-xs text-[#8AF2C9]">
                     STACK INSPECTOR
                   </span>
                 </div>
@@ -154,12 +154,12 @@ export function SkillsSection() {
                   {selectedNode.name}
                 </h3>
 
-                <p className="mt-3 text-sm leading-relaxed text-[#D6D2C9]">
+                <p className="mt-3 text-[15px] leading-relaxed text-[#E4E0D8]">
                   {selectedNode.role}
                 </p>
 
                 <div className="mt-6 border-t border-[#F4F0E8]/14 pt-4">
-                  <p className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#B6A6FF]">
+                  <p className="font-mono-tech text-xs uppercase tracking-[0.14em] text-[#C4B7FF]">
                     Applied In Real Builds
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2">

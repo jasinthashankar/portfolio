@@ -15,14 +15,14 @@ export function Footer() {
             <span className="font-display text-sm font-bold tracking-wide text-[#F4F0E8]">
               {PROFILE.name}
             </span>
-            <span className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#B6A6FF]">
+            <span className="font-mono-tech text-xs uppercase tracking-[0.12em] text-[#C4B7FF]">
               · Creative Developer Lab
             </span>
           </div>
-          <p className="mt-2 font-mono-tech text-xs text-[#B8B4AC]">
+          <p className="mt-2 font-mono-tech text-xs text-[#C8C4BC]">
             {PROFILE.professionalTitle} · {PROFILE.location}
           </p>
-          <p className="mt-1 font-mono-tech text-[11px] text-[#9B9790]">
+          <p className="mt-1 font-mono-tech text-xs text-[#B8B4AC]">
             &copy; {year} {PROFILE.shortName} Built with React, TypeScript &amp; Framer Motion.
           </p>
         </div>

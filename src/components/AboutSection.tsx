@@ -42,11 +42,11 @@ export function AboutSection() {
             {/* Academic & Background Facts Ledger */}
             <div className="mt-10 border border-[#0B0B0E]/16 bg-[#EAE4D6] p-5">
               <div className="mb-3 flex items-center justify-between border-b border-[#0B0B0E]/14 pb-2.5">
-                <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5235CE]">
+                <span className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-[#5235CE]">
                   ACADEMIC DOSSIER
                 </span>
-                <span className="inline-flex items-center gap-1 font-mono-tech text-[11px] text-[#0B6E4B]">
-                  <MapPin className="h-3 w-3" />
+                <span className="inline-flex items-center gap-1 font-mono-tech text-xs text-[#0B6E4B]">
+                  <MapPin className="h-3.5 w-3.5" />
                   Chennai, India
                 </span>
               </div>
@@ -57,10 +57,10 @@ export function AboutSection() {
                     key={detail.label}
                     className="flex items-baseline justify-between gap-4 py-2.5"
                   >
-                    <span className="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#4A4843]">
+                    <span className="font-mono-tech text-xs uppercase tracking-[0.12em] text-[#3B3934]">
                       {detail.label}
                     </span>
-                    <span className="text-right text-xs font-semibold text-[#0B0B0E] sm:text-sm">
+                    <span className="text-right text-sm font-semibold text-[#0B0B0E]">
                       {detail.value}
                     </span>
                   </div>
@@ -75,7 +75,7 @@ export function AboutSection() {
               {/* Top Timeline Header */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#0B0B0E]/14 bg-[#EAE4D6] px-5 py-3.5 sm:px-6">
                 <div>
-                  <p className="font-mono-tech text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5235CE]">
+                  <p className="font-mono-tech text-xs font-semibold uppercase tracking-[0.14em] text-[#5235CE]">
                     VISUAL JOURNEY TIMELINE
                   </p>
                   <p className="font-display text-sm font-bold text-[#0B0B0E]">
@@ -83,7 +83,7 @@ export function AboutSection() {
                   </p>
                 </div>
 
-                <span className="border border-[#0B0B0E]/20 bg-[#0B0B0E] px-2.5 py-1 font-mono-tech text-[11px] font-semibold text-[#D2F865]">
+                <span className="border border-[#0B0B0E]/20 bg-[#0B0B0E] px-2.5 py-1 font-mono-tech text-xs font-semibold text-[#D2F865]">
                   CHAPTER {activeMilestone.phase} / 0{JOURNEY_MILESTONES.length}
                 </span>
               </div>
@@ -110,13 +110,13 @@ export function AboutSection() {
                       }`}
                     >
                       <span
-                        className={`font-mono-tech text-[11px] font-bold ${
+                        className={`font-mono-tech text-xs font-bold ${
                           isActive ? 'text-[#D2F865]' : 'text-[#5235CE]'
                         }`}
                       >
                         {step.phase}
                       </span>
-                      <span className="font-display text-xs font-semibold">
+                      <span className="font-display text-xs font-semibold sm:text-[13px]">
                         {step.title.split(' ')[0]}
                       </span>
                     </button>
@@ -135,10 +135,10 @@ export function AboutSection() {
                     transition={{ duration: 0.22 }}
                   >
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="border border-[#5235CE]/35 bg-[#5235CE]/10 px-2.5 py-1 font-mono-tech text-[11px] font-semibold text-[#5235CE]">
+                      <span className="border border-[#5235CE]/35 bg-[#5235CE]/10 px-2.5 py-1 font-mono-tech text-xs font-semibold text-[#5235CE]">
                         {activeMilestone.period}
                       </span>
-                      <span className="font-mono-tech text-xs text-[#0B6E4B]">
+                      <span className="font-mono-tech text-xs font-medium text-[#0B6E4B] sm:text-[13px]">
                         {activeMilestone.subtitle}
                       </span>
                     </div>
@@ -147,7 +147,7 @@ export function AboutSection() {
                       {activeMilestone.title}
                     </h3>
 
-                    <p className="mt-4 text-sm leading-relaxed text-[#2B2925] sm:text-base">
+                    <p className="mt-4 text-[15px] leading-relaxed text-[#22211E] sm:text-base">
                       {activeMilestone.description}
                     </p>
 
@@ -155,7 +155,7 @@ export function AboutSection() {
                       {activeMilestone.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="border border-[#0B0B0E]/18 bg-[#EAE4D6] px-2.5 py-1 font-mono-tech text-[11px] font-medium text-[#0B0B0E]"
+                          className="border border-[#0B0B0E]/18 bg-[#EAE4D6] px-2.5 py-1 font-mono-tech text-xs font-medium text-[#0B0B0E]"
                         >
                           {tag}
                         </span>
