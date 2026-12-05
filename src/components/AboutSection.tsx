@@ -41,7 +41,7 @@ export function AboutSection() {
           {/* Portrait + Quick Dossier (4 cols) */}
           <EditorialReveal className="lg:col-span-4">
             <figure className="border border-[#D9C9B9] bg-[#F3EBDD] p-3.5">
-              <div className="aspect-[312/408] w-full overflow-hidden bg-[#EADFD2]">
+              <div className="aspect-[4/3] w-full overflow-hidden bg-[#EADFD2]">
                 <img
                   src={portraitImg}
                   alt="Jasintha S. — Software Engineer"
